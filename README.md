@@ -95,7 +95,7 @@ Every topic page has the same six blocks, in this order:
 - [Complexity cheat sheet](5-interview-mechanics/complexity-cheatsheet.md)
 - [Constraints, talk-through, edge cases](5-interview-mechanics/constraints-and-talk-through.md)
 
-### Section 6: Low-Level Design Patterns
+### Section 6: Real-World Problems
 - [01 LRU cache](6-lld-patterns/01-lru-cache.md)
 - [02 LFU cache](6-lld-patterns/02-lfu-cache.md)
 - [03 Rate limiter](6-lld-patterns/03-rate-limiter.md)

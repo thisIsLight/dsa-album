@@ -49,7 +49,7 @@ class LRU<K, V> extends LinkedHashMap<K, V> {
     }
 }
 ```
-The manual version (HashMap + doubly linked list with sentinel head and tail) appears in [Section 6, LRU cache](../6-lld-patterns/01-lru-cache.md).
+The manual version (HashMap + doubly linked list with sentinel head and tail) appears in [Real-world problems: LRU cache](../6-lld-patterns/01-lru-cache.md).
 
 ## Operations
 | Operation | Time |

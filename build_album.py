@@ -22,7 +22,7 @@ GROUP_NAMES = {
     "3-algorithms": "3 · Algorithms and patterns",
     "4-pattern-cheatsheet": "4 · Pattern cheat sheet",
     "5-interview-mechanics": "5 · Interview mechanics",
-    "6-lld-patterns": "6 · Low-level design",
+    "6-lld-patterns": "6 · Real-world problems",
     "7-problem-bank": "7 · Problem bank",
 }
 
@@ -32,7 +32,7 @@ GROUP_SHORT = {
     "3-algorithms": "Algorithms",
     "4-pattern-cheatsheet": "Cheat sheet",
     "5-interview-mechanics": "Mechanics",
-    "6-lld-patterns": "Low-level design",
+    "6-lld-patterns": "Real-world problems",
     "7-problem-bank": "Problem bank",
 }
 
@@ -42,7 +42,7 @@ GROUP_BLURBS = {
     "3-algorithms": "Techniques grouped by the objective a problem asks for, with recognition cues.",
     "4-pattern-cheatsheet": "A lookup from problem signal to technique. Start here on any new problem.",
     "5-interview-mechanics": "Complexity tables, constraint mapping and the talk-through script.",
-    "6-lld-patterns": "Design prompts with Java skeletons: caches, limiters, iterators and stores.",
+    "6-lld-patterns": "Practical problems from real systems, such as caches, rate limiters and feeds, with Java skeletons.",
     "7-problem-bank": "Your practice log, filled in as problems are solved.",
 }
 
@@ -314,6 +314,8 @@ def build():
 
 TEMPLATE = r"""<meta name="claude:viewport-fit-sides" content="cover">
 <title>DSA Album</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 :root {
