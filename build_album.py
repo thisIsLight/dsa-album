@@ -236,6 +236,9 @@ def load_pages():
         for idx, ln in enumerate(lines):
             if ln.startswith("# "):
                 title = ln[2:].strip()
+                # the lesson list already shows the position, so drop the file number ("00 Arrays" -> "Arrays")
+                if rel != "README.md":
+                    title = re.sub(r"^\d+\s+", "", title)
                 del lines[idx]
                 break
         body = render_blocks(lines, cur_dir)
