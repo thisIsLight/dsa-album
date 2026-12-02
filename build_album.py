@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Build index.html (the DSA album) from the Markdown pages in this folder.
+"""Build index.html from the Markdown pages in this folder (album builder).
 
-Stdlib only. Run from this folder:
+Stdlib only. Run from the album folder, or pass the album folder:
     python -I build_album.py
+    python -I build_album.py "C:/path/to/album"
 
 Markdown stays the source of truth. Re-run this script after any page changes.
 """
@@ -12,9 +13,20 @@ import os
 import pathlib
 import posixpath
 import re
+import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent
+# Album folder: the first argument if given, otherwise the folder this script is in.
+ROOT = pathlib.Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "index.html"
+
+# ---- Album settings: change these for a new album -------------------------
+ALBUM_TITLE = "DSA Album"                       # browser tab, brand name, home heading
+ALBUM_MARK = "DSA"                              # short text inside the logo square
+ALBUM_KICKER = "Java · SSE interview prep"      # small line above the home heading
+ALBUM_HOME_BLURB = ("Work through one section at a time. Mark each page as you go, "
+                    "and the rings fill up as you learn it.")
+STORAGE_KEY = "dsa-album-progress"              # localStorage key for progress
+# ---------------------------------------------------------------------------
 
 GROUP_NAMES = {
     "1-java-toolkit": "1 · Java toolkit",
@@ -214,7 +226,7 @@ def load_pages():
             # the home page shows the intro only; the tabs replace the index list
             cut = next((i for i, ln in enumerate(lines) if ln.startswith("## Index")), len(lines))
             lines = lines[:cut]
-        title = "DSA Album"
+        title = ALBUM_TITLE
         for idx, ln in enumerate(lines):
             if ln.startswith("# "):
                 title = ln[2:].strip()
@@ -275,10 +287,9 @@ def build():
         )
     home_html = (
         '<header class="hero"><div class="wrap">'
-        '<p class="kicker">Java · SSE interview prep</p>'
-        '<h1>DSA Album</h1>'
-        '<p class="blurb">Work through one section at a time. Mark each page as you go, and the rings '
-        'fill up as you learn it.</p>'
+        f'<p class="kicker">{html.escape(ALBUM_KICKER)}</p>'
+        f'<h1>{html.escape(ALBUM_TITLE)}</h1>'
+        f'<p class="blurb">{html.escape(ALBUM_HOME_BLURB)}</p>'
         '<div class="hero-meter"><div class="hero-bar"><i data-overall></i></div>'
         '<span data-overall-text></span></div>'
         '</div></header>'
@@ -305,6 +316,9 @@ def build():
 
     doc = TEMPLATE
     doc = doc.replace("__ROOT_TOKENS__", root_tokens())
+    doc = doc.replace("__TITLE__", html.escape(ALBUM_TITLE))
+    doc = doc.replace("__MARK__", html.escape(ALBUM_MARK))
+    doc = doc.replace("__STORAGE_KEY__", STORAGE_KEY)
     doc = doc.replace("__TABS__", "".join(tabs))
     doc = doc.replace("__HOME__", home_html)
     doc = doc.replace("__SECTIONS__", "".join(sections))
@@ -361,7 +375,7 @@ def root_tokens():
     {dark_base}
 }}
 """
-    for k in range(1, 8):
+    for k in sorted(k for k in PAL if k > 0):
         css += (
             f':root[data-sec="{k}"] {{ --hero-a: var(--p{k}-a); --hero-b: var(--p{k}-b); '
             f'--accent: var(--p{k}-acc); --accent-soft: var(--p{k}-soft); --ink: var(--p{k}-acc); }}\n'
@@ -371,7 +385,7 @@ def root_tokens():
 
 
 TEMPLATE = r"""<meta name="claude:viewport-fit-sides" content="cover">
-<title>DSA Album</title>
+<title>__TITLE__</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -624,7 +638,7 @@ body {
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#README"><span class="mark" aria-hidden="true">DSA</span><span class="brand-name">DSA Album</span></a>
+    <a class="brand" href="#README"><span class="mark" aria-hidden="true">__MARK__</span><span class="brand-name">__TITLE__</span></a>
     <nav class="tabs" id="tabs" aria-label="Sections">__TABS__</nav>
     <label class="search">
       <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search pages</span>
@@ -653,7 +667,7 @@ body {
 <script>
 (function () {
   var D = JSON.parse(document.getElementById("data").textContent);
-  var KEY = "dsa-album-progress";
+  var KEY = "__STORAGE_KEY__";
   var STATES = ["new", "learned", "revised", "mastered"];
   var PCT = { "new": 0, learned: 25, revised: 75, mastered: 100 };
 
