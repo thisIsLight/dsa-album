@@ -22,7 +22,7 @@ Segment tree / Fenwick
 ## Triggers
 - Range sum/min/max with point updates → segment tree or Fenwick
 - Count of values in a range with updates → Fenwick or segment tree
-- Only prefix sums (no updates) → prefix sum array instead (see Section 3)
+- Only prefix sums (no updates) → prefix sum array instead (see Algorithms and patterns: prefix sums)
 
 ## Visual
 ```

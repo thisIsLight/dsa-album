@@ -19,7 +19,7 @@ Every topic page has the same six blocks, in this order:
 
 ## Index
 
-### Section 1: Java Toolkit
+### Java toolkit
 - [00 Java foundations](1-java-toolkit/00-java-foundations.md)
 - [01 Arrays](1-java-toolkit/01-arrays.md)
 - [02 String](1-java-toolkit/02-string.md)
@@ -38,7 +38,7 @@ Every topic page has the same six blocks, in this order:
 - [15 Collections utility](1-java-toolkit/15-collections-utility.md)
 - [16 Java pitfalls checklist](1-java-toolkit/16-java-pitfalls.md)
 
-### Section 1b: JavaScript Toolkit
+### JavaScript toolkit
 - [00 JavaScript foundations](1b-js-toolkit/00-js-foundations.md)
 - [01 Arrays](1b-js-toolkit/01-arrays.md)
 - [02 String](1b-js-toolkit/02-string.md)
@@ -51,7 +51,7 @@ Every topic page has the same six blocks, in this order:
 - [09 Numbers, bit operations and BigInt](1b-js-toolkit/09-numbers-bigint.md)
 - [10 JavaScript pitfalls checklist](1b-js-toolkit/10-js-pitfalls.md)
 
-### Section 1c: Go Toolkit
+### Go toolkit
 - [00 Go foundations](1c-go-toolkit/00-go-foundations.md)
 - [01 Slices](1c-go-toolkit/01-slices.md)
 - [02 Strings and runes](1c-go-toolkit/02-strings-runes.md)
@@ -64,7 +64,7 @@ Every topic page has the same six blocks, in this order:
 - [09 Math, bits and modular arithmetic](1c-go-toolkit/09-math-bits.md)
 - [10 Go pitfalls checklist](1c-go-toolkit/10-go-pitfalls.md)
 
-### Section 2: Data Structures
+### Data structures
 - [00 Array](2-data-structures/00-array.md)
 - [01 String](2-data-structures/01-string.md)
 - [02 Linked list](2-data-structures/02-linked-list.md)
@@ -85,7 +85,7 @@ Every topic page has the same six blocks, in this order:
 - [17 LinkedHashMap and LRU composite](2-data-structures/17-lru-composite.md)
 - [18 Monotonic stack and queue](2-data-structures/18-monotonic-stack-queue.md)
 
-### Section 3: Algorithms and Patterns
+### Algorithms and patterns
 - [01 Two pointers](3-algorithms/01-two-pointers.md)
 - [02 Sliding window](3-algorithms/02-sliding-window.md)
 - [03 Prefix sum](3-algorithms/03-prefix-sum.md)
@@ -114,14 +114,14 @@ Every topic page has the same six blocks, in this order:
 - [26 String algorithms: KMP, rolling hash](3-algorithms/26-string-algorithms.md)
 - [27 Grid traversal](3-algorithms/27-grid-traversal.md)
 
-### Section 4: Pattern Recognition Cheat Sheet
+### Pattern recognition cheat sheet
 - [Signal → technique](4-pattern-cheatsheet/signal-to-technique.md)
 
-### Section 5: Interview Mechanics
+### Interview mechanics
 - [Complexity cheat sheet](5-interview-mechanics/complexity-cheatsheet.md)
 - [Constraints, talk-through, edge cases](5-interview-mechanics/constraints-and-talk-through.md)
 
-### Section 6: Real-World Problems
+### Real-world problems
 - [01 LRU cache](6-lld-patterns/01-lru-cache.md)
 - [02 LFU cache](6-lld-patterns/02-lfu-cache.md)
 - [03 Rate limiter](6-lld-patterns/03-rate-limiter.md)
@@ -129,5 +129,5 @@ Every topic page has the same six blocks, in this order:
 - [05 Key-value store with transactions](6-lld-patterns/05-key-value-store.md)
 - [06 Feed: merge K lists](6-lld-patterns/06-feed-merge-k-lists.md)
 
-### Section 7: Problem Bank
+### Problem bank
 - [Template and index](7-problem-bank/README.md) (empty until problems are added)

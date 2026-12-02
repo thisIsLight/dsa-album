@@ -1,6 +1,6 @@
 # 17 Composite structures: LinkedHashMap and HashMap + doubly linked list
 Status: `new`
-Java tool: `LinkedHashMap` (see Section 1, [05 HashMap](../1-java-toolkit/05-hashmap.md))
+Java tool: `LinkedHashMap` (see Java toolkit: [HashMap](../1-java-toolkit/05-hashmap.md))
 
 ## Objectives
 - **Objective 1: O(1) get and put** with a recency order.

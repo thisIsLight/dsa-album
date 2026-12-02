@@ -23,7 +23,7 @@ PriorityQueue
 ## Triggers
 - Top K, K-way merge, always-get-smallest or largest → `PriorityQueue`
 - Dijkstra's next-closest node → `PriorityQueue<int[]>`
-- Running median → two heaps (see Section 3, Heaps)
+- Running median → two heaps (see Algorithms and patterns: heap patterns)
 
 ## Visual
 ```
