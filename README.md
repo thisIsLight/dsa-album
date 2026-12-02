@@ -14,8 +14,8 @@ Every topic page has the same six blocks, in this order:
 ## Progress states
 `new` → `learned` → `revised` → `mastered`. Mark the state in the page header.
 
-## Start here
-- [4. Signal → technique lookup](4-pattern-cheatsheet/signal-to-technique.md): use this first on any problem.
+## Pattern recognition
+- [Signal → technique lookup](4-pattern-cheatsheet/signal-to-technique.md): match the wording of a problem to the technique it needs.
 
 ## Index
 

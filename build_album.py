@@ -58,7 +58,7 @@ GROUP_BLURBS = {
     "1c-go-toolkit": "The same tools in Go: slices, maps, container/heap, sort and the common panics and compile errors.",
     "2-data-structures": "How each structure is stored, accessed and changed, and what it is good for.",
     "3-algorithms": "Techniques grouped by the objective a problem asks for, with recognition cues.",
-    "4-pattern-cheatsheet": "A lookup from problem signal to technique. Start here on any new problem.",
+    "4-pattern-cheatsheet": "A lookup from problem wording to technique. Use it on any new problem.",
     "5-interview-mechanics": "Complexity tables, constraint mapping and the talk-through script.",
     "6-lld-patterns": "Practical problems from real systems, such as caches, rate limiters and feeds, with Java skeletons.",
     "7-problem-bank": "Your practice log, filled in as problems are solved.",
@@ -406,7 +406,7 @@ body {
   font: 16px/1.7 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1400px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
 
 /* top bar */
 .topbar {
@@ -454,7 +454,7 @@ body {
 
 /* home sheet */
 .sheet {
-  max-width: 1180px; margin: -96px auto 0; background: var(--surface); border: 1px solid var(--rule);
+  max-width: 1400px; margin: -96px auto 0; background: var(--surface); border: 1px solid var(--rule);
   border-radius: var(--radius); box-shadow: var(--shadow); padding: 36px clamp(20px, 4vw, 48px) 56px;
   position: relative;
 }
@@ -477,8 +477,8 @@ body {
 #course { }
 #course-hero .hero-inner { }
 .course-grid {
-  max-width: 1180px; margin: -96px auto 0; padding: 0 max(20px, env(safe-area-inset-left, 0px)) 80px;
-  display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 28px; align-items: start;
+  max-width: 1400px; margin: -96px auto 0; padding: 0 max(20px, env(safe-area-inset-left, 0px)) 80px;
+  display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: start;
 }
 .lessons {
   position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow-y: auto; min-width: 0;
@@ -500,7 +500,8 @@ body {
   font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 4px;
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
-.ring { width: 24px; height: 24px; flex: none; transform: rotate(-90deg); margin-top: 1px; }
+.ring { width: 24px; height: 24px; flex: none; transform: rotate(-90deg); margin-top: 1px;
+  --s-new: var(--faint); --s-learned: #f59e0b; --s-revised: #38bdf8; --s-mastered: #22c55e; }
 .ring .track { fill: none; stroke: var(--rule); stroke-width: 2.6; }
 .ring .arc { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke: var(--s-new); }
 .ring.s-learned .arc { stroke: var(--s-learned); }
@@ -549,8 +550,8 @@ body {
 }
 .copy:hover { color: var(--fg); border-color: var(--faint); }
 .tablewrap { overflow-x: auto; margin: 14px 0 24px; border: 1px solid var(--rule); border-radius: 12px; }
-.page table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
-.page th, .page td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.page table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.page th, .page td { text-align: left; padding: 13px 20px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .page th {
   background: var(--panel); color: var(--muted); font-size: 11.5px; font-weight: 650;
   text-transform: uppercase; letter-spacing: .07em;
