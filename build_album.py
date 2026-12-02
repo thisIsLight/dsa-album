@@ -268,7 +268,7 @@ def build():
     cards = []
     for g in groups:
         cards.append(
-            f'<a class="card" href="#{g["ids"][0]}">'
+            f'<a class="card" data-sec="{groups.index(g) + 1}" href="#{g["ids"][0]}">'
             f'<span class="card-num">{len(g["ids"])} pages</span>'
             f'<span class="card-title">{html.escape(g["name"])}</span>'
             f'<span class="card-blurb">{html.escape(g["blurb"])}</span></a>'
@@ -304,6 +304,7 @@ def build():
     data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
 
     doc = TEMPLATE
+    doc = doc.replace("__ROOT_TOKENS__", root_tokens())
     doc = doc.replace("__TABS__", "".join(tabs))
     doc = doc.replace("__HOME__", home_html)
     doc = doc.replace("__SECTIONS__", "".join(sections))
@@ -312,39 +313,70 @@ def build():
     print(f"wrote {OUT} ({len(doc):,} bytes, {len(topic_pages)} topic pages, {len(groups)} sections)")
 
 
+
+# Colour system: one palette per section (index 0 = home). Each entry is
+# (hero start, hero end, accent, soft tint) for light and dark themes.
+PAL = {
+    0: {"l": ("#3730a3", "#be185d", "#4338ca", "#e8e7ff"), "d": ("#1e1b4b", "#6b1d4a", "#a5b4fc", "#1e1d3f")},
+    1: {"l": ("#1e40af", "#3b82f6", "#1d4ed8", "#e0e9ff"), "d": ("#13244f", "#1f3f7a", "#93c5fd", "#17264a")},
+    2: {"l": ("#0f5e58", "#14b8a6", "#0f766e", "#d9f3ef"), "d": ("#0d3b38", "#13625a", "#5eead4", "#123331")},
+    3: {"l": ("#5b21b6", "#a855f7", "#6d28d9", "#efe6ff"), "d": ("#2e1a5c", "#5b3a9c", "#c4b5fd", "#231a3d")},
+    4: {"l": ("#92400e", "#f59e0b", "#b45309", "#fdf0d5"), "d": ("#4a2e0c", "#8a5a14", "#fcd34d", "#3a2a12")},
+    5: {"l": ("#9d174d", "#ec4899", "#be185d", "#fde6f1"), "d": ("#4a1230", "#8a2259", "#f9a8d4", "#3a1a2b")},
+    6: {"l": ("#166534", "#22c55e", "#15803d", "#dcf7e5"), "d": ("#123d24", "#1f6b3d", "#86efac", "#14301f")},
+    7: {"l": ("#9a3412", "#f97316", "#c2410c", "#ffe9dc"), "d": ("#4a2010", "#8a3a18", "#fdba74", "#3a2115")},
+}
+
+
+def root_tokens():
+    def pvars(mode):
+        return "\n    ".join(
+            f"--p{k}-a: {v[mode][0]}; --p{k}-b: {v[mode][1]}; --p{k}-acc: {v[mode][2]}; --p{k}-soft: {v[mode][3]};"
+            for k, v in PAL.items()
+        )
+
+    dark_base = """--bg: #0d0f14; --surface: #161922; --panel: #1d212c; --fg: #e8eaf2; --muted: #a4a9b8;
+    --faint: #6f7585; --rule: #2a2f3c; --accent: var(--p0-acc); --accent-soft: var(--p0-soft);
+    --ink: #e8eaf2; --ink-fg: #0d0f14; --code-bg: #1b1f2a; --hero-fg: #f4f6fb;
+    --hero-a: var(--p0-a); --hero-b: var(--p0-b); --shadow: none; color-scheme: dark;"""
+
+    css = f"""
+:root {{
+    {pvars('l')}
+    --bg: #f6f5fa; --surface: #ffffff; --panel: #efeef6; --fg: #1a1c24; --muted: #5b5f6e;
+    --faint: #868a98; --rule: #e3e2ec; --accent: var(--p0-acc); --accent-soft: var(--p0-soft);
+    --ink: #1a1c24; --ink-fg: #ffffff; --code-bg: #f3f2f8; --hero-fg: #ffffff;
+    --hero-a: var(--p0-a); --hero-b: var(--p0-b);
+    --radius: 14px; --shadow: 0 1px 2px rgba(20, 18, 40, .05), 0 4px 16px rgba(20, 18, 40, .06);
+    color-scheme: light;
+}}
+@media (prefers-color-scheme: dark) {{
+  :root:not([data-theme="light"]) {{
+    {pvars('d')}
+    {dark_base}
+  }}
+}}
+:root[data-theme="dark"] {{
+    {pvars('d')}
+    {dark_base}
+}}
+"""
+    for k in range(1, 8):
+        css += (
+            f':root[data-sec="{k}"] {{ --hero-a: var(--p{k}-a); --hero-b: var(--p{k}-b); '
+            f'--accent: var(--p{k}-acc); --accent-soft: var(--p{k}-soft); --ink: var(--p{k}-acc); }}\n'
+            f'.card[data-sec="{k}"] .card-num {{ color: var(--p{k}-acc); background: var(--p{k}-soft); }}\n'
+        )
+    return css
+
+
 TEMPLATE = r"""<meta name="claude:viewport-fit-sides" content="cover">
 <title>DSA Album</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-:root {
-  --bg: #f4f5f2; --surface: #ffffff; --panel: #eef0ec; --fg: #1a1c20; --muted: #5d636c;
-  --faint: #868c95; --rule: #e2e4df; --accent: #2a5d72; --accent-soft: #e4eef2;
-  --ink: #1a1c20; --ink-fg: #ffffff; --code-bg: #f3f4f1; --hero-fg: #f5fafc;
-  --hero-a: #1d4d60; --hero-b: #3b7592;
-  --s-new: #c3c8cf; --s-learned: #c48b2c; --s-revised: #2f6fb0; --s-mastered: #2d8a5a;
-  --radius: 14px; --shadow: 0 1px 2px rgba(16, 18, 22, .05), 0 4px 16px rgba(16, 18, 22, .05);
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0e1013; --surface: #161a1f; --panel: #1c2128; --fg: #e7e9ec; --muted: #a2a8b1;
-    --faint: #6f7680; --rule: #262c34; --accent: #8fc6dd; --accent-soft: #1a2c35;
-    --ink: #e7e9ec; --ink-fg: #0e1013; --code-bg: #1b2027; --hero-fg: #e7e9ec;
-    --hero-a: #15303b; --hero-b: #235366;
-    --s-new: #4a525c; --s-learned: #d9a04a; --s-revised: #6aa8e6; --s-mastered: #5fc08c;
-    --shadow: none; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0e1013; --surface: #161a1f; --panel: #1c2128; --fg: #e7e9ec; --muted: #a2a8b1;
-  --faint: #6f7680; --rule: #262c34; --accent: #8fc6dd; --accent-soft: #1a2c35;
-  --ink: #e7e9ec; --ink-fg: #0e1013; --code-bg: #1b2027; --hero-fg: #e7e9ec;
-  --hero-a: #15303b; --hero-b: #235366;
-  --s-new: #4a525c; --s-learned: #d9a04a; --s-revised: #6aa8e6; --s-mastered: #5fc08c;
-  --shadow: none; color-scheme: dark;
-}
+__ROOT_TOKENS__
 
 * { box-sizing: border-box; }
 body {
@@ -560,6 +592,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 @media (prefers-reduced-motion: reduce) {
   .hero-bar > i { transition: none; }
 }
+
+/* colour */
+body {
+  background: radial-gradient(1100px 520px at 100% -8%, var(--accent-soft), transparent 62%), var(--bg);
+  background-attachment: fixed;
+}
+.topbar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--hero-a), var(--hero-b));
+}
+.mark { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #ffffff; }
+.hero {
+  background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, .22), transparent 40%),
+              linear-gradient(135deg, var(--hero-a), var(--hero-b));
+}
+.lesson[aria-current="page"] { background: var(--accent); color: var(--ink-fg); }
+.lesson[aria-current="page"] .lnum, .lesson[aria-current="page"] .lsnip { color: var(--ink-fg); opacity: .8; }
+.lesson[aria-current="page"] .ring .track { stroke: rgba(127, 127, 127, .35); }
+.progress button[aria-pressed="true"] { color: var(--accent); }
+.sheet h2 { color: var(--accent); }
+.card-num {
+  display: inline-block; width: fit-content; padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--panel); color: var(--muted);
+}
+.card:hover { border-color: var(--accent); }
+.tab[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+.search input:focus { border-color: var(--accent); }
+.pager a:hover { border-color: var(--accent); }
 </style>
 
 <header class="topbar">
@@ -713,6 +773,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
   function showHome() {
     returnToHolder();
     cur = { id: "README", g: null };
+    delete document.documentElement.dataset.sec;
     home.hidden = false;
     course.hidden = true;
     results.hidden = true;
@@ -728,6 +789,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
     results.hidden = true;
     course.hidden = false;
     cur = { id: id, g: g };
+    document.documentElement.dataset.sec = String(idx);
     heroEl.innerHTML = heroHTML(g, idx);
     lessonsEl.innerHTML = lessonsHTML(g, id);
     stage.appendChild(pages[id]);

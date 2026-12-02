@@ -4,33 +4,68 @@
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
+
 :root {
-  --bg: #f4f5f2; --surface: #ffffff; --panel: #eef0ec; --fg: #1a1c20; --muted: #5d636c;
-  --faint: #868c95; --rule: #e2e4df; --accent: #2a5d72; --accent-soft: #e4eef2;
-  --ink: #1a1c20; --ink-fg: #ffffff; --code-bg: #f3f4f1; --hero-fg: #f5fafc;
-  --hero-a: #1d4d60; --hero-b: #3b7592;
-  --s-new: #c3c8cf; --s-learned: #c48b2c; --s-revised: #2f6fb0; --s-mastered: #2d8a5a;
-  --radius: 14px; --shadow: 0 1px 2px rgba(16, 18, 22, .05), 0 4px 16px rgba(16, 18, 22, .05);
-  color-scheme: light;
+    --p0-a: #3730a3; --p0-b: #be185d; --p0-acc: #4338ca; --p0-soft: #e8e7ff;
+    --p1-a: #1e40af; --p1-b: #3b82f6; --p1-acc: #1d4ed8; --p1-soft: #e0e9ff;
+    --p2-a: #0f5e58; --p2-b: #14b8a6; --p2-acc: #0f766e; --p2-soft: #d9f3ef;
+    --p3-a: #5b21b6; --p3-b: #a855f7; --p3-acc: #6d28d9; --p3-soft: #efe6ff;
+    --p4-a: #92400e; --p4-b: #f59e0b; --p4-acc: #b45309; --p4-soft: #fdf0d5;
+    --p5-a: #9d174d; --p5-b: #ec4899; --p5-acc: #be185d; --p5-soft: #fde6f1;
+    --p6-a: #166534; --p6-b: #22c55e; --p6-acc: #15803d; --p6-soft: #dcf7e5;
+    --p7-a: #9a3412; --p7-b: #f97316; --p7-acc: #c2410c; --p7-soft: #ffe9dc;
+    --bg: #f6f5fa; --surface: #ffffff; --panel: #efeef6; --fg: #1a1c24; --muted: #5b5f6e;
+    --faint: #868a98; --rule: #e3e2ec; --accent: var(--p0-acc); --accent-soft: var(--p0-soft);
+    --ink: #1a1c24; --ink-fg: #ffffff; --code-bg: #f3f2f8; --hero-fg: #ffffff;
+    --hero-a: var(--p0-a); --hero-b: var(--p0-b);
+    --radius: 14px; --shadow: 0 1px 2px rgba(20, 18, 40, .05), 0 4px 16px rgba(20, 18, 40, .06);
+    color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e1013; --surface: #161a1f; --panel: #1c2128; --fg: #e7e9ec; --muted: #a2a8b1;
-    --faint: #6f7680; --rule: #262c34; --accent: #8fc6dd; --accent-soft: #1a2c35;
-    --ink: #e7e9ec; --ink-fg: #0e1013; --code-bg: #1b2027; --hero-fg: #e7e9ec;
-    --hero-a: #15303b; --hero-b: #235366;
-    --s-new: #4a525c; --s-learned: #d9a04a; --s-revised: #6aa8e6; --s-mastered: #5fc08c;
-    --shadow: none; color-scheme: dark;
+    --p0-a: #1e1b4b; --p0-b: #6b1d4a; --p0-acc: #a5b4fc; --p0-soft: #1e1d3f;
+    --p1-a: #13244f; --p1-b: #1f3f7a; --p1-acc: #93c5fd; --p1-soft: #17264a;
+    --p2-a: #0d3b38; --p2-b: #13625a; --p2-acc: #5eead4; --p2-soft: #123331;
+    --p3-a: #2e1a5c; --p3-b: #5b3a9c; --p3-acc: #c4b5fd; --p3-soft: #231a3d;
+    --p4-a: #4a2e0c; --p4-b: #8a5a14; --p4-acc: #fcd34d; --p4-soft: #3a2a12;
+    --p5-a: #4a1230; --p5-b: #8a2259; --p5-acc: #f9a8d4; --p5-soft: #3a1a2b;
+    --p6-a: #123d24; --p6-b: #1f6b3d; --p6-acc: #86efac; --p6-soft: #14301f;
+    --p7-a: #4a2010; --p7-b: #8a3a18; --p7-acc: #fdba74; --p7-soft: #3a2115;
+    --bg: #0d0f14; --surface: #161922; --panel: #1d212c; --fg: #e8eaf2; --muted: #a4a9b8;
+    --faint: #6f7585; --rule: #2a2f3c; --accent: var(--p0-acc); --accent-soft: var(--p0-soft);
+    --ink: #e8eaf2; --ink-fg: #0d0f14; --code-bg: #1b1f2a; --hero-fg: #f4f6fb;
+    --hero-a: var(--p0-a); --hero-b: var(--p0-b); --shadow: none; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0e1013; --surface: #161a1f; --panel: #1c2128; --fg: #e7e9ec; --muted: #a2a8b1;
-  --faint: #6f7680; --rule: #262c34; --accent: #8fc6dd; --accent-soft: #1a2c35;
-  --ink: #e7e9ec; --ink-fg: #0e1013; --code-bg: #1b2027; --hero-fg: #e7e9ec;
-  --hero-a: #15303b; --hero-b: #235366;
-  --s-new: #4a525c; --s-learned: #d9a04a; --s-revised: #6aa8e6; --s-mastered: #5fc08c;
-  --shadow: none; color-scheme: dark;
+    --p0-a: #1e1b4b; --p0-b: #6b1d4a; --p0-acc: #a5b4fc; --p0-soft: #1e1d3f;
+    --p1-a: #13244f; --p1-b: #1f3f7a; --p1-acc: #93c5fd; --p1-soft: #17264a;
+    --p2-a: #0d3b38; --p2-b: #13625a; --p2-acc: #5eead4; --p2-soft: #123331;
+    --p3-a: #2e1a5c; --p3-b: #5b3a9c; --p3-acc: #c4b5fd; --p3-soft: #231a3d;
+    --p4-a: #4a2e0c; --p4-b: #8a5a14; --p4-acc: #fcd34d; --p4-soft: #3a2a12;
+    --p5-a: #4a1230; --p5-b: #8a2259; --p5-acc: #f9a8d4; --p5-soft: #3a1a2b;
+    --p6-a: #123d24; --p6-b: #1f6b3d; --p6-acc: #86efac; --p6-soft: #14301f;
+    --p7-a: #4a2010; --p7-b: #8a3a18; --p7-acc: #fdba74; --p7-soft: #3a2115;
+    --bg: #0d0f14; --surface: #161922; --panel: #1d212c; --fg: #e8eaf2; --muted: #a4a9b8;
+    --faint: #6f7585; --rule: #2a2f3c; --accent: var(--p0-acc); --accent-soft: var(--p0-soft);
+    --ink: #e8eaf2; --ink-fg: #0d0f14; --code-bg: #1b1f2a; --hero-fg: #f4f6fb;
+    --hero-a: var(--p0-a); --hero-b: var(--p0-b); --shadow: none; color-scheme: dark;
 }
+:root[data-sec="1"] { --hero-a: var(--p1-a); --hero-b: var(--p1-b); --accent: var(--p1-acc); --accent-soft: var(--p1-soft); --ink: var(--p1-acc); }
+.card[data-sec="1"] .card-num { color: var(--p1-acc); background: var(--p1-soft); }
+:root[data-sec="2"] { --hero-a: var(--p2-a); --hero-b: var(--p2-b); --accent: var(--p2-acc); --accent-soft: var(--p2-soft); --ink: var(--p2-acc); }
+.card[data-sec="2"] .card-num { color: var(--p2-acc); background: var(--p2-soft); }
+:root[data-sec="3"] { --hero-a: var(--p3-a); --hero-b: var(--p3-b); --accent: var(--p3-acc); --accent-soft: var(--p3-soft); --ink: var(--p3-acc); }
+.card[data-sec="3"] .card-num { color: var(--p3-acc); background: var(--p3-soft); }
+:root[data-sec="4"] { --hero-a: var(--p4-a); --hero-b: var(--p4-b); --accent: var(--p4-acc); --accent-soft: var(--p4-soft); --ink: var(--p4-acc); }
+.card[data-sec="4"] .card-num { color: var(--p4-acc); background: var(--p4-soft); }
+:root[data-sec="5"] { --hero-a: var(--p5-a); --hero-b: var(--p5-b); --accent: var(--p5-acc); --accent-soft: var(--p5-soft); --ink: var(--p5-acc); }
+.card[data-sec="5"] .card-num { color: var(--p5-acc); background: var(--p5-soft); }
+:root[data-sec="6"] { --hero-a: var(--p6-a); --hero-b: var(--p6-b); --accent: var(--p6-acc); --accent-soft: var(--p6-soft); --ink: var(--p6-acc); }
+.card[data-sec="6"] .card-num { color: var(--p6-acc); background: var(--p6-soft); }
+:root[data-sec="7"] { --hero-a: var(--p7-a); --hero-b: var(--p7-b); --accent: var(--p7-acc); --accent-soft: var(--p7-soft); --ink: var(--p7-acc); }
+.card[data-sec="7"] .card-num { color: var(--p7-acc); background: var(--p7-soft); }
+
 
 * { box-sizing: border-box; }
 body {
@@ -246,6 +281,34 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 @media (prefers-reduced-motion: reduce) {
   .hero-bar > i { transition: none; }
 }
+
+/* colour */
+body {
+  background: radial-gradient(1100px 520px at 100% -8%, var(--accent-soft), transparent 62%), var(--bg);
+  background-attachment: fixed;
+}
+.topbar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--hero-a), var(--hero-b));
+}
+.mark { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #ffffff; }
+.hero {
+  background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, .22), transparent 40%),
+              linear-gradient(135deg, var(--hero-a), var(--hero-b));
+}
+.lesson[aria-current="page"] { background: var(--accent); color: var(--ink-fg); }
+.lesson[aria-current="page"] .lnum, .lesson[aria-current="page"] .lsnip { color: var(--ink-fg); opacity: .8; }
+.lesson[aria-current="page"] .ring .track { stroke: rgba(127, 127, 127, .35); }
+.progress button[aria-pressed="true"] { color: var(--accent); }
+.sheet h2 { color: var(--accent); }
+.card-num {
+  display: inline-block; width: fit-content; padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--panel); color: var(--muted);
+}
+.card:hover { border-color: var(--accent); }
+.tab[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+.search input:focus { border-color: var(--accent); }
+.pager a:hover { border-color: var(--accent); }
 </style>
 
 <header class="topbar">
@@ -261,7 +324,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visibl
 </header>
 
 <main id="main">
-  <div id="home" hidden><header class="hero"><div class="wrap"><p class="kicker">Java · SSE interview prep</p><h1>DSA Album</h1><p class="blurb">Work through one section at a time. Mark each page as you go, and the rings fill up as you learn it.</p><div class="hero-meter"><div class="hero-bar"><i data-overall></i></div><span data-overall-text></span></div></div></header><div class="sheet"><p>Reference for SSE interviews (Google, Meta, Atlassian, Uber, Databricks). Java.</p><h3>How to read a page</h3><p>Every topic page has the same six blocks, in this order:</p><ol><li><strong>Triggers</strong>: when you see X, think Y</li><li><strong>Visual</strong>: how it works</li><li><strong>Java template</strong>: the code you retype</li><li><strong>Complexity</strong></li><li><strong>Pitfalls</strong></li><li><strong>Recall</strong>: answer from memory first, then open the answer</li></ol><h3>Progress states</h3><p><code>new</code> → <code>learned</code> → <code>revised</code> → <code>mastered</code>. Mark the state in the page header.</p><h3>Start here</h3><ul><li><a href="#4-pattern-cheatsheet--signal-to-technique">4. Signal → technique lookup</a>: use this first on any problem.</li></ul><h2>Sections</h2><div class="cards"><a class="card" href="#1-java-toolkit--00-java-foundations"><span class="card-num">17 pages</span><span class="card-title">1 · Java toolkit</span><span class="card-blurb">The operations and syntax behind every collection and utility you use in a solution.</span></a><a class="card" href="#2-data-structures--00-array"><span class="card-num">19 pages</span><span class="card-title">2 · Data structures</span><span class="card-blurb">How each structure is stored, accessed and changed, and what it is good for.</span></a><a class="card" href="#3-algorithms--01-two-pointers"><span class="card-num">27 pages</span><span class="card-title">3 · Algorithms and patterns</span><span class="card-blurb">Techniques grouped by the objective a problem asks for, with recognition cues.</span></a><a class="card" href="#4-pattern-cheatsheet--signal-to-technique"><span class="card-num">1 pages</span><span class="card-title">4 · Pattern cheat sheet</span><span class="card-blurb">A lookup from problem signal to technique. Start here on any new problem.</span></a><a class="card" href="#5-interview-mechanics--complexity-cheatsheet"><span class="card-num">2 pages</span><span class="card-title">5 · Interview mechanics</span><span class="card-blurb">Complexity tables, constraint mapping and the talk-through script.</span></a><a class="card" href="#6-lld-patterns--01-lru-cache"><span class="card-num">6 pages</span><span class="card-title">6 · Real-world problems</span><span class="card-blurb">Practical problems from real systems, such as caches, rate limiters and feeds, with Java skeletons.</span></a><a class="card" href="#7-problem-bank--README"><span class="card-num">1 pages</span><span class="card-title">7 · Problem bank</span><span class="card-blurb">Your practice log, filled in as problems are solved.</span></a></div></div></div>
+  <div id="home" hidden><header class="hero"><div class="wrap"><p class="kicker">Java · SSE interview prep</p><h1>DSA Album</h1><p class="blurb">Work through one section at a time. Mark each page as you go, and the rings fill up as you learn it.</p><div class="hero-meter"><div class="hero-bar"><i data-overall></i></div><span data-overall-text></span></div></div></header><div class="sheet"><p>Reference for SSE interviews (Google, Meta, Atlassian, Uber, Databricks). Java.</p><h3>How to read a page</h3><p>Every topic page has the same six blocks, in this order:</p><ol><li><strong>Triggers</strong>: when you see X, think Y</li><li><strong>Visual</strong>: how it works</li><li><strong>Java template</strong>: the code you retype</li><li><strong>Complexity</strong></li><li><strong>Pitfalls</strong></li><li><strong>Recall</strong>: answer from memory first, then open the answer</li></ol><h3>Progress states</h3><p><code>new</code> → <code>learned</code> → <code>revised</code> → <code>mastered</code>. Mark the state in the page header.</p><h3>Start here</h3><ul><li><a href="#4-pattern-cheatsheet--signal-to-technique">4. Signal → technique lookup</a>: use this first on any problem.</li></ul><h2>Sections</h2><div class="cards"><a class="card" data-sec="1" href="#1-java-toolkit--00-java-foundations"><span class="card-num">17 pages</span><span class="card-title">1 · Java toolkit</span><span class="card-blurb">The operations and syntax behind every collection and utility you use in a solution.</span></a><a class="card" data-sec="2" href="#2-data-structures--00-array"><span class="card-num">19 pages</span><span class="card-title">2 · Data structures</span><span class="card-blurb">How each structure is stored, accessed and changed, and what it is good for.</span></a><a class="card" data-sec="3" href="#3-algorithms--01-two-pointers"><span class="card-num">27 pages</span><span class="card-title">3 · Algorithms and patterns</span><span class="card-blurb">Techniques grouped by the objective a problem asks for, with recognition cues.</span></a><a class="card" data-sec="4" href="#4-pattern-cheatsheet--signal-to-technique"><span class="card-num">1 pages</span><span class="card-title">4 · Pattern cheat sheet</span><span class="card-blurb">A lookup from problem signal to technique. Start here on any new problem.</span></a><a class="card" data-sec="5" href="#5-interview-mechanics--complexity-cheatsheet"><span class="card-num">2 pages</span><span class="card-title">5 · Interview mechanics</span><span class="card-blurb">Complexity tables, constraint mapping and the talk-through script.</span></a><a class="card" data-sec="6" href="#6-lld-patterns--01-lru-cache"><span class="card-num">6 pages</span><span class="card-title">6 · Real-world problems</span><span class="card-blurb">Practical problems from real systems, such as caches, rate limiters and feeds, with Java skeletons.</span></a><a class="card" data-sec="7" href="#7-problem-bank--README"><span class="card-num">1 pages</span><span class="card-title">7 · Problem bank</span><span class="card-blurb">Your practice log, filled in as problems are solved.</span></a></div></div></div>
 
   <div id="course" hidden>
     <header class="hero" id="course-hero"></header>
@@ -1970,6 +2033,7 @@ Stop after 10 items.</code></pre></div><h3>Java template</h3><div class="codewra
   function showHome() {
     returnToHolder();
     cur = { id: "README", g: null };
+    delete document.documentElement.dataset.sec;
     home.hidden = false;
     course.hidden = true;
     results.hidden = true;
@@ -1985,6 +2049,7 @@ Stop after 10 items.</code></pre></div><h3>Java template</h3><div class="codewra
     results.hidden = true;
     course.hidden = false;
     cur = { id: id, g: g };
+    document.documentElement.dataset.sec = String(idx);
     heroEl.innerHTML = heroHTML(g, idx);
     lessonsEl.innerHTML = lessonsHTML(g, id);
     stage.appendChild(pages[id]);
