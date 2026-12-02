@@ -22,7 +22,7 @@ OUT = ROOT / "index.html"
 # ---- Album settings: change these for a new album -------------------------
 ALBUM_TITLE = "DSA Album"                       # browser tab, brand name, home heading
 ALBUM_MARK = "DSA"                              # short text inside the logo square
-ALBUM_KICKER = "Java · SSE interview prep"      # small line above the home heading
+ALBUM_KICKER = "Java · JavaScript · Go · SSE interview prep"  # small line above the home heading
 ALBUM_HOME_BLURB = ("Work through one section at a time. Mark each page as you go, "
                     "and the rings fill up as you learn it.")
 STORAGE_KEY = "dsa-album-progress"              # localStorage key for progress
@@ -30,6 +30,8 @@ STORAGE_KEY = "dsa-album-progress"              # localStorage key for progress
 
 GROUP_NAMES = {
     "1-java-toolkit": "1 · Java toolkit",
+    "1b-js-toolkit": "1b · JavaScript toolkit",
+    "1c-go-toolkit": "1c · Go toolkit",
     "2-data-structures": "2 · Data structures",
     "3-algorithms": "3 · Algorithms and patterns",
     "4-pattern-cheatsheet": "4 · Pattern cheat sheet",
@@ -40,6 +42,8 @@ GROUP_NAMES = {
 
 GROUP_SHORT = {
     "1-java-toolkit": "Java toolkit",
+    "1b-js-toolkit": "JavaScript toolkit",
+    "1c-go-toolkit": "Go toolkit",
     "2-data-structures": "Data structures",
     "3-algorithms": "Algorithms",
     "4-pattern-cheatsheet": "Cheat sheet",
@@ -50,6 +54,8 @@ GROUP_SHORT = {
 
 GROUP_BLURBS = {
     "1-java-toolkit": "The operations and syntax behind every collection and utility you use in a solution.",
+    "1b-js-toolkit": "The same tools in JavaScript: arrays, Map and Set, a hand-written heap, and numeric pitfalls.",
+    "1c-go-toolkit": "The same tools in Go: slices, maps, container/heap, sort and the common panics and compile errors.",
     "2-data-structures": "How each structure is stored, accessed and changed, and what it is good for.",
     "3-algorithms": "Techniques grouped by the objective a problem asks for, with recognition cues.",
     "4-pattern-cheatsheet": "A lookup from problem signal to technique. Start here on any new problem.",
@@ -339,6 +345,8 @@ PAL = {
     5: {"l": ("#9d174d", "#ec4899", "#be185d", "#fde6f1"), "d": ("#4a1230", "#8a2259", "#f9a8d4", "#3a1a2b")},
     6: {"l": ("#166534", "#22c55e", "#15803d", "#dcf7e5"), "d": ("#123d24", "#1f6b3d", "#86efac", "#14301f")},
     7: {"l": ("#9a3412", "#f97316", "#c2410c", "#ffe9dc"), "d": ("#4a2010", "#8a3a18", "#fdba74", "#3a2115")},
+    8: {"l": ("#334155", "#64748b", "#475569", "#e6eaf0"), "d": ("#1e2633", "#3a4658", "#cbd5e1", "#1f2630")},
+    9: {"l": ("#78350f", "#d97706", "#92400e", "#fdf1dc"), "d": ("#3d2a0c", "#7a5414", "#fcd34d", "#33270f")},
 }
 
 
