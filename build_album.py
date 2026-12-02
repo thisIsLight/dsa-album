@@ -29,15 +29,15 @@ STORAGE_KEY = "dsa-album-progress"              # localStorage key for progress
 # ---------------------------------------------------------------------------
 
 GROUP_NAMES = {
-    "1-java-toolkit": "1 · Java toolkit",
-    "1b-js-toolkit": "1b · JavaScript toolkit",
-    "1c-go-toolkit": "1c · Go toolkit",
-    "2-data-structures": "2 · Data structures",
-    "3-algorithms": "3 · Algorithms and patterns",
-    "4-pattern-cheatsheet": "4 · Pattern cheat sheet",
-    "5-interview-mechanics": "5 · Interview mechanics",
-    "6-lld-patterns": "6 · Real-world problems",
-    "7-problem-bank": "7 · Problem bank",
+    "1-java-toolkit": "Java toolkit",
+    "1b-js-toolkit": "JavaScript toolkit",
+    "1c-go-toolkit": "Go toolkit",
+    "2-data-structures": "Data structures",
+    "3-algorithms": "Algorithms and patterns",
+    "4-pattern-cheatsheet": "Pattern cheat sheet",
+    "5-interview-mechanics": "Interview mechanics",
+    "6-lld-patterns": "Real-world problems",
+    "7-problem-bank": "Problem bank",
 }
 
 GROUP_SHORT = {
@@ -741,7 +741,7 @@ body {
     var c = countsFor(g.ids);
     var pct = g.ids.length ? Math.round((c.mastered / g.ids.length) * 100) : 0;
     return '<div class="wrap">' +
-      '<p class="kicker">Section ' + idx + " of " + groups.length + " · " + g.ids.length + " pages</p>" +
+      '<p class="kicker">' + g.ids.length + " pages</p>" +
       "<h1>" + esc(g.name) + "</h1>" +
       '<p class="blurb">' + esc(g.blurb) + "</p>" +
       '<div class="hero-meter"><div class="hero-bar"><i style="width:' + pct + '%"></i></div>' +
