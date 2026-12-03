@@ -60,5 +60,62 @@ Why embed both the documents and the query with the same model?
 The same embedding model places text with similar meaning near each other, so search finds relevant passages even when the wording differs.
 </details>
 
-## Sources
-Grokking building blocks (AI building blocks) and AI case studies (ChatGPT, customer support bot, code assistant); AlgoMaster System Design Fundamentals (vector databases).
+## Deep dive
+<details><summary>In-depth explanation</summary>
+
+Serving a language model is different from serving a web API. Each request is slow and costly, work is measured in tokens rather than requests, and the model needs large amounts of GPU memory. The design questions are cost per request, latency the user feels, and how to keep answers grounded in the right documents.
+
+### Inference in two phases
+A model generates text in two phases:
+- **Prefill.** The prompt is processed in one pass. Work grows with prompt length. This phase is compute-heavy.
+- **Decode.** Output tokens are produced one at a time. Each token reuses a **KV cache** of attention states from earlier tokens. This phase is limited by memory bandwidth, and the KV cache grows with both prompt and output length.
+
+The metrics that match user experience:
+- **Time to first token (TTFT).** How long until text starts appearing. Driven by prefill and queueing.
+- **Inter-token latency.** The pause between tokens. Driven by decode speed.
+- **Throughput.** Tokens per second per GPU, which sets cost.
+
+### Batching
+A GPU is wasteful with one request at a time. Batching runs several requests together:
+- **Static batching** waits for a full batch. Adds delay.
+- **Continuous batching** adds new requests to the running batch as earlier ones finish. Much better throughput and latency. Modern serving systems use it.
+
+The trade-off is a small added wait to fill a batch. Set a maximum wait, such as 20 ms, so a lone request is not stuck.
+
+### Cost and capacity
+Providers bill per input and output token. A design should estimate tokens per request, requests per day, and GPUs needed. Options to lower cost: a smaller model for easy requests (routing), quantization (fewer bits per weight, less memory, some quality loss), and caching.
+
+### Caching model responses
+- **Exact-match cache.** Key = hash of model version and prompt. Works for repeated identical requests, such as a fixed FAQ. Free-form chat rarely repeats exactly.
+- **Semantic cache.** Find a past prompt whose embedding is close, and reuse its answer. Higher hit rate, but a wrong match returns a wrong answer, so use a high similarity threshold and log the matches.
+
+### Retrieval-augmented generation (RAG)
+To answer from private documents without retraining the model:
+1. **Chunk** the documents, for example 300 to 500 tokens each, with a small overlap so sentences at a boundary are not lost.
+2. **Embed** each chunk into a vector with an embedding model. Store the vectors in a vector index.
+3. **Retrieve** for a query: embed the query, find the top K nearest chunks (K around 5).
+4. **Generate**: put the chunks in the prompt, with instructions to answer only from them and cite them.
+
+**Approximate nearest neighbour search.** Exact search compares the query to every vector, which is too slow at scale. HNSW builds a layered graph where each search walks a few edges, so it runs in about O(log n) time. It trades a little recall (some true neighbours missed) for speed.
+
+**Hybrid search.** Keyword search (BM25) and vector search each miss things the other finds. Combine them, and re-rank the merged results with a stronger model.
+
+### Evaluation and safety
+Measure before and after every change:
+- **Retrieval quality.** Recall at K: does the right chunk appear in the top K?
+- **Answer quality.** Groundedness: is each claim supported by the retrieved text? Human review on a sample, plus automated checks.
+- **Guardrails.** Filter unsafe input and output, and refuse requests outside the product's scope.
+
+A model upgrade can make answers better in one way and worse in another. A fixed evaluation set is how you tell.
+
+### Fallbacks
+Set a timeout on model calls. On timeout, route to a smaller model or a canned response, and bound the request queue so overload fails fast instead of piling up.
+
+### How to say it
+"Answers come from a RAG pipeline: documents are chunked and embedded into an HNSW index, the top five chunks go into the prompt, and the model must cite them. Serving uses continuous batching on a GPU pool, with a 20 ms batching window. Exact-match caching handles repeated FAQs, and a fixed evaluation set guards quality."
+
+### Common mistakes
+- Assuming cache hits on free-form prompts.
+- Sending too much context, which raises cost and latency.
+- No evaluation set, so no way to know a change helped.
+</details>

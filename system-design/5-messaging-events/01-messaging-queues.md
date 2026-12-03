@@ -59,5 +59,45 @@ What is a dead-letter queue for?
 It holds messages that failed too many times, so they stop blocking the main queue. They can be inspected and replayed later.
 </details>
 
-## Sources
-Hello Interview core concepts (messaging); AlgoMaster 30 concepts (message queues, delivery, dead-letter queues); Grokking building blocks (messaging queue, pub-sub).
+## Deep dive
+<details><summary>In-depth explanation</summary>
+
+Messaging lets one service hand work or news to another without waiting for it. Three styles come up in designs, and interviewers often ask which one you picked and what happens when things fail.
+
+### Three models
+- **Queue (work queue).** A message is delivered to one consumer, which processes it and acknowledges it. Good for background jobs such as sending email or resizing images. Amazon SQS works this way.
+- **Pub/sub.** A published message reaches every subscriber to the topic, and each gets its own copy. Good for fan-out: one "order placed" event goes to billing, shipping and analytics.
+- **Log.** Messages are appended to partitions and kept for a retention period. Consumers track their own offsets, so they can replay history or start from any point. Kafka works this way. A consumer group shares partitions among its members, so each partition is read by one member at a time.
+
+### Acknowledgement and visibility
+In a queue, a consumer receives a message and it becomes invisible for a visibility timeout (say 30 seconds). If the consumer acknowledges it, the message is deleted. If not, it becomes visible again and another consumer gets it. This is why processing can happen twice: a consumer can finish the work, crash before acknowledging, and the message is redelivered.
+
+### Delivery guarantees
+- **At most once.** Acknowledge before processing. A crash loses the message.
+- **At least once.** Acknowledge after processing. A crash causes a duplicate. This is the usual default.
+- **Exactly once.** Achievable inside a system, with idempotent producers and transactional reads and writes (Kafka supports this). Across an external side effect, such as a payment call, it is still only achieved by idempotency keys on that call.
+
+The practical rule: design the consumer to tolerate duplicates. Store the message ID with the result, and skip messages already seen.
+
+### Ordering
+Kafka orders messages within a partition only. Choose the partition key to match the ordering need: all events for one order use the order ID as the key, so they stay in order. Ordering across partitions is not guaranteed. A queue like SQS offers ordering only in its FIFO variant, with lower throughput.
+
+### Dead-letter queues
+A message that fails processing a set number of times (say 3, with backoff) moves to a dead-letter queue. The main queue keeps flowing, and an engineer can inspect the messages, fix the bug, and replay them. Without this, one bad message blocks a queue or loops forever (a poison message).
+
+### Backpressure
+If producers are faster than consumers, the queue grows until memory or storage runs out. Options:
+- Bound the queue length, and make producers wait or fail when it is full.
+- Scale consumers up when consumer lag (messages behind) rises.
+- Shed low-priority work first.
+
+Consumer lag is the key metric: how far behind the newest message each consumer is.
+
+### How to say it
+"Image resizing goes through an SQS queue, with 3 retries and a dead-letter queue. The order events go to a Kafka topic partitioned by order ID, so billing, shipping and analytics each read their own copy, in order per order. Handlers are idempotent."
+
+### Common mistakes
+- Assuming exactly-once delivery without saying how.
+- Expecting order across partitions.
+- Unbounded queues.
+</details>

@@ -62,5 +62,52 @@ What does R + W > N guarantee under normal quorum operation?
 Every read set overlaps every successful write set, so at least one replica in the read holds the newest value.
 </details>
 
-## Sources
-Dynamo paper (partitioning, quorums, vector clocks, hinted handoff, Merkle trees, membership, §4.2–4.8); Hello Interview core concepts (CAP and consistency); MIT 6.5840 lecture 8 (linearizability).
+## Deep dive
+<details><summary>In-depth explanation</summary>
+
+Consistency is about what a reader is allowed to see after a write. Replication makes it a real problem: copies can disagree for a while. This page covers the levels of consistency, how quorums control them, and how Dynamo-style systems stay available and repair themselves.
+
+### Consistency levels
+From strongest to weakest:
+- **Linearizable.** Every operation appears to take effect at one instant between its start and end. Once a write returns, every later read sees it. Expensive, because replicas must coordinate on each operation.
+- **Sequential.** All clients see the operations in one order, but not necessarily real-time order.
+- **Causal.** Operations that depend on each other appear in order for everyone. Two unrelated writes can appear in either order.
+- **Eventual.** If no new writes happen, all replicas converge eventually. Nothing is promised in between.
+
+### CAP and PACELC, precisely
+CAP says that during a network partition, a system must choose between consistency (every read sees the latest write, or fails) and availability (every request gets a response). Partitions happen, so the choice is real when they occur. PACELC adds the everyday trade-off: without a partition, the choice is between latency and consistency, because strong consistency needs more round trips.
+
+### Quorums: N, W, R
+With N replicas, a write waits for W acknowledgements and a read asks R replicas and takes the newest version.
+- If R + W > N, every read set overlaps every successful write set, so a read sees the newest committed value (under normal operation).
+- N=3, W=2, R=2 is the common example.
+- W=1, R=1 is fastest and weakest.
+- W=N, R=1 makes writes slow and reads fast, and any single failure blocks writes.
+
+Quorums do not give linearizability by themselves. Concurrent writes, failed writes, and sloppy quorums all weaken the guarantee.
+
+### Dynamo's approach to failures
+The Dynamo paper describes a store that prefers availability. Each key has a preference list of N nodes on the ring. Three mechanisms keep it running:
+
+**Sloppy quorum and hinted handoff (§4.6).** If a preferred node is down, a write goes to the next healthy node on the ring instead. That node stores the write with a hint naming the intended owner, and hands it back when the owner returns. Writes succeed during failures, at the cost of the overlap guarantee above.
+
+**Vector clocks (§4.4).** Each version carries a list of (node, counter) pairs. Version A is an ancestor of B if A's counters are all less than or equal to B's. If neither is an ancestor, the versions are concurrent, and the system keeps both as siblings. The application merges them. Dynamo's example is a shopping cart: merging two carts loses no items, while last-write-wins would drop one.
+
+**Read repair and anti-entropy (§4.6–4.7).** During a read, the coordinator sees that some replicas are stale, and writes the newest version back to them. This is read repair. For data that is rarely read, anti-entropy runs in the background. Each replica keeps a Merkle tree per key range, a tree of hashes. Two replicas compare root hashes. If equal, nothing to sync. If not, they descend the tree and exchange only the differing ranges.
+
+### Last-write-wins
+The simplest conflict rule keeps the version with the latest timestamp. It is easy to build, but concurrent updates silently lose one of them. Use it only where losing an update is acceptable, such as a "last seen" timestamp.
+
+### Choosing per data type
+- **Money and inventory.** Strong consistency. Writes go to a leader, or to a quorum with W=N. Reads for decisions come from the leader.
+- **Booking limits.** Strong, or a conditional write that rejects a second booking of the same seat.
+- **Feeds, counts, profiles.** Eventual. Reads are fast, and staleness of a few seconds is invisible.
+
+### How to say it
+"Payments use a leader with synchronous replication. The shopping cart is leaderless with N=3, W=2, R=2, and conflicting versions are merged, as in the Dynamo paper. Feed reads are eventually consistent."
+
+### Common mistakes
+- Saying "quorum gives strong consistency" without the sloppy-quorum caveat.
+- Using last-write-wins for data where updates must not be lost.
+- Describing CAP as a choice you make all the time. It applies during partitions.
+</details>

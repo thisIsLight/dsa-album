@@ -150,12 +150,22 @@ def render_blocks(lines, cur_dir):
             start = i
             i += 1
             body = []
+            label = None  # the dropdown title written in the Markdown, if any
+            m = re.search(r"<summary>(.*?)</summary>", lines[start])
+            if m:
+                label = m.group(1).strip()
             while i < n and not lines[i].strip().startswith("</details>"):
                 raw = lines[i]
-                if "<summary>" not in raw:
+                m = re.search(r"<summary>(.*?)</summary>", raw)
+                if m:
+                    label = label or m.group(1).strip()
+                elif "<summary>" not in raw:
                     body.append(raw)
                 i += 1
             i += 1
+            # "Answer" is the default recall label, shown as "Show answer"; any other title is kept.
+            if not label or label == "Answer":
+                label = "Show answer"
             # Some pages write the question inside the dropdown. When the line before the
             # dropdown is the "## Recall" heading, move the question out, above the answer.
             prev = next((ln.strip() for ln in reversed(lines[:start]) if ln.strip()), "")
@@ -166,7 +176,7 @@ def render_blocks(lines, cur_dir):
                     out.append(render_blocks([body[k][:cut].strip()], cur_dir))
                     body[k] = body[k][cut:].strip()
             out.append(
-                '<details class="answer"><summary>Show answer</summary>'
+                '<details class="answer"><summary>' + html.escape(label, quote=False) + "</summary>"
                 + render_blocks(body, cur_dir)
                 + "</details>"
             )
