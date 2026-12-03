@@ -26,6 +26,8 @@ ALBUM_KICKER = "Java · SSE interview prep"      # small line above the home hea
 ALBUM_HOME_BLURB = ("Work through one section at a time. Mark each page as you go, "
                     "and the rings fill up as you learn it.")
 STORAGE_KEY = "dsa-album-progress"              # localStorage key for progress
+HUB_URL = "https://thisislight.github.io/dsa-album/"  # link back to the Switch 1.0 hub ("" to hide it)
+HUB_LABEL = "Switch 1.0"                        # text of that link
 # ---------------------------------------------------------------------------
 
 GROUP_NAMES = {
@@ -332,6 +334,9 @@ def build():
     doc = doc.replace("__TITLE__", html.escape(ALBUM_TITLE))
     doc = doc.replace("__MARK__", html.escape(ALBUM_MARK))
     doc = doc.replace("__STORAGE_KEY__", STORAGE_KEY)
+    hub = (f'<a class="hub-link" href="{html.escape(HUB_URL, quote=True)}">&larr; {html.escape(HUB_LABEL)}</a>'
+           if HUB_URL else "")
+    doc = doc.replace("__HUB_LINK__", hub)
     doc = doc.replace("__TABS__", "".join(tabs))
     doc = doc.replace("__HOME__", home_html)
     doc = doc.replace("__SECTIONS__", "".join(sections))
@@ -419,6 +424,8 @@ body {
 }
 .topbar .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); flex: none; }
+.hub-link { font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; flex: none; padding: 6px 10px; margin-left: -10px; border-radius: 8px; }
+.hub-link:hover { color: var(--fg); background: var(--panel); }
 .mark {
   width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: var(--bg);
   display: grid; place-items: center; font: 600 12px/1 "JetBrains Mono", ui-monospace, monospace;
@@ -654,7 +661,7 @@ body {
 
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href="#README"><span class="mark" aria-hidden="true">__MARK__</span><span class="brand-name">__TITLE__</span></a>
+    __HUB_LINK__<a class="brand" href="#README"><span class="mark" aria-hidden="true">__MARK__</span><span class="brand-name">__TITLE__</span></a>
     <nav class="tabs" id="tabs" aria-label="Sections">__TABS__</nav>
     <label class="search">
       <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search pages</span>
