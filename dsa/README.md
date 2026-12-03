@@ -1,5 +1,7 @@
 # DSA Album
 
+Reference for SSE interviews (Google, Meta, Atlassian, Uber, Databricks). Java.
+
 ## How to read a page
 Every topic page has the same six blocks, in this order:
 1. **Triggers**: when you see X, think Y

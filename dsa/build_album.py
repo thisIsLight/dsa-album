@@ -309,8 +309,8 @@ def build():
         '<span data-overall-text></span></div>'
         '</div></header>'
         '<div class="sheet">'
-        + '<h2>Sections</h2><div class="cards">' + "".join(cards) + "</div>"
         + home["body"]
+        + '<h2>Sections</h2><div class="cards">' + "".join(cards) + "</div>"
         + "</div>"
     )
 
