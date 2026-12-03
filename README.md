@@ -1,6 +1,6 @@
 # DSA Album
 
-Reference for SSE interviews (Google, Meta, Atlassian, Uber, Databricks). Solutions are in Java, with JavaScript and Go toolkits (sections 1b and 1c) for the same ideas in those languages.
+Reference for SSE interviews (Google, Meta, Atlassian, Uber, Databricks). Java.
 
 ## How to read a page
 Every topic page has the same six blocks, in this order:
@@ -37,32 +37,6 @@ Every topic page has the same six blocks, in this order:
 - [14 Arrays utility](1-java-toolkit/14-arrays-utility.md)
 - [15 Collections utility](1-java-toolkit/15-collections-utility.md)
 - [16 Java pitfalls checklist](1-java-toolkit/16-java-pitfalls.md)
-
-### JavaScript toolkit
-- [00 JavaScript foundations](1b-js-toolkit/00-js-foundations.md)
-- [01 Arrays](1b-js-toolkit/01-arrays.md)
-- [02 String](1b-js-toolkit/02-string.md)
-- [03 Map](1b-js-toolkit/03-map.md)
-- [04 Set](1b-js-toolkit/04-set.md)
-- [05 Queue and deque](1b-js-toolkit/05-queue-deque.md)
-- [06 Heap and priority queue](1b-js-toolkit/06-heap-priority-queue.md)
-- [07 Stack](1b-js-toolkit/07-stack.md)
-- [08 Sorting and comparators](1b-js-toolkit/08-sort-comparator.md)
-- [09 Numbers, bit operations and BigInt](1b-js-toolkit/09-numbers-bigint.md)
-- [10 JavaScript pitfalls checklist](1b-js-toolkit/10-js-pitfalls.md)
-
-### Go toolkit
-- [00 Go foundations](1c-go-toolkit/00-go-foundations.md)
-- [01 Slices](1c-go-toolkit/01-slices.md)
-- [02 Strings and runes](1c-go-toolkit/02-strings-runes.md)
-- [03 Maps](1c-go-toolkit/03-maps.md)
-- [04 Sets](1c-go-toolkit/04-sets.md)
-- [05 Queue and deque](1c-go-toolkit/05-queue-deque.md)
-- [06 Heap (container/heap)](1c-go-toolkit/06-heap.md)
-- [07 Stack](1c-go-toolkit/07-stack.md)
-- [08 Sorting](1c-go-toolkit/08-sort.md)
-- [09 Math, bits and modular arithmetic](1c-go-toolkit/09-math-bits.md)
-- [10 Go pitfalls checklist](1c-go-toolkit/10-go-pitfalls.md)
 
 ### Data structures
 - [00 Array](2-data-structures/00-array.md)
