@@ -314,7 +314,7 @@ def build():
         + "</div>"
     )
 
-    tabs = ['<a href="#README" data-group="README" class="tab">Overview</a>']
+    tabs = []  # the album name in the toolbar is the link back to the overview
     for g in groups:
         short = GROUP_SHORT.get(g["key"], g["name"])
         tabs.append(f'<a href="#{g["ids"][0]}" data-group="{g["key"]}" class="tab">{html.escape(short)}</a>')
@@ -661,7 +661,7 @@ body {
 
 <header class="topbar">
   <div class="wrap">
-    __HUB_LINK__<span class="brand"><span class="mark" aria-hidden="true">__MARK__</span><span class="brand-name">__TITLE__</span></span>
+    __HUB_LINK__<a class="brand" href="#README"><span class="mark" aria-hidden="true">__MARK__</span><span class="brand-name">__TITLE__</span></a>
     <nav class="tabs" id="tabs" aria-label="Sections">__TABS__</nav>
     <label class="search">
       <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search pages</span>
