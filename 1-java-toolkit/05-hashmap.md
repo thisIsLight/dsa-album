@@ -76,7 +76,10 @@ for (char ch : s.toCharArray()) map.merge(ch, 1, Integer::sum);
 - Internals to know: default capacity 16, load factor 0.75, bucket becomes a tree at 8 entries (and table at least 64).
 
 ## Recall
+
+Write a one-line frequency count for the characters of `s`, and say why `getOrDefault` matters.
+
 <details><summary>Answer</summary>
 
-Write a one-line frequency count for the characters of `s`, and say why `getOrDefault` matters. `for (char c : s.toCharArray()) map.merge(c, 1, Integer::sum);`. `get` returns null for a missing key, and unboxing null into `int` throws NPE.
+`for (char c : s.toCharArray()) map.merge(c, 1, Integer::sum);`. `get` returns null for a missing key, and unboxing null into `int` throws NPE.
 </details>

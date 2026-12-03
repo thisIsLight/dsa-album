@@ -48,7 +48,10 @@ Pitfalls checklist
 | 4 | Remove Element (27), removing during iteration | 3 |
 
 ## Recall
+
+Name two overflow risks in a binary search and in a comparator.
+
 <details><summary>Answer</summary>
 
-Name two overflow risks in a binary search and in a comparator. Binary search: `(lo + hi) / 2` overflows; use `lo + (hi - lo) / 2`. Comparator: `a - b` overflows; use `Integer.compare`.
+Binary search: `(lo + hi) / 2` overflows; use `lo + (hi - lo) / 2`. Comparator: `a - b` overflows; use `Integer.compare`.
 </details>

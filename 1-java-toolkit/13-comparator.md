@@ -64,7 +64,10 @@ Comparison is O(1). Sorting with a comparator: O(n log n) comparisons.
 - Lambdas with `int[]` need an explicit type in a chain: `(int[] a) -> a[0]`.
 
 ## Recall
+
+Sort `int[][] intervals` by start ascending, then end descending, in one line.
+
 <details><summary>Answer</summary>
 
-Sort `int[][] intervals` by start ascending, then end descending, in one line. `Arrays.sort(intervals, Comparator.comparingInt((int[] a) -> a[0]).thenComparingInt(a -> -a[1]));` (negating end avoids overflow-prone subtraction.)
+`Arrays.sort(intervals, Comparator.comparingInt((int[] a) -> a[0]).thenComparingInt(a -> -a[1]));` (negating end avoids overflow-prone subtraction.)
 </details>
