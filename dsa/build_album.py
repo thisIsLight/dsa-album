@@ -661,7 +661,7 @@ body {
 
 <header class="topbar">
   <div class="wrap">
-    __HUB_LINK__<a class="brand" href="#README"><span class="mark" aria-hidden="true">__MARK__</span><span class="brand-name">__TITLE__</span></a>
+    __HUB_LINK__<span class="brand"><span class="mark" aria-hidden="true">__MARK__</span><span class="brand-name">__TITLE__</span></span>
     <nav class="tabs" id="tabs" aria-label="Sections">__TABS__</nav>
     <label class="search">
       <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search pages</span>
