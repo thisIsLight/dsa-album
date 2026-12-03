@@ -1,0 +1,773 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>System Design Album</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root {
+    --p0-a: #3730a3; --p0-b: #be185d; --p0-acc: #4338ca; --p0-soft: #e8e7ff;
+    --p1-a: #1e40af; --p1-b: #3b82f6; --p1-acc: #1d4ed8; --p1-soft: #e0e9ff;
+    --p2-a: #0f5e58; --p2-b: #14b8a6; --p2-acc: #0f766e; --p2-soft: #d9f3ef;
+    --p3-a: #5b21b6; --p3-b: #a855f7; --p3-acc: #6d28d9; --p3-soft: #efe6ff;
+    --p4-a: #92400e; --p4-b: #f59e0b; --p4-acc: #b45309; --p4-soft: #fdf0d5;
+    --p5-a: #9d174d; --p5-b: #ec4899; --p5-acc: #be185d; --p5-soft: #fde6f1;
+    --p6-a: #166534; --p6-b: #22c55e; --p6-acc: #15803d; --p6-soft: #dcf7e5;
+    --p7-a: #9a3412; --p7-b: #f97316; --p7-acc: #c2410c; --p7-soft: #ffe9dc;
+    --bg: #f6f5fa; --surface: #ffffff; --panel: #efeef6; --fg: #1a1c24; --muted: #5b5f6e;
+    --faint: #868a98; --rule: #e3e2ec; --accent: var(--p0-acc); --accent-soft: var(--p0-soft);
+    --ink: #1a1c24; --ink-fg: #ffffff; --code-bg: #f3f2f8; --hero-fg: #ffffff;
+    --hero-a: var(--p0-a); --hero-b: var(--p0-b);
+    --radius: 14px; --shadow: 0 1px 2px rgba(20, 18, 40, .05), 0 4px 16px rgba(20, 18, 40, .06);
+    color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --p0-a: #1e1b4b; --p0-b: #6b1d4a; --p0-acc: #a5b4fc; --p0-soft: #1e1d3f;
+    --p1-a: #13244f; --p1-b: #1f3f7a; --p1-acc: #93c5fd; --p1-soft: #17264a;
+    --p2-a: #0d3b38; --p2-b: #13625a; --p2-acc: #5eead4; --p2-soft: #123331;
+    --p3-a: #2e1a5c; --p3-b: #5b3a9c; --p3-acc: #c4b5fd; --p3-soft: #231a3d;
+    --p4-a: #4a2e0c; --p4-b: #8a5a14; --p4-acc: #fcd34d; --p4-soft: #3a2a12;
+    --p5-a: #4a1230; --p5-b: #8a2259; --p5-acc: #f9a8d4; --p5-soft: #3a1a2b;
+    --p6-a: #123d24; --p6-b: #1f6b3d; --p6-acc: #86efac; --p6-soft: #14301f;
+    --p7-a: #4a2010; --p7-b: #8a3a18; --p7-acc: #fdba74; --p7-soft: #3a2115;
+    --bg: #0d0f14; --surface: #161922; --panel: #1d212c; --fg: #e8eaf2; --muted: #a4a9b8;
+    --faint: #6f7585; --rule: #2a2f3c; --accent: var(--p0-acc); --accent-soft: var(--p0-soft);
+    --ink: #e8eaf2; --ink-fg: #0d0f14; --code-bg: #1b1f2a; --hero-fg: #f4f6fb;
+    --hero-a: var(--p0-a); --hero-b: var(--p0-b); --shadow: none; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+    --p0-a: #1e1b4b; --p0-b: #6b1d4a; --p0-acc: #a5b4fc; --p0-soft: #1e1d3f;
+    --p1-a: #13244f; --p1-b: #1f3f7a; --p1-acc: #93c5fd; --p1-soft: #17264a;
+    --p2-a: #0d3b38; --p2-b: #13625a; --p2-acc: #5eead4; --p2-soft: #123331;
+    --p3-a: #2e1a5c; --p3-b: #5b3a9c; --p3-acc: #c4b5fd; --p3-soft: #231a3d;
+    --p4-a: #4a2e0c; --p4-b: #8a5a14; --p4-acc: #fcd34d; --p4-soft: #3a2a12;
+    --p5-a: #4a1230; --p5-b: #8a2259; --p5-acc: #f9a8d4; --p5-soft: #3a1a2b;
+    --p6-a: #123d24; --p6-b: #1f6b3d; --p6-acc: #86efac; --p6-soft: #14301f;
+    --p7-a: #4a2010; --p7-b: #8a3a18; --p7-acc: #fdba74; --p7-soft: #3a2115;
+    --bg: #0d0f14; --surface: #161922; --panel: #1d212c; --fg: #e8eaf2; --muted: #a4a9b8;
+    --faint: #6f7585; --rule: #2a2f3c; --accent: var(--p0-acc); --accent-soft: var(--p0-soft);
+    --ink: #e8eaf2; --ink-fg: #0d0f14; --code-bg: #1b1f2a; --hero-fg: #f4f6fb;
+    --hero-a: var(--p0-a); --hero-b: var(--p0-b); --shadow: none; color-scheme: dark;
+}
+:root[data-sec="1"] { --hero-a: var(--p1-a); --hero-b: var(--p1-b); --accent: var(--p1-acc); --accent-soft: var(--p1-soft); --ink: var(--p1-acc); }
+.card[data-sec="1"] .card-num { color: var(--p1-acc); background: var(--p1-soft); }
+:root[data-sec="2"] { --hero-a: var(--p2-a); --hero-b: var(--p2-b); --accent: var(--p2-acc); --accent-soft: var(--p2-soft); --ink: var(--p2-acc); }
+.card[data-sec="2"] .card-num { color: var(--p2-acc); background: var(--p2-soft); }
+:root[data-sec="3"] { --hero-a: var(--p3-a); --hero-b: var(--p3-b); --accent: var(--p3-acc); --accent-soft: var(--p3-soft); --ink: var(--p3-acc); }
+.card[data-sec="3"] .card-num { color: var(--p3-acc); background: var(--p3-soft); }
+:root[data-sec="4"] { --hero-a: var(--p4-a); --hero-b: var(--p4-b); --accent: var(--p4-acc); --accent-soft: var(--p4-soft); --ink: var(--p4-acc); }
+.card[data-sec="4"] .card-num { color: var(--p4-acc); background: var(--p4-soft); }
+:root[data-sec="5"] { --hero-a: var(--p5-a); --hero-b: var(--p5-b); --accent: var(--p5-acc); --accent-soft: var(--p5-soft); --ink: var(--p5-acc); }
+.card[data-sec="5"] .card-num { color: var(--p5-acc); background: var(--p5-soft); }
+:root[data-sec="6"] { --hero-a: var(--p6-a); --hero-b: var(--p6-b); --accent: var(--p6-acc); --accent-soft: var(--p6-soft); --ink: var(--p6-acc); }
+.card[data-sec="6"] .card-num { color: var(--p6-acc); background: var(--p6-soft); }
+:root[data-sec="7"] { --hero-a: var(--p7-a); --hero-b: var(--p7-b); --accent: var(--p7-acc); --accent-soft: var(--p7-soft); --ink: var(--p7-acc); }
+.card[data-sec="7"] .card-num { color: var(--p7-acc); background: var(--p7-soft); }
+
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); margin: 0;
+  font: 16px/1.7 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1400px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 20; background: var(--surface); border-bottom: 1px solid var(--rule);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 20px; min-height: 60px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--fg); flex: none; }
+.hub-link { font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; flex: none; padding: 6px 10px; margin-left: -10px; border-radius: 8px; }
+.hub-link:hover { color: var(--fg); background: var(--panel); }
+.mark {
+  width: 32px; height: 32px; border-radius: 9px; background: var(--accent); color: var(--bg);
+  display: grid; place-items: center; font: 600 12px/1 "JetBrains Mono", ui-monospace, monospace;
+}
+.brand-name { font-weight: 650; font-size: 15px; letter-spacing: -0.01em; }
+.tabs { display: flex; gap: 2px; overflow-x: auto; min-width: 0; flex: 1 1 auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  padding: 8px 12px; border-radius: 9px; color: var(--muted); text-decoration: none; font-size: 14px;
+  white-space: nowrap; font-weight: 500;
+}
+.tab:hover { color: var(--fg); background: var(--panel); }
+.tab[aria-current="true"] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
+.search { position: relative; flex: 0 1 240px; min-width: 160px; margin-left: auto; }
+.search input {
+  width: 100%; padding: 8px 40px 8px 12px; border-radius: 9px; border: 1px solid var(--rule);
+  background: var(--bg); color: var(--fg); font: inherit; font-size: 14px;
+}
+.search input::placeholder { color: var(--faint); }
+.search input:focus { border-color: var(--accent); }
+.search kbd {
+  position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font: 11px "JetBrains Mono", monospace;
+  color: var(--faint); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 6px; background: var(--surface);
+}
+
+/* hero band */
+.hero {
+  background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: var(--hero-fg);
+  padding: 56px 0 130px;
+}
+.hero h1 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 12px; font-weight: 700; text-wrap: balance; }
+.kicker { font-size: 13px; font-weight: 600; letter-spacing: .02em; opacity: .85; margin: 0 0 10px; }
+.blurb { font-size: 17px; max-width: 46rem; margin: 0 0 22px; opacity: .92; }
+.hero-meter { display: flex; align-items: center; gap: 14px; font-size: 14px; max-width: 420px; }
+.hero-bar { flex: 1; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.hero-bar > i { display: block; height: 100%; width: 0; background: #ffffff; border-radius: inherit; transition: width .3s ease; }
+.hero-meter span { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* home sheet */
+.sheet {
+  max-width: 1400px; margin: -96px auto 0; background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 36px clamp(20px, 4vw, 48px) 56px;
+  position: relative;
+}
+.sheet p { max-width: 46rem; }
+.sheet h2 { font-size: 20px; margin: 36px 0 14px; letter-spacing: -0.01em; }
+.sheet ul, .sheet ol { max-width: 46rem; padding-left: 22px; }
+.sheet code { font: 0.88em "JetBrains Mono", ui-monospace, monospace; background: var(--code-bg); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--rule); }
+.sheet h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); margin: 28px 0 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.card {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: var(--radius);
+  border: 1px solid var(--rule); background: var(--bg); text-decoration: none; color: var(--fg); min-width: 0;
+}
+.card:hover { border-color: var(--accent); }
+.card-num { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.card-title { font-weight: 650; font-size: 16px; line-height: 1.3; }
+.card-blurb { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+/* course view: lesson cards on the left, page on the right */
+#course { }
+#course-hero .hero-inner { }
+.course-grid {
+  max-width: 1400px; margin: -96px auto 0; padding: 0 max(20px, env(safe-area-inset-left, 0px)) 80px;
+  display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 28px; align-items: start;
+}
+.lessons {
+  position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow-y: auto; min-width: 0;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.lesson {
+  display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; text-decoration: none; color: var(--fg);
+  border-bottom: 1px solid var(--rule);
+}
+.lesson:last-child { border-bottom: 0; }
+.lesson:hover { background: var(--panel); }
+.lesson[aria-current="page"] { background: var(--ink); color: var(--ink-fg); }
+.lesson[aria-current="page"] .lsnip { color: var(--ink-fg); opacity: .75; }
+.lesson[aria-current="page"] .lnum { color: var(--ink-fg); opacity: .6; }
+.ltext { display: flex; flex-direction: column; min-width: 0; }
+.lnum { font: 11.5px "JetBrains Mono", monospace; color: var(--faint); }
+.ltitle { font-weight: 600; font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+.lsnip {
+  font-size: 13px; color: var(--muted); line-height: 1.5; margin-top: 4px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ring { width: 24px; height: 24px; flex: none; transform: rotate(-90deg); margin-top: 1px;
+  --s-new: var(--faint); --s-learned: #f59e0b; --s-revised: #38bdf8; --s-mastered: #22c55e; }
+.ring .track { fill: none; stroke: var(--rule); stroke-width: 2.6; }
+.ring .arc { fill: none; stroke-width: 2.6; stroke-linecap: round; stroke: var(--s-new); }
+.ring.s-learned .arc { stroke: var(--s-learned); }
+.ring.s-revised .arc { stroke: var(--s-revised); }
+.ring.s-mastered .arc { stroke: var(--s-mastered); }
+.lesson[aria-current="page"] .ring .track { stroke: rgba(127, 127, 127, .35); }
+
+#stage { min-width: 0; }
+#stage .page {
+  max-width: none; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 40px clamp(22px, 3.6vw, 48px) 32px;
+}
+
+/* page typography (shared by course and album pages) */
+.page .eyebrow {
+  display: inline-block; margin: 0 0 14px; padding: 4px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600;
+}
+.page h1 { font-size: clamp(26px, 3vw, 34px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 22px; text-wrap: balance; }
+.page h2 { font-size: 22px; margin: 40px 0 14px; }
+.page h3 {
+  font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 650;
+  margin: 40px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--rule);
+}
+.page h4 { font-size: 15px; margin: 24px 0 8px; font-weight: 600; }
+.page p { margin: 0 0 16px; }
+.page ul, .page ol { margin: 0 0 18px; padding-left: 22px; }
+.page li { margin: 6px 0; }
+.page li::marker { color: var(--faint); }
+.page strong { font-weight: 650; }
+.page a { color: var(--accent); text-underline-offset: 3px; }
+.page code {
+  font: 0.88em "JetBrains Mono", ui-monospace, Consolas, monospace; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 6px; border: 1px solid var(--rule); overflow-wrap: anywhere;
+}
+.codewrap { position: relative; margin: 14px 0 22px; }
+.codewrap pre {
+  background: var(--code-bg); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 18px 20px; overflow-x: auto; margin: 0; line-height: 1.6;
+}
+.codewrap pre code { background: none; border: 0; padding: 0; font-size: 13.5px; }
+.copy {
+  position: absolute; top: 10px; right: 10px; z-index: 1; padding: 4px 10px; border-radius: 7px;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--muted);
+  font: 12px Inter, system-ui, sans-serif; cursor: pointer;
+}
+.copy:hover { color: var(--fg); border-color: var(--faint); }
+.tablewrap { overflow-x: auto; margin: 14px 0 24px; border: 1px solid var(--rule); border-radius: 12px; }
+.page table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.page th, .page td { text-align: left; padding: 13px 20px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.page th {
+  background: var(--panel); color: var(--muted); font-size: 11.5px; font-weight: 650;
+  text-transform: uppercase; letter-spacing: .07em;
+}
+.page tr:last-child td { border-bottom: 0; }
+details.answer {
+  margin: 14px 0 22px; border-radius: 12px; background: var(--accent-soft); padding: 2px 18px 14px;
+}
+details.answer summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 10px 0; list-style: none; }
+details.answer summary::-webkit-details-marker { display: none; }
+details.answer summary::before { content: "+ "; font-family: "JetBrains Mono", monospace; }
+details.answer[open] summary::before { content: "− "; }
+details.answer p:last-child { margin-bottom: 0; }
+details.answer summary:focus, details.answer summary:focus-visible { outline: none; text-decoration: underline; }
+
+.progress {
+  display: inline-flex; gap: 2px; padding: 4px; margin: 4px 0 8px; border-radius: 11px;
+  background: var(--panel); border: 1px solid var(--rule); flex-wrap: wrap;
+}
+.progress button {
+  font: 13.5px Inter, system-ui, sans-serif; background: transparent; border: 0; color: var(--muted);
+  padding: 7px 14px; border-radius: 8px; cursor: pointer;
+}
+.progress button:hover { color: var(--fg); }
+.progress button[aria-pressed="true"] {
+  background: var(--surface); color: var(--fg); font-weight: 600; box-shadow: var(--shadow); border: 1px solid var(--rule);
+}
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 56px; padding-top: 26px; border-top: 1px solid var(--rule); }
+.pager a {
+  display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border-radius: 12px;
+  border: 1px solid var(--rule); background: var(--bg); text-decoration: none; color: var(--fg); min-width: 0;
+}
+.pager a:hover { border-color: var(--accent); }
+.pager a:last-child:not(:first-child) { text-align: right; grid-column: 2; }
+.pager a:only-child { grid-column: 1 / -1; }
+.pager .plabel { font-size: 12px; color: var(--muted); }
+.pager .ptitle { font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+
+#results { padding-top: 40px; padding-bottom: 80px; }
+#results .kicker { color: var(--muted); opacity: 1; }
+#results .cards { margin-top: 16px; }
+
+@media (max-width: 900px) {
+  .course-grid { grid-template-columns: minmax(0, 1fr); margin-top: -72px; gap: 20px; }
+  .lessons { position: static; max-height: 44vh; }
+  .search { flex: 1 1 100%; margin-left: 0; order: 3; }
+  .search kbd { display: none; }
+  .hero { padding-bottom: 110px; }
+  .sheet { margin-top: -80px; }
+}
+@media (max-width: 560px) {
+  .topbar .wrap { gap: 10px; }
+  .page h1 { font-size: 26px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager a:last-child:not(:first-child) { grid-column: 1; text-align: left; }
+  #stage .page { padding: 28px 18px 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-bar > i { transition: none; }
+}
+
+/* colour */
+body {
+  background: radial-gradient(1100px 520px at 100% -8%, var(--accent-soft), transparent 62%), var(--bg);
+  background-attachment: fixed;
+}
+.topbar::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+  background: linear-gradient(90deg, var(--hero-a), var(--hero-b));
+}
+.mark { background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); color: #ffffff; }
+.hero {
+  background: radial-gradient(circle at 88% 18%, rgba(255, 255, 255, .22), transparent 40%),
+              linear-gradient(135deg, var(--hero-a), var(--hero-b));
+}
+.lesson[aria-current="page"] { background: var(--accent); color: var(--ink-fg); }
+.lesson[aria-current="page"] .lnum, .lesson[aria-current="page"] .lsnip { color: var(--ink-fg); opacity: .8; }
+.lesson[aria-current="page"] .ring .track { stroke: rgba(127, 127, 127, .35); }
+.progress button[aria-pressed="true"] { color: var(--accent); }
+.sheet h2 { color: var(--accent); }
+.card-num {
+  display: inline-block; width: fit-content; padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: var(--panel); color: var(--muted);
+}
+.card:hover { border-color: var(--accent); }
+.tab[aria-current="true"] { color: var(--accent); background: var(--accent-soft); }
+.search input:focus { border-color: var(--accent); }
+.pager a:hover { border-color: var(--accent); }
+</style>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="hub-link" href="https://thisislight.github.io/dsa-album/">&larr; Switch 1.0</a><a class="brand" href="#README"><span class="mark" aria-hidden="true">SD</span><span class="brand-name">System Design Album</span></a>
+    <nav class="tabs" id="tabs" aria-label="Sections"><a href="#1-foundations-networking--01-foundations-estimation" data-group="1-foundations-networking" class="tab">Foundations</a><a href="#2-caching-edge--01-caching" data-group="2-caching-edge" class="tab">Caching</a><a href="#3-data-storage--01-databases" data-group="3-data-storage" class="tab">Data storage</a><a href="#4-consistency-coordination--01-consistency-replica-repair" data-group="4-consistency-coordination" class="tab">Consistency</a><a href="#5-messaging-events--01-messaging-queues" data-group="5-messaging-events" class="tab">Messaging</a><a href="#6-reliability-operations--01-reliability" data-group="6-reliability-operations" class="tab">Reliability</a><a href="#7-specialized-ai--01-specialized-structures" data-group="7-specialized-ai" class="tab">Specialized</a></nav>
+    <label class="search">
+      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search pages</span>
+      <input id="q" type="search" placeholder="Search pages" autocomplete="off">
+      <kbd>/</kbd>
+    </label>
+  </div>
+</header>
+
+<main id="main">
+  <div id="home" hidden><header class="hero"><div class="wrap"><p class="kicker">System design · senior interview prep</p><h1>System Design Album</h1><p class="blurb">Work through one section at a time. Mark each page as you go, and the rings fill up as you learn it.</p><div class="hero-meter"><div class="hero-bar"><i data-overall></i></div><span data-overall-text></span></div></div></header><div class="sheet"><p>Reference for senior system design interviews. Each page is one building block that appears in most designs, with the trade-offs to say out loud.</p><h3>How to read a page</h3><p>Every topic page has the same six blocks, in this order:</p><ol><li><strong>Triggers</strong>: when you see X, think Y</li><li><strong>Visual</strong>: how it works</li><li><strong>Design template</strong>: the numbers and choices to say out loud</li><li><strong>Complexity</strong></li><li><strong>Pitfalls</strong></li><li><strong>Recall</strong>: answer from memory first, then open the answer</li></ol><h3>Progress states</h3><p><code>new</code> → <code>learned</code> → <code>revised</code> → <code>mastered</code>. Mark the state in the page header.</p><h2>Sections</h2><div class="cards"><a class="card" data-sec="1" href="#1-foundations-networking--01-foundations-estimation"><span class="card-num">3 pages</span><span class="card-title">Foundations and networking</span><span class="card-blurb">Estimation, networking, APIs and traffic management: the vocabulary every design starts from.</span></a><a class="card" data-sec="2" href="#2-caching-edge--01-caching"><span class="card-num">2 pages</span><span class="card-title">Caching and edge</span><span class="card-blurb">Where to keep hot data close to the user, and how caches fail.</span></a><a class="card" data-sec="3" href="#3-data-storage--01-databases"><span class="card-num">3 pages</span><span class="card-title">Data storage</span><span class="card-blurb">Choosing a database, splitting data across machines, and storing large files.</span></a><a class="card" data-sec="4" href="#4-consistency-coordination--01-consistency-replica-repair"><span class="card-num">3 pages</span><span class="card-title">Consistency and coordination</span><span class="card-blurb">What a system promises when machines disagree, and how they agree.</span></a><a class="card" data-sec="5" href="#5-messaging-events--01-messaging-queues"><span class="card-num">2 pages</span><span class="card-title">Messaging and events</span><span class="card-blurb">Queues, pub/sub, and systems built from events.</span></a><a class="card" data-sec="6" href="#6-reliability-operations--01-reliability"><span class="card-num">3 pages</span><span class="card-title">Reliability and operations</span><span class="card-blurb">Keeping the system up, seeing what it does, and keeping it safe.</span></a><a class="card" data-sec="7" href="#7-specialized-ai--01-specialized-structures"><span class="card-num">3 pages</span><span class="card-title">Specialized and AI</span><span class="card-blurb">Special-purpose structures, media pipelines, and AI serving.</span></a></div></div></div>
+
+  <div id="course" hidden>
+    <header class="hero" id="course-hero"></header>
+    <div class="course-grid">
+      <aside class="lessons" id="lessons" aria-label="Pages in this section"></aside>
+      <div id="stage"></div>
+    </div>
+  </div>
+
+  <div id="results" hidden></div>
+  <div id="holder" hidden><section class="page" id="1-foundations-networking--01-foundations-estimation" hidden><p class="eyebrow">Foundations and networking</p><h1>Foundations and estimation</h1><div class="progress" data-page="1-foundations-networking--01-foundations-estimation" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Estimate load before designing</strong>, so the storage, bandwidth and server count follow from numbers.</li><li><strong>State the non-functional targets</strong> as numbers: availability, latency and durability.</li><li><strong>Know the rough cost of each operation</strong> so you know when a cache, a shard or another server is worth it.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Foundations
+├── Obj 1: load estimate   → requests/day, QPS, peak, storage per year
+├── Obj 2: targets         → availability %, p99 latency, durability
+└── Obj 3: cost of ops     → when a cache, shard or extra server pays off</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Every design opening (URL shortener, feed, chat)</td><td>1</td></tr><tr><td>2</td><td>Deciding whether one database is enough</td><td>1</td></tr><tr><td>3</td><td>Choosing 99.9% vs 99.99% availability</td><td>2</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Users or requests per day given → convert to average QPS (divide by 86,400), then peak is about 2 to 3 times average.</li><li>Words like "highly available", "durable", "fast" → write each as a number.</li><li>About to propose sharding or a cache → check the numbers first.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>1M daily users × 20 requests/day = 20M requests/day
+20M ÷ 86,400 s ≈ 230 QPS average
+peak ≈ 3× → about 700 QPS
+10% writes → about 70 writes/s
+70 writes/s × 1 KB × 86,400 s ≈ 6 GB/day</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Say out loud, in this order:
+1. Users (DAU) and requests per user per day → average QPS, peak 2–3×
+2. Read:write ratio
+3. Record size × records per day → storage per year
+4. Targets: availability, p99 latency, durability</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Typical value</th></tr></thead><tbody><tr><td>Cache hit</td><td>about 1 ms</td></tr><tr><td>Same-data-center call</td><td>1–10 ms</td></tr><tr><td>Database query</td><td>20–50 ms</td></tr><tr><td>One Postgres instance</td><td>a few TB</td></tr><tr><td>99.9% availability</td><td>about 8.8 hours down per year</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Proposing sharding or caching with no numbers behind it.</li><li>Designing for average load; design for peak.</li><li>Treating 99.9% and 99.99% as close. They allow about 8.8 hours and 53 minutes of downtime per year.</li></ul><h3>Recall</h3><p>How much downtime per year does 99.9% availability allow, and what is the average QPS for 10 million requests per day?</p><details class="answer"><summary>Show answer</summary><p>About 8.8 hours per year. 10 million ÷ 86,400 is about 116 QPS on average.</p></details><h3>Sources</h3><p>System-design-primer (back-of-envelope and latency numbers); Hello Interview core concepts (numbers to know); AlgoMaster 30 concepts.</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="1-foundations-networking--02-networking-api" hidden><p class="eyebrow">Foundations and networking</p><h1>Networking and API</h1><div class="progress" data-page="1-foundations-networking--02-networking-api" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Choose the transport</strong>: HTTP over TCP for requests; UDP only where latency matters more than reliability.</li><li><strong>Define the API contract</strong> with a few endpoints, methods, and pagination that does not skip items.</li><li><strong>Choose how the server pushes updates</strong> to clients: polling, Server-Sent Events, WebSockets, or webhooks.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Networking and API
+├── Obj 1: transport      → HTTP over TCP; UDP only for real-time media
+├── Obj 2: contract       → REST resources, cursor pagination, idempotency key
+└── Obj 3: server push    → SSE (one-way), WebSocket (two-way), webhook (server to server)</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a URL shortener (create and redirect)</td><td>2</td></tr><tr><td>2</td><td>Design a payment API (retries on writes)</td><td>2</td></tr><tr><td>3</td><td>Design a live score or chat feed</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>"Real-time updates" → name the push method: SSE for server-to-client, WebSocket for two-way, long polling as the fallback.</li><li>A write can be retried → add an idempotency key.</li><li>Internal high-volume service calls → gRPC. Public API → REST.</li><li>Many clients need different fields → GraphQL, but note that caching gets harder.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>client ──DNS──► IP address
+  │  HTTPS (TLS over TCP)
+  ▼
+[load balancer] ─► [app server] ─► [database]
+  │
+  └── push: SSE or WebSocket, connection kept open</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Endpoints (4–5 is enough):
+POST /orders              body: items        → 201 {order_id}   Idempotency-Key header
+GET  /orders/{id}         → 200 order
+GET  /orders?cursor=...   → page + next_cursor (cursor, not offset)
+Push: SSE /orders/{id}/events   (server to client only)</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>TCP connection</td><td>one round trip before data</td></tr><tr><td>TLS 1.3 on top</td><td>one more round trip</td></tr><tr><td>Retry without idempotency</td><td>risk of a duplicate write</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Proposing WebSockets for any use of "real-time". Feeds often need only server push.</li><li>Offset pagination on a list that changes skips or repeats items. Use a cursor.</li><li>Retrying a payment without an idempotency key.</li></ul><h3>Recall</h3><p>Why does a payment POST need an idempotency key?</p><details class="answer"><summary>Show answer</summary><p>If the response is lost, the client retries. The key lets the server recognize the repeat and return the original result, so the customer is charged once.</p></details><h3>Sources</h3><p>Hello Interview core concepts (networking, API design); AlgoMaster 30 concepts (HTTP, REST, WebSockets, webhooks, idempotency); system-design-primer (communication).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="1-foundations-networking--03-traffic-management" hidden><p class="eyebrow">Foundations and networking</p><h1>Traffic management</h1><div class="progress" data-page="1-foundations-networking--03-traffic-management" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Spread requests across servers</strong> with a load balancer and health checks.</li><li><strong>Cap excessive or abusive traffic</strong> with rate limiting.</li><li><strong>Centralize shared edge concerns</strong> such as authentication and routing in an API gateway.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Traffic management
+├── Obj 1: spread load    → load balancer, round robin or least connections
+├── Obj 2: cap traffic    → rate limiter (token bucket, sliding window)
+└── Obj 3: shared entry   → API gateway: auth, routing, rate limits</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Scale a stateless web tier (any design)</td><td>1</td></tr><tr><td>2</td><td>Design a rate limiter</td><td>2</td></tr><tr><td>3</td><td>Route many microservices behind one entry point</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>More traffic than one server → scale horizontally, and keep servers stateless (sessions in a shared store).</li><li>A single machine is maxed but the design is simple → scale vertically first.</li><li>Public or abusable endpoints (login, search, send message) → rate limit per user or per IP.</li><li>Many services need the same auth and routing → API gateway.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>clients
+  │
+[API gateway: auth, routing, rate limit]
+  │
+[load balancer: round robin, health checks]
+  │         │         │
+[app 1]   [app 2]   [app 3]    stateless: sessions in Redis</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Load balancer: L4 (by connection, fast) or L7 (by path or header)
+Algorithm: round robin; least connections for long requests
+Rate limit: token bucket per user, 100 requests/min, burst 20
+Counter store: Redis, shared by every server
+Gateway: verify token, rate limit, route /orders → orders service</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Token bucket check</td><td>O(1) per request</td></tr><tr><td>Sliding window log</td><td>O(stored requests) per client</td></tr><tr><td>Vertical scaling</td><td>one machine, hard ceiling</td></tr><tr><td>Horizontal scaling</td><td>no practical ceiling, needs stateless design</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Keeping sessions in one server's memory. The load balancer then breaks logins.</li><li>Per-server rate limits: five servers each allowing 100 per minute let 500 through. Use a shared counter.</li><li>A single gateway instance is a single point of failure. Run several.</li></ul><h3>Recall</h3><p>Why do per-server rate limits fail?</p><details class="answer"><summary>Show answer</summary><p>Each server counts only its own requests, so the real limit is multiplied by the number of servers. A shared counter, such as one in Redis, enforces the limit across all of them.</p></details><h3>Sources</h3><p>Hello Interview core concepts (API and rate limiting); AlgoMaster 30 concepts (load balancers, rate limiting, API gateway); system-design-primer (load balancer, reverse proxy).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="2-caching-edge--01-caching" hidden><p class="eyebrow">Caching and edge</p><h1>Caching</h1><div class="progress" data-page="2-caching-edge--01-caching" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Cut read latency</strong> by serving hot data from memory.</li><li><strong>Protect the database</strong> from repeated reads of the same data.</li><li><strong>Keep the cache and the source consistent</strong> through invalidation and TTLs.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Caching
+├── Obj 1: latency       → cache-aside with Redis or Memcached
+├── Obj 2: protect db    → TTL plus hit-rate target
+└── Obj 3: consistency   → delete on write, TTL as the backstop</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a URL shortener (redirect lookups)</td><td>1</td></tr><tr><td>2</td><td>Design a news feed (timeline reads)</td><td>2</td></tr><tr><td>3</td><td>Design a product page with price updates</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Read-heavy, rarely changing data → cache-aside with a TTL.</li><li>Writes must not be lost → write-through, not write-behind.</li><li>Many clients request the same key right after it expires → cache stampede. Use a lock per key or add TTL jitter.</li><li>Cache is down → fall back to the database, and use a circuit breaker so it does not flood.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>read:   app ─► cache ─hit─► value
+               │ miss
+               ▼
+           database ─► cache.set(key, value, TTL) ─► value
+
+write:  app ─► database ─► cache.delete(key)</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Pattern: cache-aside
+  get(key):    cache.get → on miss: db.read → cache.set(key, v, ttl)
+  update(key): db.write → cache.delete(key)
+Eviction: LRU, sized for the hit-rate target
+Stampede guard: a lock per key, or TTL jitter (±10%)</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody><tr><td>Cache get (hit)</td><td>O(1)</td></tr><tr><td>LRU eviction</td><td>O(1) with a hash map and a linked list</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Caching data that changes on every request. The hit rate is near zero.</li><li>Updating the cache instead of deleting it. Two concurrent writes can leave an old value behind.</li><li>Same TTL for every key, so a whole group expires together.</li></ul><h3>Recall</h3><p>Why delete the cache key on write instead of setting the new value?</p><details class="answer"><summary>Show answer</summary><p>Two concurrent writes can finish in the wrong order and leave the older value in the cache. Deleting the key forces the next read to load the latest value from the database.</p></details><h3>Sources</h3><p>Hello Interview core concepts (caching, stampedes); AlgoMaster 30 concepts (caching); system-design-primer (cache patterns and trade-offs).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="2-caching-edge--02-cdn-edge" hidden><p class="eyebrow">Caching and edge</p><h1>CDN and edge</h1><div class="progress" data-page="2-caching-edge--02-cdn-edge" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Serve static content near the user</strong> to cut latency.</li><li><strong>Take load off the origin</strong> servers.</li><li><strong>Control staleness</strong> with TTLs and versioned file names.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>CDN and edge
+├── Obj 1: latency      → edge servers near users
+├── Obj 2: origin load  → edge hit rate, origin shield
+└── Obj 3: freshness    → versioned names, TTL, purge</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a video streaming service (video segments)</td><td>1</td></tr><tr><td>2</td><td>Design a photo sharing app (image delivery)</td><td>2</td></tr><tr><td>3</td><td>Design a web app with frequent frontend releases</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Users spread across regions, serving images, scripts or video segments → CDN.</li><li>Content updates → change the file name, instead of waiting for a TTL or purging.</li><li>Personalized responses → do not cache at the edge, or cache per user with care.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>user (Tokyo) ─► edge (Tokyo) ─hit─► file
+                   │ miss
+                   ▼
+             origin (us-east) ─► file ─► edge stores it with TTL</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Static assets: /static/app.3f9c.js, Cache-Control: max-age=31536000 (versioned name)
+Images and video: pull from origin, TTL 1 day
+Updates: new version name, not purge
+Origin shield: one regional cache fetches from the origin</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Edge hit</td><td>short round trip to a nearby server</td></tr><tr><td>Edge miss</td><td>one trip to the origin</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Reusing the same file name after an update. Users keep the old file until the TTL expires.</li><li>Caching private data at the edge.</li><li>Sending all video to the origin. The CDN removes most origin reads.</li></ul><h3>Recall</h3><p>How do you ship a frontend fix without waiting for the CDN TTL?</p><details class="answer"><summary>Show answer</summary><p>Give the file a new versioned name. The old file stays cached harmlessly, and the new name is fetched on its first request.</p></details><h3>Sources</h3><p>Hello Interview core concepts (CDN); AlgoMaster 30 concepts (CDN); Grokking building blocks (CDN).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="3-data-storage--01-databases" hidden><p class="eyebrow">Data storage</p><h1>Databases and data modeling</h1><div class="progress" data-page="3-data-storage--01-databases" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Pick the database type</strong> from the access pattern, not from habit.</li><li><strong>Model the data from the queries</strong>: write down the reads and writes first.</li><li><strong>Decide when to denormalize</strong>, and only for a read path you can name.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Databases
+├── Obj 1: type        → SQL for transactions; key-value, wide column for scale
+├── Obj 2: model       → tables and keys from the access patterns
+└── Obj 3: denormalize → only a named, slow read path</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a payment system (ACID transactions)</td><td>1</td></tr><tr><td>2</td><td>Design a chat app (message history by conversation)</td><td>2</td></tr><tr><td>3</td><td>Design a social feed (precomputed timelines)</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Relationships, transactions, fixed schema → SQL.</li><li>Huge write volume, key lookups, flexible schema → key-value or wide column.</li><li>Documents with varied fields → document store.</li><li>Friends-of-friends traversal → graph database.</li><li>Timestamped metrics → time-series database.</li><li>Similar-meaning search → vector database.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>access pattern              store
+user by id                  → key-value (Redis, DynamoDB)
+orders + payments           → SQL (Postgres), ACID
+events by time              → time-series
+friends of friends          → graph</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Pick: Postgres for orders. Reason: transactions, joins, fixed schema.
+Tables: users(id), orders(id, user_id, status, created_at)
+Access pattern: latest orders for a user → index on (user_id, created_at)
+Denormalize later, only if a named read path is slow.</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody><tr><td>B-tree point lookup</td><td>O(log n)</td></tr><tr><td>Key-value get</td><td>O(1) on average</td></tr><tr><td>Join across large tables</td><td>depends on indexes; can be costly</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Choosing NoSQL by default, then needing joins and transactions.</li><li>Modeling entities without asking which queries run.</li><li>Denormalizing before measuring.</li></ul><h3>Recall</h3><p>Name one reason to choose SQL over NoSQL.</p><details class="answer"><summary>Show answer</summary><p>ACID transactions and joins across related tables, with a fixed schema that must stay consistent, such as payments or bookings.</p></details><h3>Sources</h3><p>Hello Interview core concepts (data modeling, indexing); AlgoMaster 30 concepts (databases, SQL vs NoSQL, denormalization); system-design-primer (database section).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="3-data-storage--02-scaling-data" hidden><p class="eyebrow">Data storage</p><h1>Scaling data</h1><div class="progress" data-page="3-data-storage--02-scaling-data" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Scale reads with replicas</strong>, and accept that replicas can lag.</li><li><strong>Scale writes and data size with sharding</strong> on a shard key.</li><li><strong>Add or remove nodes with consistent hashing</strong>, so only a fraction of keys move.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Scaling data
+├── Obj 1: reads        → leader with read replicas, replication lag
+├── Obj 2: writes/size  → sharding on a shard key
+└── Obj 3: resize       → consistent hashing with virtual nodes</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a news feed (many reads per write)</td><td>1</td></tr><tr><td>2</td><td>Design a messaging service (partition by conversation)</td><td>2</td></tr><tr><td>3</td><td>Design a distributed cache that grows over time</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Read-heavy, one primary is fine → read replicas.</li><li>Capacity math shows one machine cannot hold the writes or data → shard.</li><li>Nodes are added and removed often → consistent hashing.</li><li>A user must read their own write → read from the primary, or pin the session.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>writes ─► primary ─► replica 1 ─┐
+                └─► replica 2 ─┴─► reads (may lag by ms to seconds)
+
+shard = hash(user_id) → shard 0..7
+
+ring: node A, B, C placed on a hash ring
+      key K goes to the first node clockwise from its hash</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Shard key: user_id (queries are per user, no cross-user joins)
+Shards: 8 to start, so you can split later
+Replicas: 1 leader + 2 followers; reads may lag
+Ring: consistent hashing with virtual nodes for an even spread</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Replica read</td><td>O(1) lookup, may be stale</td></tr><tr><td>hash(key) mod N</td><td>changing N moves almost every key</td></tr><tr><td>Consistent hashing</td><td>adding a node moves about 1/N of keys</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>A shard key that makes one shard hot, such as a celebrity account or today's date.</li><li>Cross-shard joins and transactions become application work.</li><li>Modulo hashing: adding one server reshuffles most of the data.</li></ul><h3>Recall</h3><p>Why does consistent hashing move only a few keys when a node joins?</p><details class="answer"><summary>Show answer</summary><p>Keys and nodes sit on a ring. A new node takes over only the keys between it and its predecessor on the ring; all other keys stay where they are.</p></details><h3>Sources</h3><p>Hello Interview core concepts (sharding, consistent hashing); Dynamo paper §4.2 (consistent hashing with virtual nodes); AlgoMaster 30 concepts (replication, sharding).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="3-data-storage--03-storage" hidden><p class="eyebrow">Data storage</p><h1>Storage</h1><div class="progress" data-page="3-data-storage--03-storage" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Store large files outside the database</strong>, and keep a URL in the row.</li><li><strong>Choose durability and replication</strong> for file storage.</li><li><strong>Index content for search</strong> with an inverted index.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Storage
+├── Obj 1: large files  → object store, URL in the database
+├── Obj 2: durability   → replicas across zones, or erasure coding
+└── Obj 3: search       → inverted index, fed from the primary</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design Dropbox or Google Drive (file upload)</td><td>1</td></tr><tr><td>2</td><td>Design a backup service (durability)</td><td>2</td></tr><tr><td>3</td><td>Design a search engine (text lookup)</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Images, video, backups → object storage, not the database.</li><li>Full-text or fuzzy search → search index, updated from the primary through change events.</li><li>Shared file system semantics → distributed file system (rare in interviews).</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>upload ─► app ─► object store (chunked)     key: videos/123.mp4
+           └──► database row: video_id, object key, size, status
+
+inverted index: term "kafka" → [doc 4, doc 19, doc 88]</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Upload: multipart, resumable chunks → object store
+Metadata: database row with object key and status
+Durability: copies across zones, or erasure coding
+Search: index fed from database change events; a few seconds behind</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody><tr><td>Object put or get</td><td>one request; transfer time grows with size</td></tr><tr><td>Inverted index lookup</td><td>O(number of postings for the term)</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Storing video in the database, which bloats it and slows backups.</li><li>Treating the search index as the source of truth. It lags behind the database.</li><li>Skipping resumable upload for large files.</li></ul><h3>Recall</h3><p>Why keep only a URL in the database for an uploaded video?</p><details class="answer"><summary>Show answer</summary><p>The database stays small and fast, while the object store holds the large binary file with its own durability. The row points to the object.</p></details><h3>Sources</h3><p>Hello Interview core concepts (storage, blob store); AlgoMaster 30 concepts (blob storage); Grokking building blocks (blob store, distributed search).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="4-consistency-coordination--01-consistency-replica-repair" hidden><p class="eyebrow">Consistency and coordination</p><h1>Consistency and replica repair</h1><div class="progress" data-page="4-consistency-coordination--01-consistency-replica-repair" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Choose a consistency level</strong> that matches what the business can tolerate.</li><li><strong>Set quorum sizes</strong> so reads see the latest write under normal operation.</li><li><strong>Repair replicas after failures</strong> with hinted handoff, read repair and anti-entropy.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Consistency
+├── Obj 1: level        → strong for money and limits; eventual for feeds and counts
+├── Obj 2: quorum       → N replicas, W write acks, R read replies, R + W &gt; N
+└── Obj 3: repair       → hinted handoff, read repair, Merkle-tree anti-entropy</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a booking system (no double-booking)</td><td>1</td></tr><tr><td>2</td><td>Design a key-value store (Dynamo-style)</td><td>2</td></tr><tr><td>3</td><td>Design a shopping cart that must survive failures</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Money, inventory, seat or booking limits → strong consistency.</li><li>Feeds, profiles, like counts → eventual consistency.</li><li>Writes must succeed during a partition → sloppy quorum with hinted handoff (Dynamo).</li><li>Concurrent writes to the same key → vector clocks, or a clear last-write-wins rule.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>N = 3 replicas, W = 2, R = 2
+R + W = 4 &gt; N = 3, so every read overlaps the latest successful write
+
+Dynamo repair
+  read repair:    a read sees a stale replica, and updates it
+  anti-entropy:   replicas compare Merkle trees, and sync only the ranges that differ</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>N=3, W=2, R=2 for general data
+Money: W=N, reads from the primary, conflicting writes rejected
+Feed: W=1, R=1, eventual; repair in the background
+Conflicts: vector clocks; return all versions to the application to merge</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Quorum write</td><td>waits for W acknowledgements</td></tr><tr><td>Merkle tree comparison</td><td>matching roots mean nothing to sync</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Assuming R + W &gt; N guarantees the latest value during failures. Sloppy quorums break that overlap.</li><li>Last-write-wins silently drops concurrent updates. Dynamo accepts this only where merging is safe.</li><li>Confusing "replicated" with "consistent".</li></ul><h3>Recall</h3><p>What does R + W &gt; N guarantee under normal quorum operation?</p><details class="answer"><summary>Show answer</summary><p>Every read set overlaps every successful write set, so at least one replica in the read holds the newest value.</p></details><h3>Sources</h3><p>Dynamo paper (partitioning, quorums, vector clocks, hinted handoff, Merkle trees, membership, §4.2–4.8); Hello Interview core concepts (CAP and consistency); MIT 6.5840 lecture 8 (linearizability).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="4-consistency-coordination--02-coordination-failure-detection" hidden><p class="eyebrow">Consistency and coordination</p><h1>Coordination and failure detection</h1><div class="progress" data-page="4-consistency-coordination--02-coordination-failure-detection" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Elect one leader safely</strong> with a consensus protocol such as Raft or Paxos.</li><li><strong>Detect failed nodes</strong> with heartbeats and gossip.</li><li><strong>Prevent split brain</strong> with leases and fencing tokens.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Coordination
+├── Obj 1: leader       → Raft or Paxos, majority commits
+├── Obj 2: membership   → heartbeats, gossip
+└── Obj 3: safety      → lease with expiry, fencing token on each write</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a config service (ZooKeeper-style)</td><td>1</td></tr><tr><td>2</td><td>Design a distributed cache cluster (membership)</td><td>2</td></tr><tr><td>3</td><td>Design a job scheduler (one worker per job)</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>One writer must be chosen → leader election with Raft or a coordination service.</li><li>Many nodes need a shared view of who is alive → gossip with failure suspicion.</li><li>Two nodes might both think they are leader → fencing token.</li><li>A distributed lock → a lease with expiry, never a permanent lock.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>nodes: A B C D E
+gossip: each node pings two random peers each second
+A hears nothing from B for 5 s → marks B suspect → gossips "B suspect"
+
+leader election: a majority (3 of 5) grants leadership
+lock: lease 10 s, fencing token 41 → 42 on the next grant
+  old holder writes with token 41 → storage rejects it</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Leader: Raft group of 3 or 5 nodes (majority commits)
+Heartbeat: every 1 s; suspect after 5 s; dead after 30 s
+Membership: gossip, so nodes converge over several rounds
+Lock: lease 10 s plus fencing token on every protected write</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Raft commit</td><td>one round trip to a majority</td></tr><tr><td>Gossip spread</td><td>about log(n) rounds to reach all nodes</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Clusters of even size gain nothing from the extra node and can stall on a split.</li><li>A lock without expiry blocks everyone if its holder crashes.</li><li>Treating a slow node as dead. That can produce two leaders.</li></ul><h3>Recall</h3><p>Why does a lock need a fencing token?</p><details class="answer"><summary>Show answer</summary><p>A paused client can wake up after its lease expired and still write. The storage rejects any write with an older token, so the stale client cannot corrupt data.</p></details><h3>Sources</h3><p>Dynamo paper §4.8 (membership and failure detection); MIT 6.5840 lectures 4, 6–7 (Paxos, Raft) and lecture 9 (ZooKeeper); AlgoMaster 30 concepts (consensus, leader election, locks).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="4-consistency-coordination--03-distributed-transactions" hidden><p class="eyebrow">Consistency and coordination</p><h1>Distributed transactions</h1><div class="progress" data-page="4-consistency-coordination--03-distributed-transactions" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Keep related writes across services consistent</strong> with a saga and compensations.</li><li><strong>Know when two-phase commit is worth its cost</strong>: short transactions with one owner.</li><li><strong>Publish events reliably</strong> with the outbox pattern.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Distributed transactions
+├── Obj 1: multi-service  → saga: each step, plus a compensation
+├── Obj 2: strict commit  → two-phase commit (rare, costly)
+└── Obj 3: events         → outbox: write the event in the same transaction</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a ride booking with payment (saga)</td><td>1</td></tr><tr><td>2</td><td>Design a bank transfer between two ledgers</td><td>2</td></tr><tr><td>3</td><td>Design an order service that emits events</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Booking a flight, hotel and payment across services → saga with compensations.</li><li>Update the database and publish an event without losing either → outbox pattern.</li><li>Two databases must commit together, briefly → two-phase commit.</li><li>A step may run twice → idempotency key per step.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Saga:    reserve seat ✓ → charge card ✗
+         compensate: release seat
+
+Outbox:  BEGIN
+           write order
+           write outbox row (event)
+         COMMIT
+         relay reads outbox → publishes → marks row sent</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Steps: reserve → charge → confirm
+Failure at step N: run compensations N-1 … 1, in reverse
+Each step takes an idempotency key, so retries are safe
+Event: outbox table, written in the same transaction as the business change</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Two-phase commit</td><td>two round trips; blocks if the coordinator fails</td></tr><tr><td>Saga</td><td>no global lock; ends in a consistent state eventually</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Two-phase commit across slow services holds locks for a long time.</li><li>Compensations that are not idempotent can undo twice.</li><li>Publishing the event before the database commit. A crash then leaves an event with no order.</li></ul><h3>Recall</h3><p>Why is the outbox row written in the same transaction as the order?</p><details class="answer"><summary>Show answer</summary><p>The order and its event commit together or not at all. No event is lost, and no event exists without its order.</p></details><h3>Sources</h3><p>MIT 6.5840 lecture 11 (distributed transactions) and lectures 12 and 14 (Spanner, FaRM); AlgoMaster 30 concepts (outbox, saga); Grokking building blocks (transactions in payment design).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="5-messaging-events--01-messaging-queues" hidden><p class="eyebrow">Messaging and events</p><h1>Messaging and queues</h1><div class="progress" data-page="5-messaging-events--01-messaging-queues" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Decouple producers and consumers</strong> with a queue.</li><li><strong>Fan one event out to many consumers</strong> with pub/sub or a log.</li><li><strong>Handle failures</strong> with retries, dead-letter queues and backpressure.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Messaging
+├── Obj 1: decouple     → queue: each message handled once
+├── Obj 2: fan-out      → pub/sub: each subscriber gets a copy; log: replayable
+└── Obj 3: failures     → retry with backoff, dead-letter queue, bounded length</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design an image processing pipeline (queue)</td><td>1</td></tr><tr><td>2</td><td>Design a notification system (fan-out)</td><td>2</td></tr><tr><td>3</td><td>Design a messaging app's delivery path (retries)</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Work can happen later, such as sending email or resizing images → queue.</li><li>Many independent consumers need one event → pub/sub or a log such as Kafka.</li><li>Replay, or order within a key → partitioned log.</li><li>Traffic bursts → queue absorbs the spike while consumers scale.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>queue:    producer ─► [ m m m ] ─► worker 1 or worker 2   (each message once)
+pub/sub:  publisher ─► topic ─► subscriber A, B, C         (each gets a copy)
+log:      partition 0: 0 1 2 3 4 ...   consumer group keeps its own offset</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Queue: at-least-once delivery; visibility timeout 30 s
+Consumer: idempotent handler, deduplicated by message id
+Failure: retry 3 times with backoff, then dead-letter queue
+Backpressure: bounded queue; producer is told to slow down when it is full</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody><tr><td>Enqueue or dequeue</td><td>O(1) typical</td></tr><tr><td>Ordering</td><td>guaranteed only within one partition</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Assuming exactly-once delivery. Design the consumer for duplicates.</li><li>Expecting order across partitions.</li><li>Unbounded queues hide overload until memory runs out.</li></ul><h3>Recall</h3><p>What is a dead-letter queue for?</p><details class="answer"><summary>Show answer</summary><p>It holds messages that failed too many times, so they stop blocking the main queue. They can be inspected and replayed later.</p></details><h3>Sources</h3><p>Hello Interview core concepts (messaging); AlgoMaster 30 concepts (message queues, delivery, dead-letter queues); Grokking building blocks (messaging queue, pub-sub).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="5-messaging-events--02-event-driven" hidden><p class="eyebrow">Messaging and events</p><h1>Event-driven systems</h1><div class="progress" data-page="5-messaging-events--02-event-driven" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Model changes as events</strong> so other services react without direct calls.</li><li><strong>Separate writes from reads</strong> with CQRS when their shapes differ.</li><li><strong>Aggregate events over time</strong> with windows in stream processing.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Event-driven
+├── Obj 1: events       → publish a fact; subscribers react
+├── Obj 2: read models  → CQRS: projections built from events
+└── Obj 3: streams     → windows for counts and trends</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design an order system that notifies other services</td><td>1</td></tr><tr><td>2</td><td>Design a leaderboard or feed (read-optimized view)</td><td>2</td></tr><tr><td>3</td><td>Design real-time trending topics</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>"Notify other systems when X changes" → publish an event instead of calling each system.</li><li>Read shape is very different from the write shape → CQRS with a projection.</li><li>History or audit must be reconstructable → event sourcing.</li><li>Live counts or trends → stream processing with time windows.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>write API ─► event log ─► projector ─► read model (feed table)
+                  └────► stream job ─► 1-minute window counts</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Event: OrderPlaced { order_id, user_id, at }
+Projection: feed_by_user updated per event; eventually consistent
+Window: tumbling 1 minute; late events accepted for 5 minutes</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Projection update</td><td>O(1) per event</td></tr><tr><td>Window count</td><td>O(1) per event per window</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Reading the read model right after a write and seeing old data. Say the read is eventually consistent.</li><li>Changing event shapes without versioning. Consumers break silently.</li><li>Event sourcing everywhere, when plain CRUD is enough.</li></ul><h3>Recall</h3><p>What is CQRS?</p><details class="answer"><summary>Show answer</summary><p>Commands (writes) and queries (reads) use different models. Writes update the source of truth, and projections build read-optimized views from the events.</p></details><h3>Sources</h3><p>AlgoMaster 30 concepts (event-driven architecture, CQRS, event sourcing); Grokking building blocks (pub-sub, distributed messaging queue, sharded counters); MIT 6.5840 lecture 14 (concurrency and stream-style ordering).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="6-reliability-operations--01-reliability" hidden><p class="eyebrow">Reliability and operations</p><h1>Reliability</h1><div class="progress" data-page="6-reliability-operations--01-reliability" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Stop one slow dependency from taking everything down</strong> with timeouts, circuit breakers and bulkheads.</li><li><strong>Retry safely</strong> with backoff and jitter, and only on idempotent calls.</li><li><strong>Survive zone and region failures</strong> with replication and failover.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Reliability
+├── Obj 1: isolate      → timeout, circuit breaker, bulkhead
+├── Obj 2: retry        → backoff, jitter, idempotent calls only
+└── Obj 3: survive      → replicas across zones, failover to another region</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a checkout flow (payment service is slow)</td><td>1</td></tr><tr><td>2</td><td>Design a notification sender (transient errors)</td><td>2</td></tr><tr><td>3</td><td>Design a globally available service (region outage)</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>A downstream service is slow or failing → circuit breaker.</li><li>Transient errors on idempotent calls → retry with exponential backoff and jitter.</li><li>One noisy tenant or feature → bulkhead: a separate pool or quota.</li><li>The system must survive a region outage → multi-region replicas with failover.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>closed ──5 failures──► open ──wait 30 s──► half-open
+   ▲                                          │
+   │             one probe succeeds          │
+   └──────────────────────────────────────────┘
+                 probe fails → back to open</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Timeout: 300 ms per call to the payment service
+Retry: 3 attempts, backoff 100 ms doubling, ±50% jitter, idempotent calls only
+Breaker: open after 50% errors in 10 s; half-open after 30 s
+Fallback: cached response or a degraded feature</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Circuit breaker check</td><td>O(1)</td></tr><tr><td>Retries</td><td>multiply load by the attempt count</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Retries with no timeout or jitter. Clients retry together and overload the recovering service.</li><li>All replicas in one zone. A zone outage takes everything down.</li><li>A breaker with no fallback. It only fails faster.</li></ul><h3>Recall</h3><p>Why add jitter to retries?</p><details class="answer"><summary>Show answer</summary><p>Without jitter, many clients retry at the same moments and spike the load on a recovering service. Random delays spread the retries out.</p></details><h3>Sources</h3><p>AlgoMaster 30 concepts (circuit breaker, bulkhead, retry); Hello Interview core concepts (failure handling); system-design-primer (availability patterns, failover).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="6-reliability-operations--02-observability-operations" hidden><p class="eyebrow">Reliability and operations</p><h1>Observability and operations</h1><div class="progress" data-page="6-reliability-operations--02-observability-operations" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>See what the system does</strong> with logs, metrics and traces.</li><li><strong>Alert on user-visible symptoms</strong>, not on every internal number.</li><li><strong>Deploy and roll back safely</strong> with canaries and feature flags.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Observability and operations
+├── Obj 1: visibility  → logs, metrics, traces, linked by request id
+├── Obj 2: alerting    → latency, error rate, saturation
+└── Obj 3: release     → canary, feature flag, automatic rollback</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Debug a slow request across five services</td><td>1</td></tr><tr><td>2</td><td>Page on-call when checkout fails</td><td>2</td></tr><tr><td>3</td><td>Ship a risky ranking change safely</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>"How do you find which service is slow?" → distributed trace with a request id.</li><li>"How do you know the system is healthy?" → latency, errors, and saturation on a dashboard.</li><li>A risky change → canary on 1%, then a feature flag, then full rollout.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>request abc:  gateway 12 ms ─► orders 80 ms ─► database 70 ms   (trace)
+metrics: p99 latency, error rate, queue depth → dashboard → alert
+deploy:  1% canary → compare error rate → 10% → 100%
+         rollback automatically if the error rate doubles</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Logs: JSON, with request_id and service name; no raw personal data
+Metrics: rate, errors, duration (p50, p95, p99) per service
+Traces: sample 1% of requests, and keep every error
+Alert: p99 above 500 ms for 5 minutes, or error rate above 1%</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Metric update</td><td>O(1)</td></tr><tr><td>Trace sampling</td><td>storage falls in proportion to the sample rate</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Alerting on CPU instead of user impact.</li><li>Logs with no request id, so cross-service debugging is guesswork.</li><li>Deploying to everyone at once with no rollback plan.</li></ul><h3>Recall</h3><p>Name the three pillars of observability.</p><details class="answer"><summary>Show answer</summary><p>Logs, metrics and traces.</p></details><h3>Sources</h3><p>AlgoMaster 30 concepts (observability, deployment); Grokking building blocks (distributed monitoring, distributed logging); Hello Interview core concepts (operations).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="6-reliability-operations--03-security" hidden><p class="eyebrow">Reliability and operations</p><h1>Security</h1><div class="progress" data-page="6-reliability-operations--03-security" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Authenticate and authorize</strong> every request.</li><li><strong>Protect data in transit and at rest</strong> with TLS and encryption.</li><li><strong>Keep secrets and abuse under control</strong> with a secrets manager and rate limits.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Security
+├── Obj 1: identity   → password hash, session or JWT, roles
+├── Obj 2: data       → TLS in transit, encryption at rest with managed keys
+└── Obj 3: abuse      → secrets manager, rate limits, CAPTCHA</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a login service (any app with accounts)</td><td>1</td></tr><tr><td>2</td><td>Design a payment system (card data)</td><td>2</td></tr><tr><td>3</td><td>Design a public API (scraping and bots)</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Users log in → session, or a short-lived JWT with a refresh token.</li><li>Third-party apps need access → OAuth 2.0 authorization code flow.</li><li>"Who can do what?" → RBAC roles, or a per-resource permission check.</li><li>Keys or passwords in code → secrets manager, with rotation.</li><li>Bots, scraping, login attempts → rate limits, plus CAPTCHA.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>login ─► auth service ─► JWT (15 min) + refresh token ─► client
+request: Authorization: Bearer &lt;jwt&gt;
+  gateway verifies the signature ─► service checks the role for this action
+TLS at the edge; storage encrypted with keys from a KMS</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Authentication: password hashed with bcrypt or argon2; JWT 15 min; refresh token revocable
+Authorization: RBAC, role → permissions, checked on every endpoint
+Secrets: secrets manager, not environment files; rotate keys
+Abuse: login limited to 5 attempts per minute per account and per IP</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>JWT verification</td><td>O(1) signature check, no store lookup</td></tr><tr><td>Session lookup</td><td>O(1) with a key-value store</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Storing passwords with a fast hash such as plain SHA-256.</li><li>Long-lived JWTs that cannot be revoked.</li><li>Checking who the user is but not what they may do.</li></ul><h3>Recall</h3><p>Why use short-lived access tokens with refresh tokens?</p><details class="answer"><summary>Show answer</summary><p>A stolen access token expires quickly. Refresh tokens are stored server-side, so they can be revoked.</p></details><h3>Sources</h3><p>AlgoMaster 30 concepts (API security, authentication); AlgoMaster System Design Fundamentals (AuthN vs AuthZ, JWT, OAuth2, RBAC, secrets management); Hello Interview core concepts (API design, auth).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="7-specialized-ai--01-specialized-structures" hidden><p class="eyebrow">Specialized and AI</p><h1>Specialized structures</h1><div class="progress" data-page="7-specialized-ai--01-specialized-structures" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Index locations</strong> for nearby-search with geohash, quadtree or S2.</li><li><strong>Estimate at scale</strong> with Bloom filters, HyperLogLog and count-min sketches.</li><li><strong>Generate unique IDs</strong> across machines without a central bottleneck.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Specialized structures
+├── Obj 1: location     → geohash cells, quadtree, S2
+├── Obj 2: estimates    → Bloom filter, HyperLogLog, count-min sketch
+└── Obj 3: unique IDs   → Snowflake-style: time, machine, sequence</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a ride-hailing nearby search (Uber)</td><td>1</td></tr><tr><td>2</td><td>Design a web crawler (seen-URL check)</td><td>2</td></tr><tr><td>3</td><td>Design a URL shortener (ID generation)</td><td>3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>"Find drivers within 2 km" → geohash cells or a quadtree.</li><li>"Have we seen this before?" → Bloom filter. False positives are possible; false negatives are not.</li><li>"Count unique users at huge scale" → HyperLogLog, which is approximate.</li><li>"Top K trending" → heap over counts, or a count-min sketch.</li><li>"Unique IDs across many machines" → Snowflake-style IDs.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>geohash 9q8yy5: a 6-character prefix covers about 1.2 km
+  search the cell plus its 8 neighbours
+
+Bloom filter: each item sets k bits
+  query → "maybe seen" or "definitely not seen"
+
+Snowflake ID (64 bits): [41 bits time][10 bits machine][12 bits sequence]</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Nearby search: geohash length 6 plus neighbouring cells
+Dedup: Bloom filter, 1% false-positive target, sized from expected items
+Unique users: HyperLogLog per day, about 0.8% error
+IDs: 64-bit Snowflake, no coordination per ID</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Operation</th><th>Cost</th></tr></thead><tbody><tr><td>Bloom insert or query</td><td>O(k) hash computations</td></tr><tr><td>HyperLogLog add</td><td>O(1), fixed memory</td></tr><tr><td>Snowflake ID</td><td>O(1), no network call</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Using a Bloom filter where a false positive breaks correctness.</li><li>Expecting exact counts from HyperLogLog.</li><li>One database sequence as the ID source for every write.</li></ul><h3>Recall</h3><p>Can a Bloom filter say an item is in the set when it is not?</p><details class="answer"><summary>Show answer</summary><p>Yes, that is a false positive. It never says an item is absent when it was added.</p></details><h3>Sources</h3><p>Grokking building blocks (sequencer, distributed search, sharded counters); AlgoMaster System Design Fundamentals (geospatial, probabilistic data structures); system-design-primer (unique ID generation).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="7-specialized-ai--02-media-large-files" hidden><p class="eyebrow">Specialized and AI</p><h1>Media and large files</h1><div class="progress" data-page="7-specialized-ai--02-media-large-files" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Upload large files reliably</strong> with chunked, resumable uploads.</li><li><strong>Transcode asynchronously</strong> into several formats and quality levels.</li><li><strong>Stream adaptively</strong> so playback adjusts to the viewer's bandwidth.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Media and large files
+├── Obj 1: upload       → chunks, pre-signed URLs, resume
+├── Obj 2: processing   → queue, transcoding workers, status
+└── Obj 3: playback     → adaptive bitrate segments through a CDN</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design YouTube (upload and playback)</td><td>1, 2, 3</td></tr><tr><td>2</td><td>Design Netflix-style video streaming</td><td>2, 3</td></tr><tr><td>3</td><td>Design a photo sharing app (large images)</td><td>1</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>Video or any big file upload → chunked and resumable, sent straight to object storage with pre-signed URLs.</li><li>Processing after upload → queue plus transcoding workers.</li><li>Smooth playback across networks → adaptive bitrate streaming (HLS or DASH).</li><li>Global delivery → CDN.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>upload:    client ─chunks─► object store (pre-signed URL per chunk)
+           └─ complete ─► queue ─► transcoders: 240p, 480p, 720p, 1080p
+playback:  manifest ─► CDN ─► player switches quality per segment</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Upload: 5 MB chunks, one pre-signed URL per chunk, resume from the last good chunk
+Processing: queue → one job per rendition → manifest written
+Serve: CDN, adaptive segments of about 4–10 s</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Chunked upload</td><td>one request per chunk; retries cost one chunk</td></tr><tr><td>Transcoding</td><td>CPU-bound; scales with worker count</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Routing video bytes through application servers.</li><li>Playing the file before processing finishes. Show a processing state.</li><li>Serving one bitrate only. Playback stalls on slow networks.</li></ul><h3>Recall</h3><p>Why upload media in chunks?</p><details class="answer"><summary>Show answer</summary><p>A dropped connection only re-sends the failed chunk, and chunks can upload in parallel.</p></details><h3>Sources</h3><p>Grokking building blocks (blob store) and case study (YouTube); Handbook (video upload and encoding); Fight Club (video upload and hosting).</p><nav class="pager" aria-label="Page navigation"></nav></section><section class="page" id="7-specialized-ai--03-ai-building-blocks" hidden><p class="eyebrow">Specialized and AI</p><h1>AI building blocks</h1><div class="progress" data-page="7-specialized-ai--03-ai-building-blocks" role="group" aria-label="Progress for this page"><button type="button" data-state="new" aria-pressed="false">New</button><button type="button" data-state="learned" aria-pressed="false">Learned</button><button type="button" data-state="revised" aria-pressed="false">Revised</button><button type="button" data-state="mastered" aria-pressed="false">Mastered</button></div><h3>Objectives</h3><ul><li><strong>Serve models within a cost and latency target</strong> with batching and GPU capacity.</li><li><strong>Cache repeated work</strong> where prompts or inputs repeat exactly.</li><li><strong>Retrieve context with vector search</strong> for answers that use private documents.</li></ul><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>AI building blocks
+├── Obj 1: serving     → GPU pool, dynamic batching, token-based cost
+├── Obj 2: caching     → exact-match cache keyed by model and prompt
+└── Obj 3: retrieval   → embeddings, vector index, top-k context</code></pre></div><div class="tablewrap"><table><thead><tr><th>#</th><th>Canonical use</th><th>Objective</th></tr></thead><tbody><tr><td>1</td><td>Design a ChatGPT-style serving system</td><td>1</td></tr><tr><td>2</td><td>Design an LLM customer support bot</td><td>2, 3</td></tr><tr><td>3</td><td>Design an AI code assistant</td><td>1, 3</td></tr></tbody></table></div><h3>Triggers</h3><ul><li>A model call is in the design → name a GPU pool, batching, and per-token cost.</li><li>Identical prompts repeat → response cache keyed by model version and prompt.</li><li>Answers must use private documents → retrieval: embed, search, take top-k, then generate.</li><li>Quality matters → add an evaluation step and a fallback model.</li></ul><h3>Visual</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>documents ─embed─► vector index
+query ─embed─► top-k search ─► prompt + context ─► model server (GPU batch) ─► answer
+
+cache: hash(model, prompt) ─hit─► cached answer</code></pre></div><h3>Design template</h3><div class="codewrap"><button class="copy" type="button">Copy</button><pre><code>Serving: GPU pool, dynamic batching (wait up to 20 ms), cost per token
+Cache: exact-match key = hash(model version, prompt); TTL set per use case
+Retrieval: embeddings, approximate nearest neighbour index (HNSW), top 5 chunks
+Fallback: smaller model on timeout; bounded request queue</code></pre></div><h3>Complexity</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>Cost</th></tr></thead><tbody><tr><td>Approximate nearest neighbour search (HNSW)</td><td>about O(log n) per query</td></tr><tr><td>Batching</td><td>more throughput, a small added wait</td></tr></tbody></table></div><h3>Pitfalls</h3><ul><li>Expecting cache hits on free-form prompts. They rarely repeat exactly.</li><li>Sending too much context. Cost and latency grow with tokens.</li><li>No evaluation. You cannot tell whether a model change made answers worse.</li></ul><h3>Recall</h3><p>Why embed both the documents and the query with the same model?</p><details class="answer"><summary>Show answer</summary><p>The same embedding model places text with similar meaning near each other, so search finds relevant passages even when the wording differs.</p></details><h3>Sources</h3><p>Grokking building blocks (AI building blocks) and AI case studies (ChatGPT, customer support bot, code assistant); AlgoMaster System Design Fundamentals (vector databases).</p><nav class="pager" aria-label="Page navigation"></nav></section></div>
+</main>
+
+<script id="data" type="application/json">{"order": ["1-foundations-networking--01-foundations-estimation", "1-foundations-networking--02-networking-api", "1-foundations-networking--03-traffic-management", "2-caching-edge--01-caching", "2-caching-edge--02-cdn-edge", "3-data-storage--01-databases", "3-data-storage--02-scaling-data", "3-data-storage--03-storage", "4-consistency-coordination--01-consistency-replica-repair", "4-consistency-coordination--02-coordination-failure-detection", "4-consistency-coordination--03-distributed-transactions", "5-messaging-events--01-messaging-queues", "5-messaging-events--02-event-driven", "6-reliability-operations--01-reliability", "6-reliability-operations--02-observability-operations", "6-reliability-operations--03-security", "7-specialized-ai--01-specialized-structures", "7-specialized-ai--02-media-large-files", "7-specialized-ai--03-ai-building-blocks"], "titles": {"README": "System Design Album", "1-foundations-networking--01-foundations-estimation": "Foundations and estimation", "1-foundations-networking--02-networking-api": "Networking and API", "1-foundations-networking--03-traffic-management": "Traffic management", "2-caching-edge--01-caching": "Caching", "2-caching-edge--02-cdn-edge": "CDN and edge", "3-data-storage--01-databases": "Databases and data modeling", "3-data-storage--02-scaling-data": "Scaling data", "3-data-storage--03-storage": "Storage", "4-consistency-coordination--01-consistency-replica-repair": "Consistency and replica repair", "4-consistency-coordination--02-coordination-failure-detection": "Coordination and failure detection", "4-consistency-coordination--03-distributed-transactions": "Distributed transactions", "5-messaging-events--01-messaging-queues": "Messaging and queues", "5-messaging-events--02-event-driven": "Event-driven systems", "6-reliability-operations--01-reliability": "Reliability", "6-reliability-operations--02-observability-operations": "Observability and operations", "6-reliability-operations--03-security": "Security", "7-specialized-ai--01-specialized-structures": "Specialized structures", "7-specialized-ai--02-media-large-files": "Media and large files", "7-specialized-ai--03-ai-building-blocks": "AI building blocks"}, "text": {"README": " reference for senior system design interviews. each page is one building block that appears in most designs, with the trade-offs to say out loud. how to read a page every topic page has the same six blocks, in this order: triggers : when you see x, think y visual : how it works design template : the numbers and choices to say out loud complexity pitfalls recall : answer from memory first, then open the answer progress states new → learned → revised → mastered . mark the state in the page header. ", "1-foundations-networking--01-foundations-estimation": " objectives estimate load before designing , so the storage, bandwidth and server count follow from numbers. state the non-functional targets as numbers: availability, latency and durability. know the rough cost of each operation so you know when a cache, a shard or another server is worth it. copy foundations ├── obj 1: load estimate → requests/day, qps, peak, storage per year ├── obj 2: targets → availability %, p99 latency, durability └── obj 3: cost of ops → when a cache, shard or extra server pays off # canonical use objective 1 every design opening (url shortener, feed, chat) 1 2 deciding whether one database is enough 1 3 choosing 99.9% vs 99.99% availability 2 triggers users or requests per day given → convert to average qps (divide by 86,400), then peak is about 2 to 3 times average. words like \"highly available\", \"durable\", \"fast\" → write each as a number. about to propose sharding or a cache → check the numbers first. visual copy 1m daily users × 20 requests/day = 20m requests/day 20m ÷ 86,400 s ≈ 230 qps average peak ≈ 3× → about 700 qps 10% writes → about 70 writes/s 70 writes/s × 1 kb × 86,400 s ≈ 6 gb/day design template copy say out loud, in this order: 1. users (dau) and requests per user per day → average qps, peak 2–3× 2. read:write ratio 3. record size × records per day → storage per year 4. targets: availability, p99 latency, durability complexity item typical value cache hit about 1 ms same-data-center call 1–10 ms database query 20–50 ms one postgres instance a few tb 99.9% availability about 8.8 hours down per year pitfalls proposing sharding or caching with no numbers behind it. designing for average load; design for peak. treating 99.9% and 99.99% as close. they allow about 8.8 hours and 53 minutes of downtime per year. recall how much downtime per year does 99.9% availability allow, and what is the average qps for 10 million requests per day? show answer about 8.8 hours per year. 10 million ÷ 86,400 is about 116 qps on average. sources system-design-primer (back-of-envelope and latency numbers); hello interview core concepts (numbers to know); algomaster 30 concepts. ", "1-foundations-networking--02-networking-api": " objectives choose the transport : http over tcp for requests; udp only where latency matters more than reliability. define the api contract with a few endpoints, methods, and pagination that does not skip items. choose how the server pushes updates to clients: polling, server-sent events, websockets, or webhooks. copy networking and api ├── obj 1: transport → http over tcp; udp only for real-time media ├── obj 2: contract → rest resources, cursor pagination, idempotency key └── obj 3: server push → sse (one-way), websocket (two-way), webhook (server to server) # canonical use objective 1 design a url shortener (create and redirect) 2 2 design a payment api (retries on writes) 2 3 design a live score or chat feed 3 triggers \"real-time updates\" → name the push method: sse for server-to-client, websocket for two-way, long polling as the fallback. a write can be retried → add an idempotency key. internal high-volume service calls → grpc. public api → rest. many clients need different fields → graphql, but note that caching gets harder. visual copy client ──dns──► ip address │ https (tls over tcp) ▼ [load balancer] ─► [app server] ─► [database] │ └── push: sse or websocket, connection kept open design template copy endpoints (4–5 is enough): post /orders body: items → 201 {order_id} idempotency-key header get /orders/{id} → 200 order get /orders?cursor=... → page + next_cursor (cursor, not offset) push: sse /orders/{id}/events (server to client only) complexity item cost tcp connection one round trip before data tls 1.3 on top one more round trip retry without idempotency risk of a duplicate write pitfalls proposing websockets for any use of \"real-time\". feeds often need only server push. offset pagination on a list that changes skips or repeats items. use a cursor. retrying a payment without an idempotency key. recall why does a payment post need an idempotency key? show answer if the response is lost, the client retries. the key lets the server recognize the repeat and return the original result, so the customer is charged once. sources hello interview core concepts (networking, api design); algomaster 30 concepts (http, rest, websockets, webhooks, idempotency); system-design-primer (communication). ", "1-foundations-networking--03-traffic-management": " objectives spread requests across servers with a load balancer and health checks. cap excessive or abusive traffic with rate limiting. centralize shared edge concerns such as authentication and routing in an api gateway. copy traffic management ├── obj 1: spread load → load balancer, round robin or least connections ├── obj 2: cap traffic → rate limiter (token bucket, sliding window) └── obj 3: shared entry → api gateway: auth, routing, rate limits # canonical use objective 1 scale a stateless web tier (any design) 1 2 design a rate limiter 2 3 route many microservices behind one entry point 3 triggers more traffic than one server → scale horizontally, and keep servers stateless (sessions in a shared store). a single machine is maxed but the design is simple → scale vertically first. public or abusable endpoints (login, search, send message) → rate limit per user or per ip. many services need the same auth and routing → api gateway. visual copy clients │ [api gateway: auth, routing, rate limit] │ [load balancer: round robin, health checks] │ │ │ [app 1] [app 2] [app 3] stateless: sessions in redis design template copy load balancer: l4 (by connection, fast) or l7 (by path or header) algorithm: round robin; least connections for long requests rate limit: token bucket per user, 100 requests/min, burst 20 counter store: redis, shared by every server gateway: verify token, rate limit, route /orders → orders service complexity item cost token bucket check o(1) per request sliding window log o(stored requests) per client vertical scaling one machine, hard ceiling horizontal scaling no practical ceiling, needs stateless design pitfalls keeping sessions in one server's memory. the load balancer then breaks logins. per-server rate limits: five servers each allowing 100 per minute let 500 through. use a shared counter. a single gateway instance is a single point of failure. run several. recall why do per-server rate limits fail? show answer each server counts only its own requests, so the real limit is multiplied by the number of servers. a shared counter, such as one in redis, enforces the limit across all of them. sources hello interview core concepts (api and rate limiting); algomaster 30 concepts (load balancers, rate limiting, api gateway); system-design-primer (load balancer, reverse proxy). ", "2-caching-edge--01-caching": " objectives cut read latency by serving hot data from memory. protect the database from repeated reads of the same data. keep the cache and the source consistent through invalidation and ttls. copy caching ├── obj 1: latency → cache-aside with redis or memcached ├── obj 2: protect db → ttl plus hit-rate target └── obj 3: consistency → delete on write, ttl as the backstop # canonical use objective 1 design a url shortener (redirect lookups) 1 2 design a news feed (timeline reads) 2 3 design a product page with price updates 3 triggers read-heavy, rarely changing data → cache-aside with a ttl. writes must not be lost → write-through, not write-behind. many clients request the same key right after it expires → cache stampede. use a lock per key or add ttl jitter. cache is down → fall back to the database, and use a circuit breaker so it does not flood. visual copy read: app ─► cache ─hit─► value │ miss ▼ database ─► cache.set(key, value, ttl) ─► value write: app ─► database ─► cache.delete(key) design template copy pattern: cache-aside get(key): cache.get → on miss: db.read → cache.set(key, v, ttl) update(key): db.write → cache.delete(key) eviction: lru, sized for the hit-rate target stampede guard: a lock per key, or ttl jitter (±10%) complexity operation cost cache get (hit) o(1) lru eviction o(1) with a hash map and a linked list pitfalls caching data that changes on every request. the hit rate is near zero. updating the cache instead of deleting it. two concurrent writes can leave an old value behind. same ttl for every key, so a whole group expires together. recall why delete the cache key on write instead of setting the new value? show answer two concurrent writes can finish in the wrong order and leave the older value in the cache. deleting the key forces the next read to load the latest value from the database. sources hello interview core concepts (caching, stampedes); algomaster 30 concepts (caching); system-design-primer (cache patterns and trade-offs). ", "2-caching-edge--02-cdn-edge": " objectives serve static content near the user to cut latency. take load off the origin servers. control staleness with ttls and versioned file names. copy cdn and edge ├── obj 1: latency → edge servers near users ├── obj 2: origin load → edge hit rate, origin shield └── obj 3: freshness → versioned names, ttl, purge # canonical use objective 1 design a video streaming service (video segments) 1 2 design a photo sharing app (image delivery) 2 3 design a web app with frequent frontend releases 3 triggers users spread across regions, serving images, scripts or video segments → cdn. content updates → change the file name, instead of waiting for a ttl or purging. personalized responses → do not cache at the edge, or cache per user with care. visual copy user (tokyo) ─► edge (tokyo) ─hit─► file │ miss ▼ origin (us-east) ─► file ─► edge stores it with ttl design template copy static assets: /static/app.3f9c.js, cache-control: max-age=31536000 (versioned name) images and video: pull from origin, ttl 1 day updates: new version name, not purge origin shield: one regional cache fetches from the origin complexity item cost edge hit short round trip to a nearby server edge miss one trip to the origin pitfalls reusing the same file name after an update. users keep the old file until the ttl expires. caching private data at the edge. sending all video to the origin. the cdn removes most origin reads. recall how do you ship a frontend fix without waiting for the cdn ttl? show answer give the file a new versioned name. the old file stays cached harmlessly, and the new name is fetched on its first request. sources hello interview core concepts (cdn); algomaster 30 concepts (cdn); grokking building blocks (cdn). ", "3-data-storage--01-databases": " objectives pick the database type from the access pattern, not from habit. model the data from the queries : write down the reads and writes first. decide when to denormalize , and only for a read path you can name. copy databases ├── obj 1: type → sql for transactions; key-value, wide column for scale ├── obj 2: model → tables and keys from the access patterns └── obj 3: denormalize → only a named, slow read path # canonical use objective 1 design a payment system (acid transactions) 1 2 design a chat app (message history by conversation) 2 3 design a social feed (precomputed timelines) 3 triggers relationships, transactions, fixed schema → sql. huge write volume, key lookups, flexible schema → key-value or wide column. documents with varied fields → document store. friends-of-friends traversal → graph database. timestamped metrics → time-series database. similar-meaning search → vector database. visual copy access pattern store user by id → key-value (redis, dynamodb) orders + payments → sql (postgres), acid events by time → time-series friends of friends → graph design template copy pick: postgres for orders. reason: transactions, joins, fixed schema. tables: users(id), orders(id, user_id, status, created_at) access pattern: latest orders for a user → index on (user_id, created_at) denormalize later, only if a named read path is slow. complexity operation cost b-tree point lookup o(log n) key-value get o(1) on average join across large tables depends on indexes; can be costly pitfalls choosing nosql by default, then needing joins and transactions. modeling entities without asking which queries run. denormalizing before measuring. recall name one reason to choose sql over nosql. show answer acid transactions and joins across related tables, with a fixed schema that must stay consistent, such as payments or bookings. sources hello interview core concepts (data modeling, indexing); algomaster 30 concepts (databases, sql vs nosql, denormalization); system-design-primer (database section). ", "3-data-storage--02-scaling-data": " objectives scale reads with replicas , and accept that replicas can lag. scale writes and data size with sharding on a shard key. add or remove nodes with consistent hashing , so only a fraction of keys move. copy scaling data ├── obj 1: reads → leader with read replicas, replication lag ├── obj 2: writes/size → sharding on a shard key └── obj 3: resize → consistent hashing with virtual nodes # canonical use objective 1 design a news feed (many reads per write) 1 2 design a messaging service (partition by conversation) 2 3 design a distributed cache that grows over time 3 triggers read-heavy, one primary is fine → read replicas. capacity math shows one machine cannot hold the writes or data → shard. nodes are added and removed often → consistent hashing. a user must read their own write → read from the primary, or pin the session. visual copy writes ─► primary ─► replica 1 ─┐ └─► replica 2 ─┴─► reads (may lag by ms to seconds) shard = hash(user_id) → shard 0..7 ring: node a, b, c placed on a hash ring key k goes to the first node clockwise from its hash design template copy shard key: user_id (queries are per user, no cross-user joins) shards: 8 to start, so you can split later replicas: 1 leader + 2 followers; reads may lag ring: consistent hashing with virtual nodes for an even spread complexity item cost replica read o(1) lookup, may be stale hash(key) mod n changing n moves almost every key consistent hashing adding a node moves about 1/n of keys pitfalls a shard key that makes one shard hot, such as a celebrity account or today's date. cross-shard joins and transactions become application work. modulo hashing: adding one server reshuffles most of the data. recall why does consistent hashing move only a few keys when a node joins? show answer keys and nodes sit on a ring. a new node takes over only the keys between it and its predecessor on the ring; all other keys stay where they are. sources hello interview core concepts (sharding, consistent hashing); dynamo paper §4.2 (consistent hashing with virtual nodes); algomaster 30 concepts (replication, sharding). ", "3-data-storage--03-storage": " objectives store large files outside the database , and keep a url in the row. choose durability and replication for file storage. index content for search with an inverted index. copy storage ├── obj 1: large files → object store, url in the database ├── obj 2: durability → replicas across zones, or erasure coding └── obj 3: search → inverted index, fed from the primary # canonical use objective 1 design dropbox or google drive (file upload) 1 2 design a backup service (durability) 2 3 design a search engine (text lookup) 3 triggers images, video, backups → object storage, not the database. full-text or fuzzy search → search index, updated from the primary through change events. shared file system semantics → distributed file system (rare in interviews). visual copy upload ─► app ─► object store (chunked) key: videos/123.mp4 └──► database row: video_id, object key, size, status inverted index: term \"kafka\" → [doc 4, doc 19, doc 88] design template copy upload: multipart, resumable chunks → object store metadata: database row with object key and status durability: copies across zones, or erasure coding search: index fed from database change events; a few seconds behind complexity operation cost object put or get one request; transfer time grows with size inverted index lookup o(number of postings for the term) pitfalls storing video in the database, which bloats it and slows backups. treating the search index as the source of truth. it lags behind the database. skipping resumable upload for large files. recall why keep only a url in the database for an uploaded video? show answer the database stays small and fast, while the object store holds the large binary file with its own durability. the row points to the object. sources hello interview core concepts (storage, blob store); algomaster 30 concepts (blob storage); grokking building blocks (blob store, distributed search). ", "4-consistency-coordination--01-consistency-replica-repair": " objectives choose a consistency level that matches what the business can tolerate. set quorum sizes so reads see the latest write under normal operation. repair replicas after failures with hinted handoff, read repair and anti-entropy. copy consistency ├── obj 1: level → strong for money and limits; eventual for feeds and counts ├── obj 2: quorum → n replicas, w write acks, r read replies, r + w > n └── obj 3: repair → hinted handoff, read repair, merkle-tree anti-entropy # canonical use objective 1 design a booking system (no double-booking) 1 2 design a key-value store (dynamo-style) 2 3 design a shopping cart that must survive failures 3 triggers money, inventory, seat or booking limits → strong consistency. feeds, profiles, like counts → eventual consistency. writes must succeed during a partition → sloppy quorum with hinted handoff (dynamo). concurrent writes to the same key → vector clocks, or a clear last-write-wins rule. visual copy n = 3 replicas, w = 2, r = 2 r + w = 4 > n = 3, so every read overlaps the latest successful write dynamo repair read repair: a read sees a stale replica, and updates it anti-entropy: replicas compare merkle trees, and sync only the ranges that differ design template copy n=3, w=2, r=2 for general data money: w=n, reads from the primary, conflicting writes rejected feed: w=1, r=1, eventual; repair in the background conflicts: vector clocks; return all versions to the application to merge complexity item cost quorum write waits for w acknowledgements merkle tree comparison matching roots mean nothing to sync pitfalls assuming r + w > n guarantees the latest value during failures. sloppy quorums break that overlap. last-write-wins silently drops concurrent updates. dynamo accepts this only where merging is safe. confusing \"replicated\" with \"consistent\". recall what does r + w > n guarantee under normal quorum operation? show answer every read set overlaps every successful write set, so at least one replica in the read holds the newest value. sources dynamo paper (partitioning, quorums, vector clocks, hinted handoff, merkle trees, membership, §4.2–4.8); hello interview core concepts (cap and consistency); mit 6.5840 lecture 8 (linearizability). ", "4-consistency-coordination--02-coordination-failure-detection": " objectives elect one leader safely with a consensus protocol such as raft or paxos. detect failed nodes with heartbeats and gossip. prevent split brain with leases and fencing tokens. copy coordination ├── obj 1: leader → raft or paxos, majority commits ├── obj 2: membership → heartbeats, gossip └── obj 3: safety → lease with expiry, fencing token on each write # canonical use objective 1 design a config service (zookeeper-style) 1 2 design a distributed cache cluster (membership) 2 3 design a job scheduler (one worker per job) 3 triggers one writer must be chosen → leader election with raft or a coordination service. many nodes need a shared view of who is alive → gossip with failure suspicion. two nodes might both think they are leader → fencing token. a distributed lock → a lease with expiry, never a permanent lock. visual copy nodes: a b c d e gossip: each node pings two random peers each second a hears nothing from b for 5 s → marks b suspect → gossips \"b suspect\" leader election: a majority (3 of 5) grants leadership lock: lease 10 s, fencing token 41 → 42 on the next grant old holder writes with token 41 → storage rejects it design template copy leader: raft group of 3 or 5 nodes (majority commits) heartbeat: every 1 s; suspect after 5 s; dead after 30 s membership: gossip, so nodes converge over several rounds lock: lease 10 s plus fencing token on every protected write complexity item cost raft commit one round trip to a majority gossip spread about log(n) rounds to reach all nodes pitfalls clusters of even size gain nothing from the extra node and can stall on a split. a lock without expiry blocks everyone if its holder crashes. treating a slow node as dead. that can produce two leaders. recall why does a lock need a fencing token? show answer a paused client can wake up after its lease expired and still write. the storage rejects any write with an older token, so the stale client cannot corrupt data. sources dynamo paper §4.8 (membership and failure detection); mit 6.5840 lectures 4, 6–7 (paxos, raft) and lecture 9 (zookeeper); algomaster 30 concepts (consensus, leader election, locks). ", "4-consistency-coordination--03-distributed-transactions": " objectives keep related writes across services consistent with a saga and compensations. know when two-phase commit is worth its cost : short transactions with one owner. publish events reliably with the outbox pattern. copy distributed transactions ├── obj 1: multi-service → saga: each step, plus a compensation ├── obj 2: strict commit → two-phase commit (rare, costly) └── obj 3: events → outbox: write the event in the same transaction # canonical use objective 1 design a ride booking with payment (saga) 1 2 design a bank transfer between two ledgers 2 3 design an order service that emits events 3 triggers booking a flight, hotel and payment across services → saga with compensations. update the database and publish an event without losing either → outbox pattern. two databases must commit together, briefly → two-phase commit. a step may run twice → idempotency key per step. visual copy saga: reserve seat ✓ → charge card ✗ compensate: release seat outbox: begin write order write outbox row (event) commit relay reads outbox → publishes → marks row sent design template copy steps: reserve → charge → confirm failure at step n: run compensations n-1 … 1, in reverse each step takes an idempotency key, so retries are safe event: outbox table, written in the same transaction as the business change complexity item cost two-phase commit two round trips; blocks if the coordinator fails saga no global lock; ends in a consistent state eventually pitfalls two-phase commit across slow services holds locks for a long time. compensations that are not idempotent can undo twice. publishing the event before the database commit. a crash then leaves an event with no order. recall why is the outbox row written in the same transaction as the order? show answer the order and its event commit together or not at all. no event is lost, and no event exists without its order. sources mit 6.5840 lecture 11 (distributed transactions) and lectures 12 and 14 (spanner, farm); algomaster 30 concepts (outbox, saga); grokking building blocks (transactions in payment design). ", "5-messaging-events--01-messaging-queues": " objectives decouple producers and consumers with a queue. fan one event out to many consumers with pub/sub or a log. handle failures with retries, dead-letter queues and backpressure. copy messaging ├── obj 1: decouple → queue: each message handled once ├── obj 2: fan-out → pub/sub: each subscriber gets a copy; log: replayable └── obj 3: failures → retry with backoff, dead-letter queue, bounded length # canonical use objective 1 design an image processing pipeline (queue) 1 2 design a notification system (fan-out) 2 3 design a messaging app's delivery path (retries) 3 triggers work can happen later, such as sending email or resizing images → queue. many independent consumers need one event → pub/sub or a log such as kafka. replay, or order within a key → partitioned log. traffic bursts → queue absorbs the spike while consumers scale. visual copy queue: producer ─► [ m m m ] ─► worker 1 or worker 2 (each message once) pub/sub: publisher ─► topic ─► subscriber a, b, c (each gets a copy) log: partition 0: 0 1 2 3 4 ... consumer group keeps its own offset design template copy queue: at-least-once delivery; visibility timeout 30 s consumer: idempotent handler, deduplicated by message id failure: retry 3 times with backoff, then dead-letter queue backpressure: bounded queue; producer is told to slow down when it is full complexity operation cost enqueue or dequeue o(1) typical ordering guaranteed only within one partition pitfalls assuming exactly-once delivery. design the consumer for duplicates. expecting order across partitions. unbounded queues hide overload until memory runs out. recall what is a dead-letter queue for? show answer it holds messages that failed too many times, so they stop blocking the main queue. they can be inspected and replayed later. sources hello interview core concepts (messaging); algomaster 30 concepts (message queues, delivery, dead-letter queues); grokking building blocks (messaging queue, pub-sub). ", "5-messaging-events--02-event-driven": " objectives model changes as events so other services react without direct calls. separate writes from reads with cqrs when their shapes differ. aggregate events over time with windows in stream processing. copy event-driven ├── obj 1: events → publish a fact; subscribers react ├── obj 2: read models → cqrs: projections built from events └── obj 3: streams → windows for counts and trends # canonical use objective 1 design an order system that notifies other services 1 2 design a leaderboard or feed (read-optimized view) 2 3 design real-time trending topics 3 triggers \"notify other systems when x changes\" → publish an event instead of calling each system. read shape is very different from the write shape → cqrs with a projection. history or audit must be reconstructable → event sourcing. live counts or trends → stream processing with time windows. visual copy write api ─► event log ─► projector ─► read model (feed table) └────► stream job ─► 1-minute window counts design template copy event: orderplaced { order_id, user_id, at } projection: feed_by_user updated per event; eventually consistent window: tumbling 1 minute; late events accepted for 5 minutes complexity item cost projection update o(1) per event window count o(1) per event per window pitfalls reading the read model right after a write and seeing old data. say the read is eventually consistent. changing event shapes without versioning. consumers break silently. event sourcing everywhere, when plain crud is enough. recall what is cqrs? show answer commands (writes) and queries (reads) use different models. writes update the source of truth, and projections build read-optimized views from the events. sources algomaster 30 concepts (event-driven architecture, cqrs, event sourcing); grokking building blocks (pub-sub, distributed messaging queue, sharded counters); mit 6.5840 lecture 14 (concurrency and stream-style ordering). ", "6-reliability-operations--01-reliability": " objectives stop one slow dependency from taking everything down with timeouts, circuit breakers and bulkheads. retry safely with backoff and jitter, and only on idempotent calls. survive zone and region failures with replication and failover. copy reliability ├── obj 1: isolate → timeout, circuit breaker, bulkhead ├── obj 2: retry → backoff, jitter, idempotent calls only └── obj 3: survive → replicas across zones, failover to another region # canonical use objective 1 design a checkout flow (payment service is slow) 1 2 design a notification sender (transient errors) 2 3 design a globally available service (region outage) 3 triggers a downstream service is slow or failing → circuit breaker. transient errors on idempotent calls → retry with exponential backoff and jitter. one noisy tenant or feature → bulkhead: a separate pool or quota. the system must survive a region outage → multi-region replicas with failover. visual copy closed ──5 failures──► open ──wait 30 s──► half-open ▲ │ │ one probe succeeds │ └──────────────────────────────────────────┘ probe fails → back to open design template copy timeout: 300 ms per call to the payment service retry: 3 attempts, backoff 100 ms doubling, ±50% jitter, idempotent calls only breaker: open after 50% errors in 10 s; half-open after 30 s fallback: cached response or a degraded feature complexity item cost circuit breaker check o(1) retries multiply load by the attempt count pitfalls retries with no timeout or jitter. clients retry together and overload the recovering service. all replicas in one zone. a zone outage takes everything down. a breaker with no fallback. it only fails faster. recall why add jitter to retries? show answer without jitter, many clients retry at the same moments and spike the load on a recovering service. random delays spread the retries out. sources algomaster 30 concepts (circuit breaker, bulkhead, retry); hello interview core concepts (failure handling); system-design-primer (availability patterns, failover). ", "6-reliability-operations--02-observability-operations": " objectives see what the system does with logs, metrics and traces. alert on user-visible symptoms , not on every internal number. deploy and roll back safely with canaries and feature flags. copy observability and operations ├── obj 1: visibility → logs, metrics, traces, linked by request id ├── obj 2: alerting → latency, error rate, saturation └── obj 3: release → canary, feature flag, automatic rollback # canonical use objective 1 debug a slow request across five services 1 2 page on-call when checkout fails 2 3 ship a risky ranking change safely 3 triggers \"how do you find which service is slow?\" → distributed trace with a request id. \"how do you know the system is healthy?\" → latency, errors, and saturation on a dashboard. a risky change → canary on 1%, then a feature flag, then full rollout. visual copy request abc: gateway 12 ms ─► orders 80 ms ─► database 70 ms (trace) metrics: p99 latency, error rate, queue depth → dashboard → alert deploy: 1% canary → compare error rate → 10% → 100% rollback automatically if the error rate doubles design template copy logs: json, with request_id and service name; no raw personal data metrics: rate, errors, duration (p50, p95, p99) per service traces: sample 1% of requests, and keep every error alert: p99 above 500 ms for 5 minutes, or error rate above 1% complexity item cost metric update o(1) trace sampling storage falls in proportion to the sample rate pitfalls alerting on cpu instead of user impact. logs with no request id, so cross-service debugging is guesswork. deploying to everyone at once with no rollback plan. recall name the three pillars of observability. show answer logs, metrics and traces. sources algomaster 30 concepts (observability, deployment); grokking building blocks (distributed monitoring, distributed logging); hello interview core concepts (operations). ", "6-reliability-operations--03-security": " objectives authenticate and authorize every request. protect data in transit and at rest with tls and encryption. keep secrets and abuse under control with a secrets manager and rate limits. copy security ├── obj 1: identity → password hash, session or jwt, roles ├── obj 2: data → tls in transit, encryption at rest with managed keys └── obj 3: abuse → secrets manager, rate limits, captcha # canonical use objective 1 design a login service (any app with accounts) 1 2 design a payment system (card data) 2 3 design a public api (scraping and bots) 3 triggers users log in → session, or a short-lived jwt with a refresh token. third-party apps need access → oauth 2.0 authorization code flow. \"who can do what?\" → rbac roles, or a per-resource permission check. keys or passwords in code → secrets manager, with rotation. bots, scraping, login attempts → rate limits, plus captcha. visual copy login ─► auth service ─► jwt (15 min) + refresh token ─► client request: authorization: bearer <jwt> gateway verifies the signature ─► service checks the role for this action tls at the edge; storage encrypted with keys from a kms design template copy authentication: password hashed with bcrypt or argon2; jwt 15 min; refresh token revocable authorization: rbac, role → permissions, checked on every endpoint secrets: secrets manager, not environment files; rotate keys abuse: login limited to 5 attempts per minute per account and per ip complexity item cost jwt verification o(1) signature check, no store lookup session lookup o(1) with a key-value store pitfalls storing passwords with a fast hash such as plain sha-256. long-lived jwts that cannot be revoked. checking who the user is but not what they may do. recall why use short-lived access tokens with refresh tokens? show answer a stolen access token expires quickly. refresh tokens are stored server-side, so they can be revoked. sources algomaster 30 concepts (api security, authentication); algomaster system design fundamentals (authn vs authz, jwt, oauth2, rbac, secrets management); hello interview core concepts (api design, auth). ", "7-specialized-ai--01-specialized-structures": " objectives index locations for nearby-search with geohash, quadtree or s2. estimate at scale with bloom filters, hyperloglog and count-min sketches. generate unique ids across machines without a central bottleneck. copy specialized structures ├── obj 1: location → geohash cells, quadtree, s2 ├── obj 2: estimates → bloom filter, hyperloglog, count-min sketch └── obj 3: unique ids → snowflake-style: time, machine, sequence # canonical use objective 1 design a ride-hailing nearby search (uber) 1 2 design a web crawler (seen-url check) 2 3 design a url shortener (id generation) 3 triggers \"find drivers within 2 km\" → geohash cells or a quadtree. \"have we seen this before?\" → bloom filter. false positives are possible; false negatives are not. \"count unique users at huge scale\" → hyperloglog, which is approximate. \"top k trending\" → heap over counts, or a count-min sketch. \"unique ids across many machines\" → snowflake-style ids. visual copy geohash 9q8yy5: a 6-character prefix covers about 1.2 km search the cell plus its 8 neighbours bloom filter: each item sets k bits query → \"maybe seen\" or \"definitely not seen\" snowflake id (64 bits): [41 bits time][10 bits machine][12 bits sequence] design template copy nearby search: geohash length 6 plus neighbouring cells dedup: bloom filter, 1% false-positive target, sized from expected items unique users: hyperloglog per day, about 0.8% error ids: 64-bit snowflake, no coordination per id complexity operation cost bloom insert or query o(k) hash computations hyperloglog add o(1), fixed memory snowflake id o(1), no network call pitfalls using a bloom filter where a false positive breaks correctness. expecting exact counts from hyperloglog. one database sequence as the id source for every write. recall can a bloom filter say an item is in the set when it is not? show answer yes, that is a false positive. it never says an item is absent when it was added. sources grokking building blocks (sequencer, distributed search, sharded counters); algomaster system design fundamentals (geospatial, probabilistic data structures); system-design-primer (unique id generation). ", "7-specialized-ai--02-media-large-files": " objectives upload large files reliably with chunked, resumable uploads. transcode asynchronously into several formats and quality levels. stream adaptively so playback adjusts to the viewer's bandwidth. copy media and large files ├── obj 1: upload → chunks, pre-signed urls, resume ├── obj 2: processing → queue, transcoding workers, status └── obj 3: playback → adaptive bitrate segments through a cdn # canonical use objective 1 design youtube (upload and playback) 1, 2, 3 2 design netflix-style video streaming 2, 3 3 design a photo sharing app (large images) 1 triggers video or any big file upload → chunked and resumable, sent straight to object storage with pre-signed urls. processing after upload → queue plus transcoding workers. smooth playback across networks → adaptive bitrate streaming (hls or dash). global delivery → cdn. visual copy upload: client ─chunks─► object store (pre-signed url per chunk) └─ complete ─► queue ─► transcoders: 240p, 480p, 720p, 1080p playback: manifest ─► cdn ─► player switches quality per segment design template copy upload: 5 mb chunks, one pre-signed url per chunk, resume from the last good chunk processing: queue → one job per rendition → manifest written serve: cdn, adaptive segments of about 4–10 s complexity item cost chunked upload one request per chunk; retries cost one chunk transcoding cpu-bound; scales with worker count pitfalls routing video bytes through application servers. playing the file before processing finishes. show a processing state. serving one bitrate only. playback stalls on slow networks. recall why upload media in chunks? show answer a dropped connection only re-sends the failed chunk, and chunks can upload in parallel. sources grokking building blocks (blob store) and case study (youtube); handbook (video upload and encoding); fight club (video upload and hosting). ", "7-specialized-ai--03-ai-building-blocks": " objectives serve models within a cost and latency target with batching and gpu capacity. cache repeated work where prompts or inputs repeat exactly. retrieve context with vector search for answers that use private documents. copy ai building blocks ├── obj 1: serving → gpu pool, dynamic batching, token-based cost ├── obj 2: caching → exact-match cache keyed by model and prompt └── obj 3: retrieval → embeddings, vector index, top-k context # canonical use objective 1 design a chatgpt-style serving system 1 2 design an llm customer support bot 2, 3 3 design an ai code assistant 1, 3 triggers a model call is in the design → name a gpu pool, batching, and per-token cost. identical prompts repeat → response cache keyed by model version and prompt. answers must use private documents → retrieval: embed, search, take top-k, then generate. quality matters → add an evaluation step and a fallback model. visual copy documents ─embed─► vector index query ─embed─► top-k search ─► prompt + context ─► model server (gpu batch) ─► answer cache: hash(model, prompt) ─hit─► cached answer design template copy serving: gpu pool, dynamic batching (wait up to 20 ms), cost per token cache: exact-match key = hash(model version, prompt); ttl set per use case retrieval: embeddings, approximate nearest neighbour index (hnsw), top 5 chunks fallback: smaller model on timeout; bounded request queue complexity item cost approximate nearest neighbour search (hnsw) about o(log n) per query batching more throughput, a small added wait pitfalls expecting cache hits on free-form prompts. they rarely repeat exactly. sending too much context. cost and latency grow with tokens. no evaluation. you cannot tell whether a model change made answers worse. recall why embed both the documents and the query with the same model? show answer the same embedding model places text with similar meaning near each other, so search finds relevant passages even when the wording differs. sources grokking building blocks (ai building blocks) and ai case studies (chatgpt, customer support bot, code assistant); algomaster system design fundamentals (vector databases). "}, "snippet": {"README": "Reference for senior system design interviews. Each page is one building block that appears in most designs, with the…", "1-foundations-networking--01-foundations-estimation": "Estimate load before designing, so the storage, bandwidth and server count follow from numbers.", "1-foundations-networking--02-networking-api": "Choose the transport: HTTP over TCP for requests; UDP only where latency matters more than reliability.", "1-foundations-networking--03-traffic-management": "Spread requests across servers with a load balancer and health checks.", "2-caching-edge--01-caching": "Cut read latency by serving hot data from memory.", "2-caching-edge--02-cdn-edge": "Serve static content near the user to cut latency.", "3-data-storage--01-databases": "Pick the database type from the access pattern, not from habit.", "3-data-storage--02-scaling-data": "Scale reads with replicas, and accept that replicas can lag.", "3-data-storage--03-storage": "Store large files outside the database, and keep a URL in the row.", "4-consistency-coordination--01-consistency-replica-repair": "Choose a consistency level that matches what the business can tolerate.", "4-consistency-coordination--02-coordination-failure-detection": "Elect one leader safely with a consensus protocol such as Raft or Paxos.", "4-consistency-coordination--03-distributed-transactions": "Keep related writes across services consistent with a saga and compensations.", "5-messaging-events--01-messaging-queues": "Decouple producers and consumers with a queue.", "5-messaging-events--02-event-driven": "Model changes as events so other services react without direct calls.", "6-reliability-operations--01-reliability": "Stop one slow dependency from taking everything down with timeouts, circuit breakers and bulkheads.", "6-reliability-operations--02-observability-operations": "See what the system does with logs, metrics and traces.", "6-reliability-operations--03-security": "Authenticate and authorize every request.", "7-specialized-ai--01-specialized-structures": "Index locations for nearby-search with geohash, quadtree or S2.", "7-specialized-ai--02-media-large-files": "Upload large files reliably with chunked, resumable uploads.", "7-specialized-ai--03-ai-building-blocks": "Serve models within a cost and latency target with batching and GPU capacity."}, "group": {"1-foundations-networking--01-foundations-estimation": "1-foundations-networking", "1-foundations-networking--02-networking-api": "1-foundations-networking", "1-foundations-networking--03-traffic-management": "1-foundations-networking", "2-caching-edge--01-caching": "2-caching-edge", "2-caching-edge--02-cdn-edge": "2-caching-edge", "3-data-storage--01-databases": "3-data-storage", "3-data-storage--02-scaling-data": "3-data-storage", "3-data-storage--03-storage": "3-data-storage", "4-consistency-coordination--01-consistency-replica-repair": "4-consistency-coordination", "4-consistency-coordination--02-coordination-failure-detection": "4-consistency-coordination", "4-consistency-coordination--03-distributed-transactions": "4-consistency-coordination", "5-messaging-events--01-messaging-queues": "5-messaging-events", "5-messaging-events--02-event-driven": "5-messaging-events", "6-reliability-operations--01-reliability": "6-reliability-operations", "6-reliability-operations--02-observability-operations": "6-reliability-operations", "6-reliability-operations--03-security": "6-reliability-operations", "7-specialized-ai--01-specialized-structures": "7-specialized-ai", "7-specialized-ai--02-media-large-files": "7-specialized-ai", "7-specialized-ai--03-ai-building-blocks": "7-specialized-ai"}, "groups": [{"key": "1-foundations-networking", "name": "Foundations and networking", "blurb": "Estimation, networking, APIs and traffic management: the vocabulary every design starts from.", "ids": ["1-foundations-networking--01-foundations-estimation", "1-foundations-networking--02-networking-api", "1-foundations-networking--03-traffic-management"]}, {"key": "2-caching-edge", "name": "Caching and edge", "blurb": "Where to keep hot data close to the user, and how caches fail.", "ids": ["2-caching-edge--01-caching", "2-caching-edge--02-cdn-edge"]}, {"key": "3-data-storage", "name": "Data storage", "blurb": "Choosing a database, splitting data across machines, and storing large files.", "ids": ["3-data-storage--01-databases", "3-data-storage--02-scaling-data", "3-data-storage--03-storage"]}, {"key": "4-consistency-coordination", "name": "Consistency and coordination", "blurb": "What a system promises when machines disagree, and how they agree.", "ids": ["4-consistency-coordination--01-consistency-replica-repair", "4-consistency-coordination--02-coordination-failure-detection", "4-consistency-coordination--03-distributed-transactions"]}, {"key": "5-messaging-events", "name": "Messaging and events", "blurb": "Queues, pub/sub, and systems built from events.", "ids": ["5-messaging-events--01-messaging-queues", "5-messaging-events--02-event-driven"]}, {"key": "6-reliability-operations", "name": "Reliability and operations", "blurb": "Keeping the system up, seeing what it does, and keeping it safe.", "ids": ["6-reliability-operations--01-reliability", "6-reliability-operations--02-observability-operations", "6-reliability-operations--03-security"]}, {"key": "7-specialized-ai", "name": "Specialized and AI", "blurb": "Special-purpose structures, media pipelines, and AI serving.", "ids": ["7-specialized-ai--01-specialized-structures", "7-specialized-ai--02-media-large-files", "7-specialized-ai--03-ai-building-blocks"]}]}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById("data").textContent);
+  var KEY = "sd-album-progress";
+  var STATES = ["new", "learned", "revised", "mastered"];
+  var PCT = { "new": 0, learned: 25, revised: 75, mastered: 100 };
+
+  var prog = {};
+  try { prog = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { prog = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} }
+  function stateOf(id) { return prog[id] || "new"; }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  var home = document.getElementById("home");
+  var course = document.getElementById("course");
+  var heroEl = document.getElementById("course-hero");
+  var lessonsEl = document.getElementById("lessons");
+  var stage = document.getElementById("stage");
+  var holder = document.getElementById("holder");
+  var results = document.getElementById("results");
+  var q = document.getElementById("q");
+  var tabs = document.querySelectorAll("#tabs a");
+
+  var pages = {};
+  document.querySelectorAll("section.page").forEach(function (s) { pages[s.id] = s; });
+  var groups = D.groups;
+  var cur = { id: "README", g: null };
+
+  function groupObj(key) {
+    for (var i = 0; i < groups.length; i++) if (groups[i].key === key) return groups[i];
+    return null;
+  }
+  function ring(st) {
+    var p = PCT[st] || 0;
+    return '<svg class="ring s-' + st + '" viewBox="0 0 24 24" aria-hidden="true">' +
+      '<circle class="track" cx="12" cy="12" r="9"/>' +
+      '<circle class="arc" cx="12" cy="12" r="9" pathLength="100" stroke-dasharray="100" stroke-dashoffset="' +
+      (100 - p) + '"/></svg>';
+  }
+  function countsFor(ids) {
+    var c = { "new": 0, learned: 0, revised: 0, mastered: 0 };
+    ids.forEach(function (id) { c[stateOf(id)]++; });
+    return c;
+  }
+
+  function paintOverall() {
+    var c = countsFor(D.order);
+    var n = D.order.length || 1;
+    var pct = Math.round((c.mastered / n) * 100);
+    document.querySelectorAll("[data-overall]").forEach(function (el) { el.style.width = pct + "%"; });
+    document.querySelectorAll("[data-overall-text]").forEach(function (el) {
+      el.textContent = c.mastered + " of " + D.order.length + " pages mastered";
+    });
+  }
+
+  function heroHTML(g, idx) {
+    var c = countsFor(g.ids);
+    var pct = g.ids.length ? Math.round((c.mastered / g.ids.length) * 100) : 0;
+    return '<div class="wrap">' +
+      '<p class="kicker">' + g.ids.length + " pages</p>" +
+      "<h1>" + esc(g.name) + "</h1>" +
+      '<p class="blurb">' + esc(g.blurb) + "</p>" +
+      '<div class="hero-meter"><div class="hero-bar"><i style="width:' + pct + '%"></i></div>' +
+      "<span>" + c.mastered + " of " + g.ids.length + " mastered</span></div></div>";
+  }
+
+  function lessonsHTML(g, activeId) {
+    return g.ids.map(function (id, i) {
+      var st = stateOf(id);
+      return '<a class="lesson" href="#' + id + '" data-id="' + id + '"' +
+        (id === activeId ? ' aria-current="page"' : "") + ">" +
+        ring(st) +
+        '<span class="ltext"><span class="lnum">' + String(i + 1).padStart(2, "0") + "</span>" +
+        '<span class="ltitle">' + esc(D.titles[id]) + "</span>" +
+        '<span class="lsnip">' + esc(D.snippet[id] || "") + "</span></span></a>";
+    }).join("");
+  }
+
+  function setTabs(key) {
+    tabs.forEach(function (a) {
+      if (a.dataset.group === key) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  function returnToHolder() {
+    Array.prototype.slice.call(stage.children).forEach(function (c) {
+      c.hidden = true;
+      holder.appendChild(c);
+    });
+  }
+
+  function pagerLink(id, label) {
+    var a = document.createElement("a");
+    a.href = "#" + id;
+    var l = document.createElement("span");
+    l.className = "plabel";
+    l.textContent = label;
+    var t = document.createElement("span");
+    t.className = "ptitle";
+    t.textContent = D.titles[id];
+    a.appendChild(l);
+    a.appendChild(t);
+    return a;
+  }
+
+  function pagerFor(id) {
+    var i = D.order.indexOf(id);
+    var el = pages[id].querySelector(".pager");
+    el.innerHTML = "";
+    var prev = i > 0 ? D.order[i - 1] : null;
+    var next = i === -1 ? D.order[0] : D.order[i + 1];
+    if (prev) el.appendChild(pagerLink(prev, "Previous"));
+    if (next) el.appendChild(pagerLink(next, "Next"));
+  }
+
+  function showHome() {
+    returnToHolder();
+    cur = { id: "README", g: null };
+    delete document.documentElement.dataset.sec;
+    home.hidden = false;
+    course.hidden = true;
+    results.hidden = true;
+    setTabs("README");
+    paintOverall();
+  }
+
+  function showCourse(id) {
+    var g = groupObj(D.group[id]);
+    var idx = groups.indexOf(g) + 1;
+    returnToHolder();
+    home.hidden = true;
+    results.hidden = true;
+    course.hidden = false;
+    cur = { id: id, g: g };
+    document.documentElement.dataset.sec = String(idx);
+    heroEl.innerHTML = heroHTML(g, idx);
+    lessonsEl.innerHTML = lessonsHTML(g, id);
+    stage.appendChild(pages[id]);
+    pages[id].hidden = false;
+    pagerFor(id);
+    setTabs(g.key);
+    paintOverall();
+    window.scrollTo(0, 0);
+  }
+
+  function refresh() {
+    paintOverall();
+    if (!course.hidden && cur.g) {
+      heroEl.innerHTML = heroHTML(cur.g, groups.indexOf(cur.g) + 1);
+      lessonsEl.innerHTML = lessonsHTML(cur.g, cur.id);
+    }
+    document.querySelectorAll(".progress").forEach(function (p) {
+      var s = stateOf(p.dataset.page);
+      p.querySelectorAll("button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.state === s));
+      });
+    });
+  }
+
+  function route() {
+    var id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    q.value = "";
+    if (!id || id === "README" || !pages[id]) showHome();
+    else showCourse(id);
+    refresh();
+  }
+
+  function copy(text, btn) {
+    function done(ok) {
+      btn.textContent = ok ? "Copied" : "Select to copy";
+      setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    } catch (e) { done(false); }
+  }
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".progress button") : null;
+    if (b) {
+      prog[b.parentNode.dataset.page] = b.dataset.state;
+      save();
+      refresh();
+      return;
+    }
+    var c = e.target.closest ? e.target.closest(".copy") : null;
+    if (c) copy(c.parentNode.querySelector("code").textContent, c);
+  });
+
+  q.addEventListener("input", function () {
+    var raw = q.value.trim();
+    var term = raw.toLowerCase();
+    if (!term) {
+      route();
+      return;
+    }
+    var hits = D.order.filter(function (id) {
+      return D.titles[id].toLowerCase().indexOf(term) !== -1 || D.text[id].indexOf(term) !== -1;
+    });
+    returnToHolder();
+    home.hidden = true;
+    course.hidden = true;
+    results.hidden = false;
+    setTabs("");
+    results.innerHTML = '<div class="wrap"><p class="kicker">' + hits.length + " result" +
+      (hits.length === 1 ? "" : "s") + " for “" + esc(raw) + "”</p><div class=\"cards\">" +
+      hits.map(function (id) {
+        var g = groupObj(D.group[id]);
+        return '<a class="card" href="#' + id + '"><span class="card-num">' + esc(g ? g.name : "") +
+          '</span><span class="card-title">' + esc(D.titles[id]) + '</span><span class="card-blurb">' +
+          esc(D.snippet[id] || "") + "</span></a>";
+      }).join("") + "</div></div>";
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var t = document.activeElement && document.activeElement.tagName;
+    if (e.key === "/" && t !== "INPUT" && t !== "TEXTAREA") {
+      e.preventDefault();
+      q.focus();
+    }
+  });
+
+  window.addEventListener("hashchange", route);
+  paintOverall();
+  route();
+})();
+</script>
