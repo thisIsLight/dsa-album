@@ -87,6 +87,18 @@ Every topic page has the same six blocks, in this order:
 - [25 Math and number theory](3-algorithms/25-math-number-theory.md)
 - [26 String algorithms: KMP, rolling hash](3-algorithms/26-string-algorithms.md)
 - [27 Grid traversal](3-algorithms/27-grid-traversal.md)
+- [28 Floyd-Warshall](3-algorithms/28-floyd-warshall.md)
+- [29 Cycle detection](3-algorithms/29-cycle-detection.md)
+- [30 Bipartite check](3-algorithms/30-bipartite-check.md)
+- [31 Tree diameter and tree DP](3-algorithms/31-tree-diameter-tree-dp.md)
+- [32 DAG path counting](3-algorithms/32-dag-path-counting.md)
+- [33 Strongly connected components](3-algorithms/33-scc-kosaraju.md)
+- [34 2-SAT](3-algorithms/34-two-sat.md)
+- [35 Lowest common ancestor](3-algorithms/35-lca-binary-lifting.md)
+- [36 Euler tour and subtree queries](3-algorithms/36-euler-tour-subtree-queries.md)
+- [37 Euler path and circuit](3-algorithms/37-euler-path-circuit.md)
+- [38 Max flow (Edmonds-Karp)](3-algorithms/38-max-flow-edmonds-karp.md)
+- [39 Bipartite matching](3-algorithms/39-bipartite-matching.md)
 
 ### Pattern recognition cheat sheet
 - [Signal → technique](4-pattern-cheatsheet/signal-to-technique.md)
