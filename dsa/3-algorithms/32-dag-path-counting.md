@@ -1,5 +1,6 @@
 # 32 DAG path counting
 Status: `new`
+Tags: graph, DAG, DP
 Book ref: ch. 16.2
 Java tool: [Topological sort](14-topological-sort.md), [Graph](../2-data-structures/12-graph.md)
 

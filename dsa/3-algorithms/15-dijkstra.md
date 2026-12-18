@@ -1,5 +1,6 @@
 # 15 Dijkstra
 Status: `new`
+Tags: graph, shortest path, heap
 Book ref: ch. 13.2
 Java tool: [PriorityQueue](../1-java-toolkit/11-priorityqueue.md), [Graph](../2-data-structures/12-graph.md)
 

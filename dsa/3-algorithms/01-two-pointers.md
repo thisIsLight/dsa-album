@@ -1,5 +1,6 @@
 # 01 Two Pointers
 Status: `new`
+Tags: search, two pointers, array
 Book ref: ch. 8.1
 Java tool: [Arrays](../1-java-toolkit/14-arrays-utility.md)
 

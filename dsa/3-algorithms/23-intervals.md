@@ -1,5 +1,6 @@
 # 23 Intervals
 Status: `new`
+Tags: interval, greedy, sorting
 Book ref: ch. 6.2 (scheduling), 30 (sweep line)
 
 ## Objectives

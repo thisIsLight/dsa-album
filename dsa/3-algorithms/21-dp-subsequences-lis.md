@@ -1,5 +1,6 @@
 # 21 DP: Subsequences, LIS, LCS, Edit Distance
 Status: `new`
+Tags: DP, string, LIS
 Book ref: ch. 7.2, 7.5, 26 (for string structure)
 
 ## Objectives

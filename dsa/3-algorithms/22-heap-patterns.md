@@ -1,5 +1,6 @@
 # 22 Heap Patterns: Top K, K-way Merge, Median
 Status: `new`
+Tags: heap, top K, stream
 Book ref: ch. 4.5 (priority queue), 3.1 (sorting)
 Java tool: [PriorityQueue](../1-java-toolkit/11-priorityqueue.md)
 

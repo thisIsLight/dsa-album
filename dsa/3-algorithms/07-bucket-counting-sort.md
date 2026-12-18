@@ -1,5 +1,6 @@
 # 07 Bucket Sort and Counting Sort
 Status: `new`
+Tags: sorting, counting
 Book ref: ch. 3.1 (counting sort)
 
 ## Objectives

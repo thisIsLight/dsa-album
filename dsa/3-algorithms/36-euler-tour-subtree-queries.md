@@ -1,5 +1,6 @@
 # 36 Euler tour and subtree queries
 Status: `new`
+Tags: tree, range query
 Book ref: ch. 18.2
 Java tool: [Tree](../2-data-structures/07-tree.md), [Fenwick tree](../2-data-structures/16-segment-fenwick.md)
 

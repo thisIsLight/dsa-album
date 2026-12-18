@@ -1,5 +1,6 @@
 # 29 Cycle detection
 Status: `new`
+Tags: graph, DAG
 Book ref: ch. 12.3, 16.1
 Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](13-dfs-bfs.md)
 

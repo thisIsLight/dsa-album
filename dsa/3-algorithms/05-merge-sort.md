@@ -1,5 +1,6 @@
 # 05 Merge Sort
 Status: `new`
+Tags: sorting, divide and conquer
 Book ref: ch. 3.1
 
 ## Objectives

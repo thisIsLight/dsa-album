@@ -1,5 +1,6 @@
 # 33 Strongly connected components (Kosaraju)
 Status: `new`
+Tags: graph, SCC
 Book ref: ch. 17.1
 Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](13-dfs-bfs.md)
 

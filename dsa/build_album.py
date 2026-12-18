@@ -230,10 +230,16 @@ def load_pages():
         cur_dir = posixpath.dirname(rel)
         group_key = rel.split("/")[0] if "/" in rel else ""
         group = GROUP_NAMES.get(group_key, "Start")
-        lines = [
-            ln for ln in p.read_text(encoding="utf-8").splitlines()
-            if not ln.startswith("Status:")
-        ]
+        lines = []
+        tags = []
+        for ln in p.read_text(encoding="utf-8").splitlines():
+            if ln.startswith("Status:"):
+                continue
+            if ln.startswith("Tags:"):
+                # "Tags: search, two pointers" -> ["search", "two pointers"]
+                tags = [t.strip().lower() for t in ln[5:].split(",") if t.strip()]
+                continue
+            lines.append(ln)
         if rel == "README.md":
             # the home page shows the intro only; the tabs replace the index list
             cut = next((i for i, ln in enumerate(lines) if ln.startswith("## Index")), len(lines))
@@ -250,9 +256,12 @@ def load_pages():
         body = render_blocks(lines, cur_dir)
         plain = re.sub(r"<[^>]+>", " ", body)
         plain = html.unescape(re.sub(r"\s+", " ", plain)).lower()
+        # tags are searchable too, so "two pointers" finds every page carrying that tag
+        plain = plain + " " + " ".join(tags)
         pages.append({
             "id": "README" if rel == "README.md" else page_id(rel),
             "title": title,
+            "tags": tags,
             "group_key": group_key,
             "group": group,
             "body": body,
@@ -285,7 +294,13 @@ def build():
             f'<section class="page" id="{p["id"]}" hidden>'
             f'<p class="eyebrow">{html.escape(p["group"])}</p>'
             f'<h1>{html.escape(p["title"])}</h1>'
-            f'<div class="progress" data-page="{p["id"]}" role="group" aria-label="Progress for this page">{buttons}</div>'
+            + (
+                '<p class="tags">' + "".join(
+                    f'<button type="button" class="tag-chip" data-tag="{html.escape(t, quote=True)}">{html.escape(t)}</button>'
+                    for t in p["tags"]
+                ) + "</p>" if p["tags"] else ""
+            )
+            + f'<div class="progress" data-page="{p["id"]}" role="group" aria-label="Progress for this page">{buttons}</div>'
             f'{p["body"]}'
             '<nav class="pager" aria-label="Page navigation"></nav>'
             "</section>"
@@ -324,6 +339,7 @@ def build():
         "titles": {p["id"]: p["title"] for p in pages},
         "text": {p["id"]: p["text"] for p in pages},
         "snippet": {p["id"]: p["snippet"] for p in pages},
+        "tags": {p["id"]: p["tags"] for p in pages},
         "group": {p["id"]: p["group_key"] for p in topic_pages},
         "groups": groups,
     }
@@ -533,6 +549,12 @@ body {
   background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 600;
 }
 .page h1 { font-size: clamp(26px, 3vw, 34px); line-height: 1.18; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 22px; text-wrap: balance; }
+.page .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: -10px 0 22px; }
+.tag-chip {
+  font: 12px Inter, system-ui, sans-serif; color: var(--muted); background: var(--panel);
+  border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; cursor: pointer;
+}
+.tag-chip:hover { color: var(--accent); border-color: var(--accent); }
 .page h2 { font-size: 22px; margin: 40px 0 14px; }
 .page h3 {
   font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--accent); font-weight: 650;
@@ -878,6 +900,12 @@ body {
       refresh();
       return;
     }
+    var tg = e.target.closest ? e.target.closest(".tag-chip") : null;
+    if (tg) {
+      q.value = tg.dataset.tag;
+      q.dispatchEvent(new Event("input"));
+      return;
+    }
     var c = e.target.closest ? e.target.closest(".copy") : null;
     if (c) copy(c.parentNode.querySelector("code").textContent, c);
   });
@@ -891,6 +919,7 @@ body {
     }
     var hits = D.order.filter(function (id) {
       return D.titles[id].toLowerCase().indexOf(term) !== -1 || D.text[id].indexOf(term) !== -1;
+      // (D.text already includes the page's tags)
     });
     returnToHolder();
     home.hidden = true;

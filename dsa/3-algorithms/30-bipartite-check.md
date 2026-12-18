@@ -1,5 +1,6 @@
 # 30 Bipartite check
 Status: `new`
+Tags: graph, search
 Book ref: ch. 11.1, 12.3
 Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](13-dfs-bfs.md)
 

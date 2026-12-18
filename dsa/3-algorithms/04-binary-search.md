@@ -1,5 +1,6 @@
 # 04 Binary Search
 Status: `new`
+Tags: search, binary search, sorted array
 Book ref: ch. 3.3
 Java tool: [Arrays.binarySearch](../1-java-toolkit/14-arrays-utility.md)
 
