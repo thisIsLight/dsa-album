@@ -1,101 +1,77 @@
 # 02 Sliding Window
 Status: `new`
+Book ref: ch. 8.1 (two pointers), 8.3 (sliding window minimum)
+Java tool: [HashMap](../1-java-toolkit/05-hashmap.md), [String](../1-java-toolkit/02-string.md)
 
 ## Objectives
-Sliding window has two objectives. Both apply to a **contiguous** subarray or substring.
+- **Objective 1: longest qualifying window**: expand the right end, shrink the left until valid.
+- **Objective 2: shortest qualifying window**: shrink while valid, record the length before each shrink.
+- **Objective 3: count qualifying subarrays**: at most K, at least K, or exactly K.
+- **Objective 4: fixed-size window**: slide a window of constant length and compare its contents.
 
-- **Objective 1: length of a qualifying window.** Maximum length satisfying a condition, or minimum length satisfying a condition.
-- **Objective 2: count of qualifying subarrays.** At least K, at most K, or exactly K.
-
-## Visual
-```
-Sliding window
-├── Objective 1: window LENGTH
-│   ├── maximum length  → expand always, shrink while INVALID
-│   └── minimum length  → expand always, shrink while VALID
-└── Objective 2: subarray COUNT
-    ├── at most K    → add (r − l + 1) for each r
-    ├── at least K   → total − AtMost(K − 1)
-    └── exactly K    → AtMost(K) − AtMost(K − 1)
-```
-
-```
-Exactly(K) = AtMost(K) − AtMost(K − 1)
-
-all subarrays with ≤ K distinct   = [ exactly K ] + [ ≤ K−1 distinct ]
-so exactly K = AtMost(K) − AtMost(K−1)
-```
-
-## Recognition
-- "Longest / shortest / maximum / minimum" + contiguous → Objective 1.
-- "Number of subarrays" + "at least / at most / exactly K" → Objective 2.
-- Exactly K is never counted directly. Compute AtMost twice and subtract.
-
-## Question bank
 | # | Problem | Objective |
 |---|---|---|
-| 1 | Longest Substring Without Repeating Characters | Max length |
-| 2 | Longest Repeating Character Replacement | Max length |
-| 3 | Permutation in String (Check Inclusion) | Fixed window, match |
-| 4 | Number of Subarrays with At Least K Distinct Elements | Count, at least |
-| 5 | Number of Subarrays with At Most K Distinct Elements | Count, at most |
-| 6 | Number of Subarrays with Exactly K Distinct Elements | Count, exactly |
+| 1 | Longest Substring Without Repeating Characters (3) | 1 |
+| 2 | Longest Repeating Character Replacement (424) | 1 |
+| 3 | Permutation in String (567) | 4 |
+| 4 | Number of Subarrays with At Least K Distinct Elements | 3 |
+| 5 | Number of Subarrays with At Most K Distinct Elements | 3 |
+| 6 | Number of Subarrays with Exactly K Distinct Elements (992) | 3 |
 
-## Java template: maximum length
-Expand `r` every step. Shrink `l` while the window is invalid. Record the best length after shrinking.
-```java
-int l = 0, best = 0;
-for (int r = 0; r < n; r++) {
-    add(s[r]);
-    while (invalid()) { remove(s[l]); l++; }
-    best = Math.max(best, r - l + 1);
-}
-return best;
-```
+## Idea
+A window is a contiguous range `[l, r]` that always satisfies (or fails) a rule. Move `r` forward one step at a time, adding the new element. Then move `l` forward only while the rule is broken (for maximum length) or while it still holds (for minimum length). Each element enters and leaves the window once, so the whole pass is linear.
 
-Problem 1, with a last-seen index map:
-```java
-Map<Character, Integer> last = new HashMap<>();
-int best = 0, l = 0;
-for (int r = 0; r < s.length(); r++) {
-    char c = s.charAt(r);
-    if (last.containsKey(c) && last.get(c) >= l) l = last.get(c) + 1;
-    last.put(c, r);
-    best = Math.max(best, r - l + 1);
-}
-return best;
-```
+## Real-life usage
+- Network monitoring: the longest stretch of traffic where no more than K packets are errors.
+- Text search: the shortest passage in a document that contains all search terms.
+- Rate limits: the most requests in any time window that stay under a threshold.
+- Sensor data: the longest run of readings within a safe range.
 
-Problem 2: window is valid while `windowLength − maxFrequency ≤ k`.
-```java
-int[] cnt = new int[26];
-int l = 0, maxF = 0, best = 0;
-for (int r = 0; r < s.length(); r++) {
-    maxF = Math.max(maxF, ++cnt[s.charAt(r) - 'A']);
-    while ((r - l + 1) - maxF > k) cnt[s.charAt(l++) - 'A']--;
-    best = Math.max(best, r - l + 1);
-}
-return best;
-```
+## Why it works
+Expanding `r` only adds elements, and shrinking `l` only removes them. For maximum length, once the window is invalid, every longer window that starts at `l` is also invalid, so moving `l` is safe. For counting, the window ending at `r` that starts anywhere from `l` to `r` is valid, so it contributes `r - l + 1` subarrays at once.
 
-## Java template: minimum length
-Expand `r` every step. While the window is valid, record its length and shrink `l`.
+**Exactly K.** A subarray with at most K distinct values either has exactly K or at most K−1. So `exactly(K) = atMost(K) − atMost(K−1)`. This avoids a separate exact-count window.
+
+## Limits
+- The rule must be monotone: adding elements can only make it worse (or only better), so shrinking has a clear meaning.
+- Works on contiguous ranges only. Non-contiguous subsequences need DP.
+- Counts can exceed `int`; use `long`.
+
+## Complexity
+| Item | Cost |
+|---|---|
+| Time | O(n) per pass (exactly K uses two passes) |
+| Space | O(alphabet) for character counts, O(n) for a general map |
+
+## Implementation
 ```java
-int l = 0, best = Integer.MAX_VALUE;
-for (int r = 0; r < n; r++) {
-    add(s[r]);
-    while (valid()) {
-        best = Math.min(best, r - l + 1);
-        remove(s[l]); l++;
+// Longest substring without repeating characters
+static int lengthOfLongestSubstring(String s) {
+    Map<Character, Integer> last = new HashMap<>();
+    int best = 0, l = 0;
+    for (int r = 0; r < s.length(); r++) {
+        char c = s.charAt(r);
+        if (last.containsKey(c) && last.get(c) >= l) l = last.get(c) + 1;
+        last.put(c, r);
+        best = Math.max(best, r - l + 1);
     }
+    return best;
 }
-return best == Integer.MAX_VALUE ? 0 : best;
-```
 
-## Java template: fixed-size window (Problem 3)
-The window length is fixed at `|s1|`. Slide it and compare frequency arrays.
-```java
-boolean checkInclusion(String s1, String s2) {
+// Longest repeating character replacement: window valid when length - maxFreq <= k
+static int characterReplacement(String s, int k) {
+    int[] cnt = new int[26];
+    int l = 0, maxF = 0, best = 0;
+    for (int r = 0; r < s.length(); r++) {
+        maxF = Math.max(maxF, ++cnt[s.charAt(r) - 'A']);
+        while ((r - l + 1) - maxF > k) cnt[s.charAt(l++) - 'A']--;
+        best = Math.max(best, r - l + 1);
+    }
+    return best;
+}
+
+// Fixed-size window: is some permutation of s1 a substring of s2?
+static boolean checkInclusion(String s1, String s2) {
     int m = s1.length();
     int[] need = new int[26], win = new int[26];
     for (char c : s1.toCharArray()) need[c - 'a']++;
@@ -106,11 +82,8 @@ boolean checkInclusion(String s1, String s2) {
     }
     return false;
 }
-```
 
-## Java template: count subarrays with at most K distinct (Problem 5)
-For each right end `r`, every start from `l` to `r` is valid. Add `r − l + 1`.
-```java
+// Count subarrays with at most k distinct values
 static long atMost(int[] a, int k) {
     Map<Integer, Integer> cnt = new HashMap<>();
     long res = 0;
@@ -126,31 +99,33 @@ static long atMost(int[] a, int k) {
     }
     return res;
 }
+
+// Exactly k distinct values, and at least k
+static long exactly(int[] a, int k) { return atMost(a, k) - atMost(a, k - 1); }
+static long atLeast(int[] a, int k) {
+    long n = a.length;
+    return n * (n + 1) / 2 - atMost(a, k - 1);
+}
 ```
 
-## Count formulas
-- **At most K:** `atMost(a, K)`, computed directly.
-- **At least K (Problem 4):** `total − atMost(a, K − 1)`, where `total = n(n+1)/2`.
-- **Exactly K (Problem 6):** `atMost(a, K) − atMost(a, K − 1)`.
-
-```java
-long exactly = atMost(a, k) - atMost(a, k - 1);
-long atLeast = (long) n * (n + 1) / 2 - atMost(a, k - 1);
-```
-
-## Complexity
-Each index enters and leaves the window at most once, so each pass is O(n). Exactly K runs two passes, still O(n). Space is O(alphabet) for character counts, or O(n) for a general map.
+## Variants
+| Variant | Change | When to use |
+|---|---|---|
+| Max length | expand always, shrink while invalid, record after shrink | longest valid range |
+| Min length | shrink while valid, record before each shrink | shortest valid range |
+| Count at most K | add `r - l + 1` per right end | number of valid subarrays |
+| Count exactly K | `atMost(K) - atMost(K-1)` | exact count without a second window |
+| Fixed size | window length is constant, add one and remove one | anagram or permutation matching |
 
 ## Pitfalls
 - Shrink with `while`, not `if`, when one step may not restore validity.
 - Record the answer at the right moment: after shrinking for maximum length, before shrinking for minimum length.
-- In Problem 2, `maxF` is never decreased. This is correct: the window only grows when a new maximum appears, so a stale maximum never lets an invalid window survive.
 - Stale map entries: check `last.get(c) >= l`, not only `containsKey`.
-- `atMost(a, 0)` returns 0 for non-empty input, so `exactly(a, 1)` correctly reduces to `atMost(a, 1)`.
-- Use `long` for counts. Subarray counts grow quadratically.
+- `atMost(a, 0)` returns 0 for non-empty input, which makes `exactly(a, 1)` correct.
+- Use `long` for counts.
 
 ## Recall
 <details><summary>Answer</summary>
 
-Why is "Exactly K" computed as `AtMost(K) − AtMost(K − 1)` rather than counted directly? A subarray with at most K distinct values is either exactly K or at most K−1. Subtracting the second count from the first leaves exactly the subarrays with exactly K.
+Why is "exactly K" computed as `atMost(K) − atMost(K−1)`? A subarray with at most K distinct values either has exactly K distinct values or at most K−1. Subtracting the second count leaves exactly the subarrays with K.
 </details>

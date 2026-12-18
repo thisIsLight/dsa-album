@@ -1,19 +1,12 @@
 # 16 Bellman-Ford and 0-1 BFS
 Status: `new`
+Book ref: ch. 13.1, 13.2 (negative edges)
 
 ## Objectives
-- **Objective 1: shortest path with negative edges** (no negative cycle reachable).
-- **Objective 2: detect a negative cycle**: one more relaxation pass after V − 1 rounds still improves.
-- **Objective 3: shortest path using at most K edges**: relax K + 1 rounds, copying distances per round.
-- **Objective 4: shortest path with weights 0 or 1**: 0-1 BFS with a deque.
-
-```
-Bellman-Ford / 0-1 BFS
-├── Obj 1: negative edges          → Bellman-Ford, V − 1 rounds
-├── Obj 2: negative cycle          → extra round still relaxes → cycle
-├── Obj 3: at most K edges         → K + 1 rounds, read distances from the previous round
-└── Obj 4: weights 0 or 1          → 0-weight edge: push front; 1-weight: push back
-```
+- **Objective 1: shortest paths with negative edges**, when no negative cycle is reachable.
+- **Objective 2: detect a negative cycle** with one extra relaxation pass.
+- **Objective 3: shortest path using at most K edges**, one round per allowed edge.
+- **Objective 4: shortest path when weights are 0 or 1**, with a deque (0-1 BFS).
 
 | # | Problem | Objective |
 |---|---|---|
@@ -21,56 +14,90 @@ Bellman-Ford / 0-1 BFS
 | 2 | Minimum Cost to Make at Least One Valid Path in a Grid (1368) | 4 |
 | 3 | Network Delay Time (743), Bellman-Ford version | 1 |
 
-## Triggers
-- Shortest path with negative edges (no negative cycle) → Bellman-Ford
-- Negative cycle detection, at most K edges → Bellman-Ford
-- Edge weights only 0 or 1 → 0-1 BFS (deque)
+## Idea
+Relax every edge repeatedly. A shortest path has at most V−1 edges, so after V−1 full rounds every shortest path has been found. If another round still improves some distance, a negative cycle is reachable from the source, and distances there are undefined.
 
-## Visual
-```
-Bellman-Ford: relax every edge V−1 times
-edges: S→A (4), S→B (5), B→A (−3)
-round 1: A=4, B=5; then B→A: A=min(4, 5−3)=2
-round 2: no change → done
+0-1 BFS applies the same relaxation with a deque: a 0-weight edge is pushed to the front, a 1-weight edge to the back, so the deque stays sorted by distance.
 
-0-1 BFS: weight 0 → push front, weight 1 → push back
-```
+## Real-life usage
+- Currency arbitrage: a negative cycle in log-exchange-rates means free money (detected by Bellman-Ford).
+- Flight search with a limit on connections: the cheapest route with at most K stops.
+- Grid routing where some moves are free and others cost one unit (0-1 BFS).
+- Cost graphs with rebates: some edges give back money.
 
-## Java template
+## Why it works
+Each round fixes at least one more edge on every shortest path, so V−1 rounds suffice when no negative cycle exists. For the K-stop variant, round `i` gives the best distance using at most `i` edges, so reading from the previous round avoids counting a path twice. For 0-1 BFS, the deque keeps nodes ordered by distance, so the first time a node is popped its distance is final.
+
+## Limits
+- Bellman-Ford is O(V·E), too slow for very large graphs.
+- Negative cycles make shortest paths undefined. The extra round detects them, but cannot give a path.
+- 0-1 BFS only works for weights 0 and 1. For larger weights, use Dijkstra.
+
+## Complexity
+| Algorithm | Time | Space |
+|---|---|---|
+| Bellman-Ford | O(V · E) | O(V) |
+| 0-1 BFS | O(V + E) | O(V) |
+
+## Implementation
 ```java
-// Bellman-Ford
-long[] dist = new long[n];
-Arrays.fill(dist, Long.MAX_VALUE / 2);
-dist[src] = 0;
-for (int i = 0; i < n - 1; i++)
-    for (int[] e : edges)                           // e = {u, v, w}
-        if (dist[e[0]] + e[2] < dist[e[1]]) dist[e[1]] = dist[e[0]] + e[2];
-// one more pass: any further improvement → negative cycle
+// Bellman-Ford over an edge list {u, v, w}. Returns null if a negative cycle is reachable.
+static long[] bellmanFord(int n, int[][] edges, int src) {
+    long INF = Long.MAX_VALUE / 4;
+    long[] dist = new long[n];
+    Arrays.fill(dist, INF);
+    dist[src] = 0;
+    for (int round = 0; round < n - 1; round++) {
+        boolean changed = false;
+        for (int[] e : edges) {
+            if (dist[e[0]] != INF && dist[e[0]] + e[2] < dist[e[1]]) {
+                dist[e[1]] = dist[e[0]] + e[2];
+                changed = true;
+            }
+        }
+        if (!changed) break;                 // early exit when nothing improves
+    }
+    for (int[] e : edges) {                  // extra round: any improvement means a negative cycle
+        if (dist[e[0]] != INF && dist[e[0]] + e[2] < dist[e[1]]) return null;
+    }
+    return dist;
+}
 
-// 0-1 BFS
-Deque<Integer> dq = new ArrayDeque<>();
-dist[src] = 0; dq.offerFirst(src);
-while (!dq.isEmpty()) {
-    int u = dq.pollFirst();
-    for (int[] e : g.get(u)) {                      // e = {v, w}, w ∈ {0,1}
-        if (dist[u] + e[1] < dist[e[0]]) {
-            dist[e[0]] = dist[u] + e[1];
-            if (e[1] == 0) dq.offerFirst(e[0]); else dq.offerLast(e[0]);
+// 0-1 BFS: weights are 0 or 1. g.get(u) lists {v, w}.
+static int[] zeroOneBfs(int n, List<List<int[]>> g, int src) {
+    int[] dist = new int[n];
+    Arrays.fill(dist, Integer.MAX_VALUE);
+    dist[src] = 0;
+    Deque<Integer> dq = new ArrayDeque<>();
+    dq.offerFirst(src);
+    while (!dq.isEmpty()) {
+        int u = dq.pollFirst();
+        for (int[] e : g.get(u)) {
+            if (dist[u] + e[1] < dist[e[0]]) {
+                dist[e[0]] = dist[u] + e[1];
+                if (e[1] == 0) dq.offerFirst(e[0]); else dq.offerLast(e[0]);
+            }
         }
     }
+    return dist;
 }
 ```
 
-## Complexity
-Bellman-Ford O(V·E). 0-1 BFS O(V + E).
+## Variants
+| Variant | Change | When to use |
+|---|---|---|
+| At most K edges | run K+1 rounds, read distances from the previous round | Cheapest Flights Within K Stops |
+| Negative cycle check | the extra round, without a path | arbitrage detection |
+| SPFA | queue of nodes whose distance changed | average-case speed-up, same worst case |
+| Grid with free moves | 0-1 BFS on cells | minimum effort or cost grids |
 
 ## Pitfalls
-- Bellman-Ford with `Long.MAX_VALUE` overflows on addition; use `MAX/2` or check first.
-- Negative cycles make shortest paths undefined; detection requires the extra pass.
-- 0-1 BFS can re-process nodes; the relaxation check keeps it correct.
+- Overflow: `Long.MAX_VALUE` plus a negative weight is fine, but adding to `MAX_VALUE` overflows. Use a large finite `INF` and check before adding.
+- A negative cycle makes distances meaningless, even for nodes that are not on the cycle.
+- In 0-1 BFS, a node may be pushed more than once. The relaxation check keeps the result correct.
 
 ## Recall
 <details><summary>Answer</summary>
 
-Why does Bellman-Ford run V−1 rounds? A shortest path has at most V−1 edges, and each round fixes at least one more edge on the path.
+Why does Bellman-Ford use V−1 rounds? A shortest path has at most V−1 edges, and each round fixes at least one more edge on it.
 </details>

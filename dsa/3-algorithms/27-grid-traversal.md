@@ -1,19 +1,13 @@
 # 27 Grid Traversal
 Status: `new`
+Book ref: ch. 12.1–12.3 (applied to grids)
+Java tool: [Queue](../1-java-toolkit/09-queue.md), [Arrays](../1-java-toolkit/01-arrays.md)
 
 ## Objectives
-- **Objective 1: count connected regions** (islands, lakes): DFS or BFS from each unvisited land cell.
-- **Objective 2: shortest path through a grid** with walls: BFS by level.
-- **Objective 3: time for a spread from many sources**: multi-source BFS, answer = last level.
-- **Objective 4: find regions touching the border**: flood from the border, mark what survives.
-
-```
-Grid traversal
-├── Obj 1: regions             → for each cell, flood fill, count starts
-├── Obj 2: shortest path       → BFS from start, stop at target
-├── Obj 3: spread time         → enqueue all sources at time 0, answer = levels − 1
-└── Obj 4: border-connected    → flood from border cells first, then flip the rest
-```
+- **Objective 1: count connected regions** (islands, lakes) with DFS or BFS from each unvisited cell.
+- **Objective 2: shortest path through a grid** with walls, by BFS level.
+- **Objective 3: time for a spread from many sources**, with multi-source BFS.
+- **Objective 4: regions touching the border**: flood from the border first, then count what is left.
 
 | # | Problem | Objective |
 |---|---|---|
@@ -22,63 +16,102 @@ Grid traversal
 | 3 | Rotting Oranges (994) | 3 |
 | 4 | Surrounded Regions (130) | 4 |
 
-## Triggers
-- 2D matrix, islands, shortest path in maze, rotting oranges → grid BFS/DFS
-- Count connected regions → grid DFS (flood fill)
-- Multi-source spread (fire, infection) → multi-source BFS
+## Idea
+A grid is a graph where each cell is a node and neighbouring cells are edges. Every graph traversal idea carries over: flood fill is DFS, shortest paths are BFS, and spread from many sources is a multi-source BFS. The only grid-specific work is computing neighbours and checking bounds.
 
-## Visual
-```
-Grid:  1 1 0
-       0 1 0      4-directional neighbours of (r,c):
-       1 0 1      (r-1,c), (r+1,c), (r,c-1), (r,c+1)
+## Real-life usage
+- Image processing: flood fill to recolour a connected region, or count separate objects.
+- Maze and robot navigation: the fewest moves from start to goal on a map with walls.
+- Epidemic or fire spread: the time for an infection to reach every cell.
+- Terrain analysis: which regions touch the edge of a map, such as coastal areas.
 
-Multi-source BFS: enqueue all sources at distance 0, then expand by level.
-```
+## Why it works
+Each traversal visits a cell only once, and every reachable cell is found from some source. BFS levels equal the number of moves, so the first arrival at a cell is its shortest distance. Multi-source BFS starts all sources at time zero, so each cell gets the distance to its nearest source.
 
-## Java template
-```java
-int[][] DIRS = {{1,0},{-1,0},{0,1},{0,-1}};
-
-// Count islands (DFS flood fill)
-void sink(char[][] g, int r, int c) {
-    if (r < 0 || c < 0 || r >= g.length || c >= g[0].length || g[r][c] != '1') return;
-    g[r][c] = '0';                                  // mark visited
-    for (int[] d : DIRS) sink(g, r + d[0], c + d[1]);
-}
-
-// Multi-source BFS (e.g., rotting oranges)
-Queue<int[]> q = new ArrayDeque<>();
-for (int r = 0; r < R; r++) for (int c = 0; c < C; c++)
-    if (grid[r][c] == 2) q.offer(new int[]{r, c});
-int minutes = 0;
-while (!q.isEmpty()) {
-    int sz = q.size();
-    for (int i = 0; i < sz; i++) {
-        int[] p = q.poll();
-        for (int[] d : DIRS) {
-            int nr = p[0] + d[0], nc = p[1] + d[1];
-            if (nr >= 0 && nc >= 0 && nr < R && nc < C && grid[nr][nc] == 1) {
-                grid[nr][nc] = 2;
-                q.offer(new int[]{nr, nc});
-            }
-        }
-    }
-    if (!q.isEmpty()) minutes++;
-}
-```
+## Limits
+- Recursive DFS on a large open grid overflows the stack. Use an explicit stack or BFS.
+- Diagonal moves change the neighbour set and the answer for shortest paths.
+- Large grids use O(rows × columns) memory for visited marks.
 
 ## Complexity
-Time O(R·C), space O(R·C) worst case for the queue or recursion.
+| Item | Cost |
+|---|---|
+| Time | O(R · C) |
+| Space | O(R · C) worst case for queue or recursion |
+
+## Implementation
+```java
+static final int[][] DIRS = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
+// Count islands with an explicit stack (flood fill by sinking land)
+static int numIslands(char[][] g) {
+    int count = 0;
+    for (int r = 0; r < g.length; r++)
+        for (int c = 0; c < g[0].length; c++)
+            if (g[r][c] == '1') {
+                count++;
+                Deque<int[]> st = new ArrayDeque<>();
+                st.push(new int[]{r, c});
+                g[r][c] = '0';
+                while (!st.isEmpty()) {
+                    int[] p = st.pop();
+                    for (int[] d : DIRS) {
+                        int nr = p[0] + d[0], nc = p[1] + d[1];
+                        if (nr >= 0 && nc >= 0 && nr < g.length && nc < g[0].length && g[nr][nc] == '1') {
+                            g[nr][nc] = '0';
+                            st.push(new int[]{nr, nc});
+                        }
+                    }
+                }
+            }
+    return count;
+}
+
+// Multi-source BFS: minutes until every fresh orange rots, or -1
+static int rottingOranges(int[][] grid) {
+    int R = grid.length, C = grid[0].length, fresh = 0;
+    Queue<int[]> q = new ArrayDeque<>();
+    for (int r = 0; r < R; r++)
+        for (int c = 0; c < C; c++) {
+            if (grid[r][c] == 2) q.offer(new int[]{r, c});
+            else if (grid[r][c] == 1) fresh++;
+        }
+    int minutes = 0;
+    while (!q.isEmpty() && fresh > 0) {
+        int sz = q.size();
+        for (int i = 0; i < sz; i++) {
+            int[] p = q.poll();
+            for (int[] d : DIRS) {
+                int nr = p[0] + d[0], nc = p[1] + d[1];
+                if (nr >= 0 && nc >= 0 && nr < R && nc < C && grid[nr][nc] == 1) {
+                    grid[nr][nc] = 2;
+                    fresh--;
+                    q.offer(new int[]{nr, nc});
+                }
+            }
+        }
+        minutes++;
+    }
+    return fresh == 0 ? minutes : -1;
+}
+```
+
+## Variants
+| Variant | Change | When to use |
+|---|---|---|
+| Diagonal moves | eight directions | king-style movement |
+| Shortest path with walls | BFS from start, stop at goal | maze routing |
+| Border-connected regions | flood from border cells first | Surrounded Regions |
+| Visited as a set of codes | encode cell as `r * C + c` | memory-light visited marks |
 
 ## Pitfalls
-- Bounds check before indexing.
-- DFS on a large grid can overflow the stack; use an explicit stack or BFS.
-- Mark visited when enqueuing, not when dequeuing.
-- Use `int[]` pairs in a queue; for hashing, encode as `r * C + c`.
+- Check bounds before indexing.
+- Mark visited when enqueuing (BFS) or pushing (stack), not later, or cells are queued repeatedly.
+- DFS on a large grid can overflow the stack; use an explicit stack.
+- A rotting-oranges answer must check that no fresh orange remains.
 
 ## Recall
 <details><summary>Answer</summary>
 
-Why does multi-source BFS need all sources in the queue at the start? So every cell's distance is measured from its nearest source, and the BFS levels expand together.
+Why does multi-source BFS need all sources in the queue at the start? So each cell's distance is measured from its nearest source, and all sources spread together level by level.
 </details>

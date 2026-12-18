@@ -1,66 +1,89 @@
 # 14 Topological Sort
 Status: `new`
+Book ref: ch. 16.1, 16.2
 
 ## Objectives
 - **Objective 1: produce a valid order** of tasks that respects every dependency.
 - **Objective 2: detect a cycle** in a directed graph.
-- **Objective 3: longest path in a DAG**: earliest finish time or longest chain of dependencies.
-
-```
-Topological sort
-├── Obj 1: valid order          → Kahn's: repeatedly take indegree-0 nodes
-├── Obj 2: cycle in directed    → output size < V means a cycle exists
-└── Obj 3: longest path in DAG  → process in topological order, relax dp[v] = max(dp[u] + 1)
-```
+- **Objective 3: longest path in a DAG**: earliest finish time, or the longest chain of dependencies.
 
 | # | Problem | Objective |
 |---|---|---|
-| 1 | Course Schedule (207) | 2 |
-| 2 | Course Schedule II (210) | 1 |
+| 1 | Course Schedule II (210) | 1 |
+| 2 | Course Schedule (207) | 2 |
 | 3 | Parallel Courses (1136) | 3 |
 | 4 | Longest Increasing Path in a Matrix (329) | 3 |
 
-## Triggers
-- Tasks with dependencies, course schedule, build order → topological sort
-- Detect a cycle in a directed graph → topological sort (Kahn's algorithm)
+## Idea
+A topological order lists every task after all of its prerequisites. Kahn's method repeatedly takes a task with no unfinished prerequisites (in-degree zero), outputs it, and removes its outgoing dependencies. If some tasks are never output, they wait on each other in a cycle.
 
-## Visual
-```
-Edges: 1→2, 1→3, 2→4, 3→4
+## Real-life usage
+- Build systems: compile a library before the programs that use it.
+- Course planning: the order in which to take courses with prerequisites.
+- Spreadsheet recalculation: compute a cell after the cells it depends on.
+- Project scheduling: the earliest date each task can start, from its dependencies.
 
-indegree: 1:0  2:1  3:1  4:2
-Kahn queue: [1] → output 1, reduce 2 and 3 → [2, 3]
-output 2 → reduce 4 (indeg 1); output 3 → reduce 4 (indeg 0) → [4]
-order: 1 2 3 4
+## Why it works
+A node with in-degree zero has no unfinished prerequisites, so it is safe to output now. Removing it can only free other nodes. If the process stops early, every remaining node has an incoming edge from another remaining node, which forms a cycle, so no valid order exists.
 
-If the output has fewer than V nodes, the graph has a cycle.
-```
-
-## Java template
-```java
-int[] indeg = new int[n];
-for (int u = 0; u < n; u++) for (int v : adj.get(u)) indeg[v]++;
-Queue<Integer> q = new ArrayDeque<>();
-for (int i = 0; i < n; i++) if (indeg[i] == 0) q.offer(i);
-List<Integer> order = new ArrayList<>();
-while (!q.isEmpty()) {
-    int u = q.poll();
-    order.add(u);
-    for (int v : adj.get(u)) if (--indeg[v] == 0) q.offer(v);
-}
-boolean hasCycle = order.size() < n;
-```
+## Limits
+- Only directed acyclic graphs have a topological order. Undirected graphs do not.
+- Orders are not unique. Any valid order is correct unless the problem demands a specific one.
+- For the longest path, the DAG must be the structure of the problem, not just any graph.
 
 ## Complexity
-Time O(V + E), space O(V + E).
+| Item | Cost |
+|---|---|
+| Time | O(V + E) |
+| Space | O(V + E) |
+
+## Implementation
+```java
+// Kahn's algorithm: topological order, or null if there is a cycle
+static int[] topoSort(int n, List<List<Integer>> adj) {
+    int[] indeg = new int[n];
+    for (int u = 0; u < n; u++) for (int v : adj.get(u)) indeg[v]++;
+    Queue<Integer> q = new ArrayDeque<>();
+    for (int i = 0; i < n; i++) if (indeg[i] == 0) q.offer(i);
+    int[] order = new int[n];
+    int k = 0;
+    while (!q.isEmpty()) {
+        int u = q.poll();
+        order[k++] = u;
+        for (int v : adj.get(u)) if (--indeg[v] == 0) q.offer(v);
+    }
+    return k == n ? order : null;        // fewer than n outputs means a cycle
+}
+
+// Longest path (in edges) from any node, processed in topological order
+static int longestPath(int n, List<List<Integer>> adj, int[] order) {
+    int[] dp = new int[n];
+    int best = 0;
+    for (int u : order) {
+        for (int v : adj.get(u)) {
+            dp[v] = Math.max(dp[v], dp[u] + 1);
+            best = Math.max(best, dp[v]);
+        }
+    }
+    return best;
+}
+```
+
+## Variants
+| Variant | Change | When to use |
+|---|---|---|
+| DFS topological sort | post-order reversed, with three colours | cycle detection with DFS (page 29) |
+| Lexicographically smallest order | priority queue instead of queue | ties must be broken by label |
+| Longest path | relax `dp[v] = max(dp[u] + 1)` in topological order | critical path, longest chain |
+| Count orders | DP over subsets | small graphs only |
 
 ## Pitfalls
-- A topological order is not unique; any valid order is accepted unless the problem says otherwise.
-- Count indegree on the directed graph; undirected graphs have no topological order.
-- Cycle check is the output size, not a visited flag.
+- Topological sort needs in-degrees of the directed graph. Undirected graphs have no order.
+- The cycle check is `k < n`, not a visited flag.
+- Parallel edges count twice in in-degree; that is consistent, so the algorithm still works.
 
 ## Recall
 <details><summary>Answer</summary>
 
-How does Kahn's algorithm detect a cycle? If fewer than V nodes are output, the remaining nodes never reach indegree 0, so a cycle blocks them.
+How does Kahn's algorithm detect a cycle? If fewer than n nodes are output, the remaining nodes each wait on another remaining node, which is a cycle.
 </details>

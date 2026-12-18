@@ -1,51 +1,60 @@
 # 10 Recursion
 Status: `new`
+Book ref: ch. 3.3 (divide and conquer), 7.1 (memoisation)
 
 ## Objectives
-- **Objective 1: compute a value from a structure**: combine results of smaller parts (tree height, size, sum).
-- **Objective 2: power by halving**: reduce a large input by half each call (fast exponentiation, divide and conquer).
-- **Objective 3: memoized recursion** for overlapping subproblems (top-down DP).
-
-```
-Recursion
-├── Obj 1: combine children       → f(node) = combine(f(left), f(right), node)
-├── Obj 2: divide by half         → f(n) = f(n/2) × f(n/2), with an odd-case extra factor
-└── Obj 3: memoize                → cache f(state) in a map; each state computed once
-```
+- **Objective 1: combine results from smaller parts**: tree height, subtree size, sums over nested structures.
+- **Objective 2: divide by half**: fast exponentiation and divide-and-conquer.
+- **Objective 3: memoised recursion** for overlapping subproblems (top-down DP).
 
 | # | Problem | Objective |
 |---|---|---|
 | 1 | Maximum Depth of Binary Tree (104) | 1 |
 | 2 | Pow(x, n) (50) | 2 |
-| 3 | Fibonacci Number (509), memoized | 3 |
+| 3 | Fibonacci Number (509), memoised | 3 |
 
-## Triggers
-- Problem has the same shape at smaller size → recursion
-- Tree or nested structure → recursion
-- Divide and conquer, or top-down DP → recursion with memoization
+## Idea
+A recursive function solves a problem by solving the same problem on a smaller input, then combining the answers. Every correct recursion has a base case that stops it and a step that moves strictly toward that base case. The call stack holds the state of each unfinished call.
 
-## Visual
-```
-factorial(4)
- └ 4 * factorial(3)
-    └ 3 * factorial(2)
-       └ 2 * factorial(1)
-          └ base case: 1
+## Real-life usage
+- Walking nested folders: total size of a directory tree.
+- Parsing nested data such as JSON or an arithmetic expression with brackets.
+- Fast exponentiation in cryptography, where a power is computed in log steps.
+- Computing a value over a hierarchy, such as the total headcount under a manager.
 
-Call stack depth = 4. Each frame stores its arguments and locals.
-```
+## Why it works
+Induction. If the function is correct on smaller inputs and the base case is correct, it is correct on the input. For divide and conquer, the answer for a whole range is built from answers for its halves, so each level of the recursion does a bounded amount of combining work.
 
-## Java template
+## Limits
+- Each call uses stack space. Java's default stack handles roughly 10⁴ frames; deeper recursion overflows with `StackOverflowError`.
+- Naive recursion on overlapping subproblems repeats work. Naive Fibonacci is O(2ⁿ); memoisation makes it O(n).
+- The base case must be reached. A missing or wrong base case never returns.
+
+## Complexity
+| Item | Cost |
+|---|---|
+| Time | (number of calls) × (work per call) |
+| Space | O(depth) for the stack, plus any memo table |
+
+## Implementation
 ```java
-// Base case, then recurse on smaller input
-long fact(int n) {
+// Base case, then recursion on a strictly smaller input
+static long factorial(int n) {
     if (n <= 1) return 1;
-    return n * fact(n - 1);
+    return n * factorial(n - 1);
 }
 
-// Memoized (top-down DP)
-Map<Integer, Long> memo = new HashMap<>();
-long fib(int n) {
+// Fast power by halving: x^n in O(log n) multiplications
+static double myPow(double x, long n) {
+    if (n < 0) { x = 1 / x; n = -n; }
+    if (n == 0) return 1;
+    double half = myPow(x, n / 2);
+    return (n % 2 == 0) ? half * half : half * half * x;
+}
+
+// Memoised Fibonacci (top-down DP)
+static final Map<Integer, Long> memo = new HashMap<>();
+static long fib(int n) {
     if (n <= 1) return n;
     if (memo.containsKey(n)) return memo.get(n);
     long v = fib(n - 1) + fib(n - 2);
@@ -54,16 +63,21 @@ long fib(int n) {
 }
 ```
 
-## Complexity
-Time: (number of calls) × (work per call). Space: O(recursion depth) on the stack, plus memo size.
+## Variants
+| Variant | Change | When to use |
+|---|---|---|
+| Tree combine | return a value from children, combine at the node | height, size, sums |
+| Divide and conquer | split the input, solve both halves, merge | merge sort, closest pair |
+| Memoisation | cache results by state | overlapping subproblems |
+| Iterative rewrite | explicit stack | deep recursion risk |
 
 ## Pitfalls
-- Missing or wrong base case → StackOverflowError.
-- Java default stack handles about 10⁴ frames; deeper needs iteration or a thread with a larger stack.
-- Naive fib is O(2ⁿ); memoization makes it O(n).
+- Missing or wrong base case gives `StackOverflowError`.
+- Recursion on a state that is not smaller never ends.
+- Memoise with a key that captures everything the result depends on.
 
 ## Recall
 <details><summary>Answer</summary>
 
-What are the two required parts of every recursive function? A base case that stops recursion, and a recursive step on a strictly smaller input.
+What are the two required parts of every recursive function? A base case that stops the recursion, and a recursive step on a strictly smaller input.
 </details>
