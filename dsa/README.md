@@ -99,6 +99,8 @@ Every topic page has the same six blocks, in this order:
 - [37 Euler path and circuit](3-algorithms/37-euler-path-circuit.md)
 - [38 Max flow (Edmonds-Karp)](3-algorithms/38-max-flow-edmonds-karp.md)
 - [39 Bipartite matching](3-algorithms/39-bipartite-matching.md)
+- [40 Z-algorithm](3-algorithms/40-z-algorithm.md)
+- [41 String hashing](3-algorithms/41-string-hashing.md)
 
 ### Pattern recognition cheat sheet
 - [Signal → technique](4-pattern-cheatsheet/signal-to-technique.md)
