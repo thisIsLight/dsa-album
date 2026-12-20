@@ -1,6 +1,6 @@
 # 6.6 Twitter-Style Feed (merge K sorted lists)
 Status: `new`
-Structures: [PriorityQueue](../1-java-toolkit/11-priorityqueue.md), [Heap patterns](../3-algorithms/22-heap-patterns.md)
+Structures: [PriorityQueue](../1-java-toolkit/11-priorityqueue.md), [Heap patterns](../3-algorithms/25-heap-patterns.md)
 
 ## Prompt
 Users post tweets with timestamps and follow other users. `getNewsFeed(userId)` returns the 10 most recent tweets from the user and followees.
