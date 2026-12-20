@@ -1,4 +1,4 @@
-# 17 Tree Traversals
+# 21 Tree Traversals
 Status: `new`
 Tags: tree, traversal
 Book ref: ch. 14.1, 14.4

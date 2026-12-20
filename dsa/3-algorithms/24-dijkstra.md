@@ -1,4 +1,4 @@
-# 20 Dijkstra
+# 24 Dijkstra
 Status: `new`
 Tags: graph, shortest path, heap
 Book ref: ch. 13.2

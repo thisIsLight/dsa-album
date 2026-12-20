@@ -2,7 +2,7 @@
 Status: `new`
 Tags: graph, SCC
 Book ref: ch. 17.1
-Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](18-dfs-bfs.md)
+Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](22-dfs-bfs.md)
 
 ## Objectives
 - **Objective 1: split a directed graph into strongly connected components** in O(n + m).

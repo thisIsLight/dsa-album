@@ -1,4 +1,4 @@
-# 19 Topological Sort
+# 23 Topological Sort
 Status: `new`
 Tags: graph, DAG, ordering
 Book ref: ch. 16.1, 16.2

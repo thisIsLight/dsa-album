@@ -2,7 +2,7 @@
 Status: `new`
 Tags: graph, shortest path, DP
 Book ref: ch. 13.3
-Java tool: [Graph](../2-data-structures/12-graph.md), [Dijkstra](20-dijkstra.md) for the single-source alternative
+Java tool: [Graph](../2-data-structures/12-graph.md), [Dijkstra](24-dijkstra.md) for the single-source alternative
 
 ## Objectives
 - **Objective 1: all-pairs shortest distances** in one run, with negative edges allowed (no negative cycles).

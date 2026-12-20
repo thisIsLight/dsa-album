@@ -1,4 +1,4 @@
-# 25 Knapsack
+# 17 Knapsack
 Status: `new`
 Tags: DP, knapsack
 Book ref: ch. 7.4, 27.2 (knapsack with sum n)

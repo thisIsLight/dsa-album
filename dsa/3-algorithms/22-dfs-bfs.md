@@ -1,4 +1,4 @@
-# 18 DFS and BFS (graph traversal)
+# 22 DFS and BFS (graph traversal)
 Status: `new`
 Tags: graph, search, traversal
 Book ref: ch. 12.1–12.3
