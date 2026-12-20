@@ -232,12 +232,19 @@ def load_pages():
         group = GROUP_NAMES.get(group_key, "Start")
         lines = []
         tags = []
+        lgroup, lsub = "", ""
         for ln in p.read_text(encoding="utf-8").splitlines():
             if ln.startswith("Status:"):
                 continue
             if ln.startswith("Tags:"):
                 # "Tags: search, two pointers" -> ["search", "two pointers"]
                 tags = [t.strip().lower() for t in ln[5:].split(",") if t.strip()]
+                continue
+            if ln.startswith("Group:"):
+                # "Group: Graphs > Traversal" -> heading "Graphs", sub-heading "Traversal" in the lesson list
+                parts = [x.strip() for x in ln[6:].split(">")]
+                lgroup = parts[0]
+                lsub = parts[1] if len(parts) > 1 else ""
                 continue
             lines.append(ln)
         if rel == "README.md":
@@ -262,6 +269,8 @@ def load_pages():
             "id": "README" if rel == "README.md" else page_id(rel),
             "title": title,
             "tags": tags,
+            "lgroup": lgroup,
+            "lsub": lsub,
             "group_key": group_key,
             "group": group,
             "body": body,
@@ -340,6 +349,8 @@ def build():
         "text": {p["id"]: p["text"] for p in pages},
         "snippet": {p["id"]: p["snippet"] for p in pages},
         "tags": {p["id"]: p["tags"] for p in pages},
+        "lgroup": {p["id"]: p["lgroup"] for p in topic_pages if p["lgroup"]},
+        "lsub": {p["id"]: p["lsub"] for p in topic_pages if p["lsub"]},
         "group": {p["id"]: p["group_key"] for p in topic_pages},
         "groups": groups,
     }
@@ -535,6 +546,24 @@ body {
 .ring.s-learned .arc { stroke: var(--s-learned); }
 .ring.s-revised .arc { stroke: var(--s-revised); }
 .ring.s-mastered .arc { stroke: var(--s-mastered); }
+/* group and sub-group headings in the lesson list (expand and collapse) */
+.lhead {
+  all: unset; box-sizing: border-box; width: 100%; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 11px 16px; background: var(--surface); border-bottom: 1px solid var(--rule);
+  font-size: 11px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--accent);
+}
+.lhead:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lhead .chev { width: 10px; text-align: center; color: var(--faint); transition: transform .15s ease; }
+.lhead[aria-expanded="false"] .chev { transform: rotate(-90deg); }
+.lhead-name { flex: 1; min-width: 0; }
+.lhead-count { color: var(--faint); font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 12px; }
+.lhead-g + .lgroup-body { border-bottom: 1px solid var(--rule); }
+.lhead-s {
+  text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--muted);
+  padding: 9px 16px 9px 28px;
+}
+.lsub-body .lesson { padding-left: 28px; }
+.lgroup-body[hidden], .lsub-body[hidden] { display: none; }
 .lesson[aria-current="page"] .ring .track { stroke: rgba(127, 127, 127, .35); }
 
 #stage { min-width: 0; }
@@ -779,17 +808,82 @@ body {
       "<span>" + c.mastered + " of " + g.ids.length + " mastered</span></div></div>";
   }
 
-  function lessonsHTML(g, activeId) {
-    return g.ids.map(function (id, i) {
-      var st = stateOf(id);
-      return '<a class="lesson" href="#' + id + '" data-id="' + id + '"' +
-        (id === activeId ? ' aria-current="page"' : "") + ">" +
-        ring(st) +
-        '<span class="ltext"><span class="lnum">' + String(i + 1).padStart(2, "0") + "</span>" +
-        '<span class="ltitle">' + esc(D.titles[id]) + "</span>" +
-        '<span class="lsnip">' + esc(D.snippet[id] || "") + "</span></span></a>";
-    }).join("");
+  // Collapsible group headings in the lesson list. Only used when pages carry a Group line.
+  var LKEY = KEY + "-lists";
+  var lists = {};
+  try { lists = JSON.parse(localStorage.getItem(LKEY) || "{}") || {}; } catch (e) { lists = {}; }
+  function saveLists() { try { localStorage.setItem(LKEY, JSON.stringify(lists)); } catch (e) {} }
+  var grouped = !!(D.lgroup && Object.keys(D.lgroup).length);
+
+  function rowHTML(id, i, activeId) {
+    var st = stateOf(id);
+    return '<a class="lesson" href="#' + id + '" data-id="' + id + '"' +
+      (id === activeId ? ' aria-current="page"' : "") + ">" +
+      ring(st) +
+      '<span class="ltext"><span class="lnum">' + String(i + 1).padStart(2, "0") + "</span>" +
+      '<span class="ltitle">' + esc(D.titles[id]) + "</span>" +
+      '<span class="lsnip">' + esc(D.snippet[id] || "") + "</span></span></a>";
   }
+  function headHTML(key, label, count, open, level) {
+    return '<button type="button" class="lhead ' + level + '" data-key="' + esc(key) + '" aria-expanded="' +
+      (open ? "true" : "false") + '"><span class="chev" aria-hidden="true">\u25BE</span>' +
+      '<span class="lhead-name">' + esc(label) + '</span>' +
+      '<span class="lhead-count">' + count + (count === 1 ? " page" : " pages") + "</span></button>";
+  }
+  function lessonsHTML(g, activeId) {
+    var items = g.ids.map(function (id, i) { return { id: id, html: rowHTML(id, i, activeId) }; });
+    if (!grouped) return items.map(function (it) { return it.html; }).join("");
+
+    // consecutive pages with the same Group (and Sub-group) form one block
+    var tree = [];
+    items.forEach(function (it) {
+      var gName = D.lgroup[it.id] || "", sName = D.lsub[it.id] || "";
+      var grp = tree[tree.length - 1];
+      if (!grp || grp.name !== gName) { grp = { name: gName, items: [], subs: [] }; tree.push(grp); }
+      if (!sName) { grp.items.push(it); return; }
+      var sub = grp.subs[grp.subs.length - 1];
+      if (!sub || sub.name !== sName) { sub = { name: sName, items: [] }; grp.subs.push(sub); }
+      sub.items.push(it);
+    });
+
+    function holdsActive(list) {
+      return list.some(function (it) { return it.id === activeId; });
+    }
+    function isOpen(key, list) {
+      if (holdsActive(list)) return true;           // the open page is always visible
+      return lists[key] !== false;
+    }
+    function rowsOf(list) { return list.map(function (it) { return it.html; }).join(""); }
+
+    var out = [];
+    tree.forEach(function (grp) {
+      if (!grp.name) { out.push(rowsOf(grp.items)); return; }
+      var all = grp.items.concat.apply(grp.items, grp.subs.map(function (s) { return s.items; }));
+      var gKey = g.key + ":" + grp.name;
+      var gOpen = isOpen(gKey, all);
+      var count = all.length;
+      out.push('<div class="lgroup">' + headHTML(gKey, grp.name, count, gOpen, "lhead-g") +
+        '<div class="lgroup-body"' + (gOpen ? "" : " hidden") + ">");
+      out.push(rowsOf(grp.items));
+      grp.subs.forEach(function (s) {
+        var sKey = gKey + ":" + s.name;
+        var sOpen = isOpen(sKey, s.items);
+        out.push('<div class="lsub">' + headHTML(sKey, s.name, s.items.length, sOpen, "lhead-s") +
+          '<div class="lsub-body"' + (sOpen ? "" : " hidden") + ">" + rowsOf(s.items) + "</div></div>");
+      });
+      out.push("</div></div>");
+    });
+    return out.join("");
+  }
+  lessonsEl.addEventListener("click", function (e) {
+    var head = e.target.closest ? e.target.closest(".lhead") : null;
+    if (!head) return;
+    e.preventDefault();
+    var nowOpen = head.getAttribute("aria-expanded") === "true";
+    lists[head.dataset.key] = !nowOpen;   // set to the opposite of what is shown
+    saveLists();
+    lessonsEl.innerHTML = lessonsHTML(cur.g, cur.id);
+  });
 
   function setTabs(key) {
     tabs.forEach(function (a) {

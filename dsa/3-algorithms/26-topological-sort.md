@@ -1,6 +1,7 @@
 # 26 Topological Sort
 Status: `new`
 Tags: graph, DAG, ordering
+Group: Graphs > Traversal
 Book ref: ch. 16.1, 16.2
 
 ## Objectives

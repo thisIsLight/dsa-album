@@ -1,6 +1,7 @@
 # 29 Bipartite check
 Status: `new`
 Tags: graph, search
+Group: Graphs > Traversal
 Book ref: ch. 11.1, 12.3
 Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](25-dfs-bfs.md)
 

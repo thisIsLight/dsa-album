@@ -1,6 +1,7 @@
 # 32 Bellman-Ford and 0-1 BFS
 Status: `new`
 Tags: graph, shortest path
+Group: Graphs > Shortest paths
 Book ref: ch. 13.1, 13.2 (negative edges)
 
 ## Objectives

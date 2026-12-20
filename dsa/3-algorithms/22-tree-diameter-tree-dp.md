@@ -1,6 +1,7 @@
 # 22 Tree diameter and tree DP
 Status: `new`
 Tags: tree, DP
+Group: Trees
 Book ref: ch. 14.1–14.3
 Java tool: [Tree](../2-data-structures/07-tree.md), [Binary tree](../2-data-structures/08-binary-tree.md)
 

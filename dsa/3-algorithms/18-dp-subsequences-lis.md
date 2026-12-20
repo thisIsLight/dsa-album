@@ -1,6 +1,7 @@
 # 18 DP: Subsequences, LIS, LCS, Edit Distance
 Status: `new`
 Tags: DP, string, LIS
+Group: Dynamic programming
 Book ref: ch. 7.2, 7.5, 26 (for string structure)
 
 ## Objectives

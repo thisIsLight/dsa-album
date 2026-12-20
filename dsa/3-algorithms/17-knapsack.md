@@ -1,6 +1,7 @@
 # 17 Knapsack
 Status: `new`
 Tags: DP, knapsack
+Group: Dynamic programming
 Book ref: ch. 7.4, 27.2 (knapsack with sum n)
 
 ## Objectives

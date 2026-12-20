@@ -1,6 +1,7 @@
 # 36 2-SAT
 Status: `new`
 Tags: graph, SCC
+Group: Graphs > Connectivity and flow
 Book ref: ch. 17.2
 Java tool: [Graph](../2-data-structures/12-graph.md), [Strongly connected components](35-scc-kosaraju.md)
 

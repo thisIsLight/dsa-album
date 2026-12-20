@@ -1,6 +1,7 @@
 # 14 Greedy
 Status: `new`
 Tags: greedy, sorting
+Group: Greedy and scheduling
 Book ref: ch. 6.1–6.5
 
 ## Objectives

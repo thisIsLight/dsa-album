@@ -1,6 +1,7 @@
 # 34 Minimum Spanning Tree: Kruskal and Prim
 Status: `new`
 Tags: graph, MST, greedy
+Group: Graphs > Connectivity and flow
 Book ref: ch. 15.1–15.3
 Java tool: [Union-Find](../2-data-structures/15-union-find.md), [PriorityQueue](../1-java-toolkit/11-priorityqueue.md)
 

@@ -1,6 +1,7 @@
 # 23 Lowest common ancestor and binary lifting
 Status: `new`
 Tags: tree, LCA
+Group: Trees
 Book ref: ch. 16.3, 18.1, 18.3
 Java tool: [Tree](../2-data-structures/07-tree.md), [Binary tree](../2-data-structures/08-binary-tree.md)
 

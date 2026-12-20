@@ -1,6 +1,7 @@
 # 20 Backtracking
 Status: `new`
 Tags: search, backtracking, combinatorics
+Group: Recursion and search
 Book ref: ch. 5.1–5.4
 
 ## Objectives

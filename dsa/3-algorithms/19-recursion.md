@@ -1,6 +1,7 @@
 # 19 Recursion
 Status: `new`
 Tags: recursion, divide and conquer, DP
+Group: Recursion and search
 Book ref: ch. 3.3 (divide and conquer), 7.1 (memoisation)
 
 ## Objectives

@@ -1,6 +1,7 @@
 # 10 Z-algorithm
 Status: `new`
 Tags: string, search, pattern matching
+Group: Strings
 Book ref: ch. 26.4
 Java tool: [String](../1-java-toolkit/02-string.md), [KMP](09-string-algorithms.md)
 

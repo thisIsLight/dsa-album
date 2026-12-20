@@ -1,6 +1,7 @@
 # 33 Floyd-Warshall
 Status: `new`
 Tags: graph, shortest path, DP
+Group: Graphs > Shortest paths
 Book ref: ch. 13.3
 Java tool: [Graph](../2-data-structures/12-graph.md), [Dijkstra](31-dijkstra.md) for the single-source alternative
 

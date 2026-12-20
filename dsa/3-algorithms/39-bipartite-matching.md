@@ -1,6 +1,7 @@
 # 39 Bipartite matching
 Status: `new`
 Tags: graph, matching
+Group: Graphs > Connectivity and flow
 Book ref: ch. 20.3, 20.4
 Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](25-dfs-bfs.md)
 

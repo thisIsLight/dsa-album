@@ -1,6 +1,7 @@
 # 25 DFS and BFS (graph traversal)
 Status: `new`
 Tags: graph, search, traversal
+Group: Graphs > Traversal
 Book ref: ch. 12.1–12.3
 Java tool: [Queue](../1-java-toolkit/09-queue.md), [Stack](../1-java-toolkit/12-stack.md), [Graph](../2-data-structures/12-graph.md)
 

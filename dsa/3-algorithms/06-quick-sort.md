@@ -1,6 +1,7 @@
 # 06 Quick Sort
 Status: `new`
 Tags: sorting, divide and conquer
+Group: Search and sorting
 Book ref: ch. 3.1 (sorting), 3.2 (library sort)
 
 ## Objectives

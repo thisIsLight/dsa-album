@@ -1,6 +1,7 @@
 # 30 DAG path counting
 Status: `new`
 Tags: graph, DAG, DP
+Group: Graphs > Traversal
 Book ref: ch. 16.2
 Java tool: [Topological sort](26-topological-sort.md), [Graph](../2-data-structures/12-graph.md)
 

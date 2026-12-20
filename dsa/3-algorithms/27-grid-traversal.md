@@ -1,6 +1,7 @@
 # 27 Grid Traversal
 Status: `new`
 Tags: grid, graph, traversal
+Group: Graphs > Traversal
 Book ref: ch. 12.1–12.3 (applied to grids)
 Java tool: [Queue](../1-java-toolkit/09-queue.md), [Arrays](../1-java-toolkit/01-arrays.md)
 

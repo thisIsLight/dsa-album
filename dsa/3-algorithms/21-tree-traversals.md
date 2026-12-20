@@ -1,6 +1,7 @@
 # 21 Tree Traversals
 Status: `new`
 Tags: tree, traversal
+Group: Trees
 Book ref: ch. 14.1, 14.4
 Java tool: [Binary tree](../2-data-structures/08-binary-tree.md), [Queue](../2-data-structures/04-queue.md)
 

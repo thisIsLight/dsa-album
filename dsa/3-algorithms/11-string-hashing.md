@@ -1,6 +1,7 @@
 # 11 String hashing
 Status: `new`
 Tags: string, search, hashing
+Group: Strings
 Book ref: ch. 26.3
 Java tool: [String](../1-java-toolkit/02-string.md), [HashSet](../1-java-toolkit/06-hashset.md)
 

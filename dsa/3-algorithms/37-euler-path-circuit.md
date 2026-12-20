@@ -1,6 +1,7 @@
 # 37 Euler path and circuit (Hierholzer)
 Status: `new`
 Tags: graph
+Group: Graphs > Connectivity and flow
 Book ref: ch. 19.1, 19.3
 Java tool: [Graph](../2-data-structures/12-graph.md), [Stack](../2-data-structures/03-stack.md)
 

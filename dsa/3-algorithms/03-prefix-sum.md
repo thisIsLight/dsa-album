@@ -1,6 +1,7 @@
 # 03 Prefix Sum
 Status: `new`
 Tags: prefix sum, array, range query
+Group: Search and sorting
 Book ref: ch. 9.1, 9.4 (difference arrays)
 Java tool: [HashMap](../1-java-toolkit/05-hashmap.md), [Arrays](../1-java-toolkit/14-arrays-utility.md)
 

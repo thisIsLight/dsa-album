@@ -1,6 +1,7 @@
 # 02 Sliding Window
 Status: `new`
 Tags: search, sliding window, string, array
+Group: Search and sorting
 Book ref: ch. 8.1 (two pointers), 8.3 (sliding window minimum)
 Java tool: [HashMap](../1-java-toolkit/05-hashmap.md), [String](../1-java-toolkit/02-string.md)
 

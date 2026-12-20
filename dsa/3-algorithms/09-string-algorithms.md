@@ -1,6 +1,7 @@
 # 09 String Algorithms: KMP, Z-function, Rolling Hash
 Status: `new`
 Tags: string, search, hashing
+Group: Strings
 Book ref: ch. 26.1–26.4
 
 ## Objectives

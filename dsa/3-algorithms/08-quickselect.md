@@ -1,6 +1,7 @@
 # 08 Quickselect (Kth Largest)
 Status: `new`
 Tags: selection, sorting, divide and conquer
+Group: Search and sorting
 Book ref: ch. 3.1 and 25/24.5 (randomised selection)
 
 ## Objectives

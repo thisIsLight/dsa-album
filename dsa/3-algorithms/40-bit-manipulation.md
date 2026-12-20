@@ -1,6 +1,7 @@
 # 40 Bit Manipulation
 Status: `new`
 Tags: bits
+Group: Bits and math
 Book ref: ch. 10.1–10.4
 
 ## Objectives

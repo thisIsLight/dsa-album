@@ -1,6 +1,7 @@
 # 38 Max flow (Edmonds-Karp)
 Status: `new`
 Tags: graph, flow
+Group: Graphs > Connectivity and flow
 Book ref: ch. 20.1, 20.2
 Java tool: [Graph](../2-data-structures/12-graph.md), [Queue](../2-data-structures/04-queue.md)
 
