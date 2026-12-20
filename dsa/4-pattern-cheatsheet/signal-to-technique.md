@@ -30,16 +30,16 @@ Read this page first when you see a new problem. Match the signal, then open the
 | Subsequence, LCS, edit distance, LIS | DP subsequence / LIS in n log n | [18](../3-algorithms/18-dp-subsequences-lis.md) |
 | Tree: visit all nodes, level by level | DFS or BFS | [21](../3-algorithms/21-tree-traversals.md) |
 | BST: sorted order, nearest key | Inorder, TreeMap floor/ceiling | [09](../2-data-structures/09-bst.md), [07](../1-java-toolkit/07-treemap.md) |
-| Shortest path, unweighted | BFS | [22](../3-algorithms/22-dfs-bfs.md) |
-| Shortest path, weights ≥ 0 | Dijkstra | [24](../3-algorithms/24-dijkstra.md) |
-| Shortest path, negative edges | Bellman-Ford | [25](../3-algorithms/25-bellman-ford-0-1-bfs.md) |
-| Shortest path, weights are 0 or 1 | 0-1 BFS | [25](../3-algorithms/25-bellman-ford-0-1-bfs.md) |
-| Dependencies, build order, course schedule | Topological sort | [23](../3-algorithms/23-topological-sort.md) |
+| Shortest path, unweighted | BFS | [25](../3-algorithms/25-dfs-bfs.md) |
+| Shortest path, weights ≥ 0 | Dijkstra | [31](../3-algorithms/31-dijkstra.md) |
+| Shortest path, negative edges | Bellman-Ford | [32](../3-algorithms/32-bellman-ford-0-1-bfs.md) |
+| Shortest path, weights are 0 or 1 | 0-1 BFS | [32](../3-algorithms/32-bellman-ford-0-1-bfs.md) |
+| Dependencies, build order, course schedule | Topological sort | [26](../3-algorithms/26-topological-sort.md) |
 | Connected components, "same group?" repeatedly | Union-Find | [15](../2-data-structures/15-union-find.md) |
-| Minimum cost to connect all nodes | MST (Kruskal, Prim) | [26](../3-algorithms/26-mst-kruskal-prim.md) |
-| Islands, flood fill, rotting spread | Grid DFS / multi-source BFS | [29](../3-algorithms/29-grid-traversal.md) |
-| Single number among pairs, subsets of n ≤ 20 | Bit manipulation, bitmask | [27](../3-algorithms/27-bit-manipulation.md) |
-| Primes up to n, GCD, answer mod 10⁹+7, large power | Sieve, Euclid, modular power | [28](../3-algorithms/28-math-number-theory.md) |
+| Minimum cost to connect all nodes | MST (Kruskal, Prim) | [34](../3-algorithms/34-mst-kruskal-prim.md) |
+| Islands, flood fill, rotting spread | Grid DFS / multi-source BFS | [27](../3-algorithms/27-grid-traversal.md) |
+| Single number among pairs, subsets of n ≤ 20 | Bit manipulation, bitmask | [40](../3-algorithms/40-bit-manipulation.md) |
+| Primes up to n, GCD, answer mod 10⁹+7, large power | Sieve, Euclid, modular power | [41](../3-algorithms/41-math-number-theory.md) |
 | Find pattern in text in linear time | KMP | [09](../3-algorithms/09-string-algorithms.md) |
 | Many substring equality checks | Rolling hash | [09](../3-algorithms/09-string-algorithms.md) |
 | Prefix search, autocomplete | Trie | [11](../2-data-structures/11-trie.md) |

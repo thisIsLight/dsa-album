@@ -1,8 +1,8 @@
-# 31 Cycle detection
+# 28 Cycle detection
 Status: `new`
 Tags: graph, DAG
 Book ref: ch. 12.3, 16.1
-Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](22-dfs-bfs.md)
+Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](25-dfs-bfs.md)
 
 ## Objectives
 - **Objective 1: detect a cycle in an undirected graph** with DFS and a parent check.

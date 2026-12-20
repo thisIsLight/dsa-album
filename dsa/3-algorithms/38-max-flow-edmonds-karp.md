@@ -1,4 +1,4 @@
-# 40 Max flow (Edmonds-Karp)
+# 38 Max flow (Edmonds-Karp)
 Status: `new`
 Tags: graph, flow
 Book ref: ch. 20.1, 20.2

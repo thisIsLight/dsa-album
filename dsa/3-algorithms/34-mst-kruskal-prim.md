@@ -1,4 +1,4 @@
-# 26 Minimum Spanning Tree: Kruskal and Prim
+# 34 Minimum Spanning Tree: Kruskal and Prim
 Status: `new`
 Tags: graph, MST, greedy
 Book ref: ch. 15.1–15.3

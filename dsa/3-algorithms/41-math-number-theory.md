@@ -1,4 +1,4 @@
-# 28 Math and Number Theory
+# 41 Math and Number Theory
 Status: `new`
 Tags: number theory
 Book ref: ch. 21.1–21.2, 22.1 (factorial and divisibility), 25 (for number theory in games)

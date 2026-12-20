@@ -1,4 +1,4 @@
-# 38 Euler tour and subtree queries
+# 24 Euler tour and subtree queries
 Status: `new`
 Tags: tree, range query
 Book ref: ch. 18.2

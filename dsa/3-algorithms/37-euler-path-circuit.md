@@ -1,4 +1,4 @@
-# 39 Euler path and circuit (Hierholzer)
+# 37 Euler path and circuit (Hierholzer)
 Status: `new`
 Tags: graph
 Book ref: ch. 19.1, 19.3

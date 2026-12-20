@@ -1,8 +1,8 @@
-# 34 DAG path counting
+# 30 DAG path counting
 Status: `new`
 Tags: graph, DAG, DP
 Book ref: ch. 16.2
-Java tool: [Topological sort](23-topological-sort.md), [Graph](../2-data-structures/12-graph.md)
+Java tool: [Topological sort](26-topological-sort.md), [Graph](../2-data-structures/12-graph.md)
 
 ## Objectives
 - **Objective 1: count paths** from a source to every node in a DAG.
@@ -75,7 +75,7 @@ final class DagPaths {
 }
 ```
 
-The `order` array comes from [Topological sort](23-topological-sort.md).
+The `order` array comes from [Topological sort](26-topological-sort.md).
 
 ## Variants
 | Variant | Change | When to use |

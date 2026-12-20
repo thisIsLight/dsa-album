@@ -1,4 +1,4 @@
-# 37 Lowest common ancestor and binary lifting
+# 23 Lowest common ancestor and binary lifting
 Status: `new`
 Tags: tree, LCA
 Book ref: ch. 16.3, 18.1, 18.3

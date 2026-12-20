@@ -1,4 +1,4 @@
-# 33 Tree diameter and tree DP
+# 22 Tree diameter and tree DP
 Status: `new`
 Tags: tree, DP
 Book ref: ch. 14.1–14.3

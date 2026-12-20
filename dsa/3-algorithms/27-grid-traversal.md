@@ -1,4 +1,4 @@
-# 29 Grid Traversal
+# 27 Grid Traversal
 Status: `new`
 Tags: grid, graph, traversal
 Book ref: ch. 12.1–12.3 (applied to grids)

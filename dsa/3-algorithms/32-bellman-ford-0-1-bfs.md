@@ -1,4 +1,4 @@
-# 25 Bellman-Ford and 0-1 BFS
+# 32 Bellman-Ford and 0-1 BFS
 Status: `new`
 Tags: graph, shortest path
 Book ref: ch. 13.1, 13.2 (negative edges)
