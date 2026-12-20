@@ -2,7 +2,7 @@
 Status: `new`
 Tags: graph, matching
 Book ref: ch. 20.3, 20.4
-Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](16-dfs-bfs.md)
+Java tool: [Graph](../2-data-structures/12-graph.md), [DFS and BFS](18-dfs-bfs.md)
 
 ## Objectives
 - **Objective 1: find the largest set of pairs** where each left node and each right node is used at most once.

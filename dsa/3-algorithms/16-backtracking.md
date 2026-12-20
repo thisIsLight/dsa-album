@@ -1,4 +1,4 @@
-# 14 Backtracking
+# 16 Backtracking
 Status: `new`
 Tags: search, backtracking, combinatorics
 Book ref: ch. 5.1–5.4

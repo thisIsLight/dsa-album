@@ -1,4 +1,4 @@
-# 12 Greedy
+# 14 Greedy
 Status: `new`
 Tags: greedy, sorting
 Book ref: ch. 6.1–6.5

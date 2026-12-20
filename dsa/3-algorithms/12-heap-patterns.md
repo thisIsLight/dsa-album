@@ -1,4 +1,4 @@
-# 25 Heap Patterns: Top K, K-way Merge, Median
+# 12 Heap Patterns: Top K, K-way Merge, Median
 Status: `new`
 Tags: heap, top K, stream
 Book ref: ch. 4.5 (priority queue), 3.1 (sorting)
